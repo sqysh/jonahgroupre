@@ -40,6 +40,7 @@ const ListingImageCarousel: FC<ListingImageCarouselProps> = ({ images }) => {
                 priority={true}
                 src={`https://cdn.repliers.io/${images[currentIndex]}`}
                 alt={`Property image ${currentIndex + 1}`}
+                sizes="(min-width: 1024px) 900px, 100vw"
                 className="w-full h-full object-contain cursor-pointer"
                 onClick={() => setIsFullscreen(true)}
               />
@@ -85,9 +86,10 @@ const ListingImageCarousel: FC<ListingImageCarouselProps> = ({ images }) => {
               }`}
             >
               <Picture
-                priority={true}
+                priority={false}
                 src={`https://cdn.repliers.io/${img}`}
                 alt={`Thumbnail ${i + 1}`}
+                sizes="(min-width: 768px) 120px, 17vw"
                 className="w-full h-full object-cover"
               />
             </button>

@@ -46,6 +46,7 @@ const HorizontalScrollCards: React.FC<HorizontalScrollCardsProps> = ({ items, ti
                         className="w-full h-full object-cover"
                         src={`https://cdn.repliers.io/${property.images[0]}`}
                         alt={property?.mlsNumber || 'Property Image'}
+                        sizes="(min-width: 640px) 400px, 350px"
                         priority={index < 3}
                       />
                       <div className="absolute top-4 left-4 flex flex-col gap-2">

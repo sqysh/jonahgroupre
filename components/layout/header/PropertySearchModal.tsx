@@ -201,6 +201,7 @@ export default function PropertySearchModal({ isOpen, onClose }: PropertySearchM
                                     priority
                                     src={getListingImageUrl(listing.images[0])}
                                     alt={formatAddress(listing)}
+                                    sizes="64px"
                                     className="w-full h-full object-cover"
                                   />
                                 ) : (
