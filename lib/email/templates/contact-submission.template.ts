@@ -1,18 +1,36 @@
 import { ContactSubmissionEmailProps } from '@/lib/types/contact-submission.types'
 
-export const contactSubmissionTemplate = ({
-  id,
-  firstName,
-  lastName,
-  email,
-  phoneNumber,
-  propertyType,
-  priceRange,
-  timeframe,
-  subject,
-  message,
-  createdAt
-}: ContactSubmissionEmailProps) => {
+const escapeHtml = (value: string) =>
+  value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;')
+
+// Every field comes from the public contact form, so escape before it goes into HTML.
+const escapeFields = (props: ContactSubmissionEmailProps): ContactSubmissionEmailProps =>
+  Object.fromEntries(
+    Object.entries(props).map(([key, value]) => [
+      key,
+      typeof value === 'string' ? escapeHtml(value) : value
+    ])
+  ) as ContactSubmissionEmailProps
+
+export const contactSubmissionTemplate = (props: ContactSubmissionEmailProps) => {
+  const {
+    id,
+    firstName,
+    lastName,
+    email,
+    phoneNumber,
+    propertyType,
+    priceRange,
+    timeframe,
+    subject,
+    message,
+    createdAt
+  } = escapeFields(props)
   const submitted = new Intl.DateTimeFormat('en-US', {
     dateStyle: 'long',
     timeStyle: 'short',
@@ -64,7 +82,7 @@ export const contactSubmissionTemplate = ({
       : ''
 
   const replyButton = email
-    ? `<a href="mailto:${email}?subject=Re: ${encodeURIComponent(subject)}" style="display: inline-block; background: #65a30d; color: #ffffff; text-decoration: none; padding: 10px 20px; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; font-family: 'Courier New', monospace;">Reply to ${firstName}</a>`
+    ? `<a href="mailto:${email}?subject=Re: ${encodeURIComponent(props.subject)}" style="display: inline-block; background: #65a30d; color: #ffffff; text-decoration: none; padding: 10px 20px; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; font-family: 'Courier New', monospace;">Reply to ${firstName}</a>`
     : ''
 
   const callButton = phoneNumber

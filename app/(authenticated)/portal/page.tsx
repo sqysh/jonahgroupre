@@ -1,27 +1,19 @@
-'use server'
-
 import { redirect } from 'next/navigation'
 import PortalClient from './PortalClient'
-import { auth } from '@/lib/auth/auth'
+import { requireRole } from '@/lib/auth/requireRole'
 import prisma from '@/prisma/client'
 import { getUsers } from '@/lib/actions/user/getUsers'
 
 export default async function PortalPage() {
-  const session = await auth()
-  if (!session) redirect('/login')
+  const user = await requireRole()
+  if (!user) redirect('/login?error=AccessDenied')
 
-  const [user, submissions, users] = await Promise.all([
-    prisma.user.findUnique({
-      where: { id: session.user.id },
-      select: { id: true, firstName: true, lastName: true, email: true, role: true }
-    }),
+  const [submissions, users] = await Promise.all([
     prisma.contactSubmission.findMany({
       orderBy: { createdAt: 'desc' }
     }),
     getUsers()
   ])
-
-  if (!user) redirect('/login')
 
   return <PortalClient user={user} submissions={submissions} users={users.data} />
 }

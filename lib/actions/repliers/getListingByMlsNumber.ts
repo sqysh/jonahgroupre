@@ -15,7 +15,7 @@ export async function getListingByMlsNumber(mlsNumber: string): Promise<any | nu
   try {
     // Use query param, not path param, and include all statuses
     const response = await fetch(
-      `https://api.repliers.io/listings?mlsNumber=${mlsNumber}&status=A&status=U`,
+      `https://api.repliers.io/listings?mlsNumber=${encodeURIComponent(mlsNumber)}&status=A&status=U`,
       {
         method: 'GET',
         headers: {

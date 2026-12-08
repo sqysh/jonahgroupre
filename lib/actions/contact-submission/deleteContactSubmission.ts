@@ -1,14 +1,12 @@
 'use server'
 
 import prisma from '@/prisma/client'
-import { auth } from '../../auth/auth'
+import { requireRole } from '../../auth/requireRole'
 import { createLog } from '../log/createLog'
 
 export async function deleteContactSubmission(id: string) {
-  const session = await auth()
-  if (!session || !['SUPER_USER', 'ADMIN'].includes(session.user.role ?? '')) {
-    return { success: false, error: 'Unauthorized' }
-  }
+  const user = await requireRole()
+  if (!user) return { success: false, error: 'Unauthorized' }
 
   try {
     const submission = await prisma.contactSubmission.findUnique({
@@ -22,7 +20,7 @@ export async function deleteContactSubmission(id: string) {
 
     await createLog({
       action: 'SUBMISSION_DELETED',
-      message: `${session.user.id} deleted submission from ${submission.firstName} ${submission.lastName}`,
+      message: `${user.id} deleted submission from ${submission.firstName} ${submission.lastName}`,
       entity: 'ContactSubmission',
       entityId: id
     })

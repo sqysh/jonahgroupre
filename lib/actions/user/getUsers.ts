@@ -1,11 +1,10 @@
 'use server'
 
 import prisma from '@/prisma/client'
-import { auth } from '../../auth/auth'
+import { requireRole } from '../../auth/requireRole'
 
 export async function getUsers() {
-  const session = await auth()
-  if (!session || !['SUPER_USER', 'ADMIN'].includes(session.user.role ?? '')) {
+  if (!(await requireRole())) {
     return { success: false, error: 'Unauthorized', data: [] }
   }
 

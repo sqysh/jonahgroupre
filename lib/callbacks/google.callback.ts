@@ -1,20 +1,59 @@
-import { User as NextAuthUser, Account } from 'next-auth'
+import { User as NextAuthUser, Account, Profile } from 'next-auth'
 import prisma from '@/prisma/client'
 import { createLog } from '../actions/log/createLog'
 
-export async function handleGoogleCallback(user: NextAuthUser, account: Account): Promise<boolean> {
-  if (!user.email) return false
+const userSelect = { id: true, firstName: true, lastName: true, role: true } as const
 
-  let existingUser = await prisma.user.findUnique({
-    where: { email: user.email },
-    select: { id: true, firstName: true, lastName: true, role: true }
+export async function handleGoogleCallback(
+  user: NextAuthUser,
+  account: Account,
+  profile?: Profile
+): Promise<boolean> {
+  if (!user.email || profile?.email_verified !== true) {
+    await createLog({
+      action: 'USER_LOGIN_DENIED',
+      message: `Sign-in attempted via Google with an unverified email (${user.email})`,
+      metadata: { email: user.email, reason: 'Email not verified' }
+    })
+    return false
+  }
+
+  // Returning admins are matched by their Google account ID, not their email,
+  // so an email address later reassigned to someone else can't take over.
+  const linkedAccount = await prisma.account.findUnique({
+    where: {
+      provider_providerAccountId: {
+        provider: 'google',
+        providerAccountId: account.providerAccountId
+      }
+    },
+    select: { user: { select: userSelect } }
   })
 
+  let existingUser = linkedAccount?.user ?? null
+
+  // First sign-in: match the invited email, but only if no Google account is linked to it yet
   if (!existingUser) {
-    existingUser = await prisma.user.findFirst({
+    const invitedUser = await prisma.user.findUnique({
       where: { email: user.email },
-      select: { id: true, firstName: true, lastName: true, role: true }
+      select: { ...userSelect, accounts: { where: { provider: 'google' }, select: { id: true } } }
     })
+
+    if (invitedUser && invitedUser.accounts.length > 0) {
+      await createLog({
+        action: 'USER_LOGIN_DENIED',
+        message: `Sign-in denied for ${user.email} — a different Google account is already linked`,
+        entity: 'User',
+        entityId: invitedUser.id,
+        metadata: { email: user.email, reason: 'Different Google account linked' }
+      })
+      return false
+    }
+
+    if (invitedUser) {
+      const { accounts: _accounts, ...rest } = invitedUser
+      existingUser = rest
+    }
   }
 
   if (!existingUser) {
@@ -37,11 +76,7 @@ export async function handleGoogleCallback(user: NextAuthUser, account: Account)
     return false
   }
 
-  const existingAccount = await prisma.account.findFirst({
-    where: { userId: existingUser.id, provider: 'google' }
-  })
-
-  if (!existingAccount) {
+  if (!linkedAccount) {
     await prisma.account.create({
       data: {
         userId: existingUser.id,

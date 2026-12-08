@@ -2,16 +2,15 @@
 
 import prisma from '@/prisma/client'
 import { createLog } from '../log/createLog'
-import { auth } from '../../auth/auth'
+import { requireRole } from '../../auth/requireRole'
 
 export async function deleteUser(userId: string) {
-  const session = await auth()
-  if (!session || !['SUPER_USER', 'ADMIN'].includes(session.user.role ?? '')) {
-    return { success: false, error: 'Unauthorized' }
-  }
+  // Matches the portal UI and createAdminUser: only super users manage accounts
+  const actor = await requireRole(['SUPER_USER'])
+  if (!actor) return { success: false, error: 'Unauthorized' }
 
   // Prevent self-deletion
-  if (userId === session.user.id) {
+  if (userId === actor.id) {
     return { success: false, error: 'You cannot delete your own account.' }
   }
 
@@ -27,7 +26,7 @@ export async function deleteUser(userId: string) {
 
     await createLog({
       action: 'USER_DELETED',
-      message: `${session.user.id} deleted account for ${user.firstName} ${user.lastName}`,
+      message: `${actor.id} deleted account for ${user.firstName} ${user.lastName}`,
       entity: 'User',
       entityId: userId,
       metadata: { email: user.email, role: user.role }

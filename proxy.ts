@@ -28,7 +28,8 @@ export async function proxy(req: NextRequest) {
   const isSuperUserRoute = superUserRoutes.some((r) => nextUrl.pathname.startsWith(r))
 
   // ── Logged-in user hitting login → redirect to portal ────────────────────
-  if (isLoggedIn && isPublicRoute) {
+  // (unless the portal sent them back with an error, e.g. their account was removed)
+  if (isLoggedIn && isPublicRoute && !nextUrl.searchParams.has('error')) {
     return NextResponse.redirect(new URL('/portal', nextUrl))
   }
 

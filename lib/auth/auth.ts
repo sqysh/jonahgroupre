@@ -17,10 +17,10 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
   providers: [googleProvider],
 
   callbacks: {
-    async signIn({ user, account }) {
+    async signIn({ user, account, profile }) {
       switch (account?.provider) {
         case 'google':
-          return handleGoogleCallback(user, account)
+          return handleGoogleCallback(user, account, profile)
         default:
           return true
       }

@@ -1,9 +1,11 @@
 'use server'
 
 import { RepliersListing } from '../../types/repliers.types'
+import { getClientIp, isRateLimited } from '../../utils/rateLimit'
 
 export async function searchListings(query: string): Promise<RepliersListing[]> {
-  if (!query || query.trim().length < 2) return []
+  if (!query || query.trim().length < 2 || query.length > 100) return []
+  if (isRateLimited(`search:${await getClientIp()}`, 30, 60_000)) return []
 
   try {
     const params = new URLSearchParams({

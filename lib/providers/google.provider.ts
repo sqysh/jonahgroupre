@@ -10,7 +10,6 @@ const googleProvider = Google({
   authorization: {
     params: {
       prompt: 'select_account',
-      access_type: 'offline',
       response_type: 'code'
     }
   }
