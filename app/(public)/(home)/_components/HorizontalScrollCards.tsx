@@ -3,6 +3,7 @@
 import React from 'react'
 import Picture from '../../../../components/common/Picture'
 import Link from 'next/link'
+import { LinkPendingOverlay } from '@/components/common/LinkBody'
 import PropertyCardBottomBox from '../../../../components/listings/PropertyCardBottomBox'
 import { addCommas } from '@/lib/utils/_shared.utils'
 import { MapPin, Tag, Calendar, User } from 'lucide-react'
@@ -42,6 +43,7 @@ const HorizontalScrollCards: React.FC<HorizontalScrollCardsProps> = ({ items, ti
               >
                 {/* Image Section */}
                 <div className="relative w-full h-64 shrink-0">
+                    <LinkPendingOverlay />
                   {property?.images && property.images.length > 0 ? (
                     <>
                       <Picture

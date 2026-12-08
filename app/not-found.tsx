@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import LinkBody from '@/components/common/LinkBody'
 import Picture from '@/components/common/Picture'
 
 // 404
@@ -35,7 +36,7 @@ export default function NotFound() {
           <p className="text-white text-sm font-semibold text-center mb-20">
             Go back to the{' '}
             <Link href="/" className="text-orange-500 text-sm">
-              homepage
+              <LinkBody>homepage</LinkBody>
             </Link>
           </p>
         </div>

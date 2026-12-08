@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import LinkBody from '@/components/common/LinkBody'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { ArrowRight } from 'lucide-react'
 import ListingsPropertyCard from '@/components/listings/ListingsPropertyCard'
@@ -59,7 +60,7 @@ export function PublicSoldClient({ data }: { data: SoldData | null }) {
               href="/listings"
               className="text-sm font-semibold uppercase text-primary-light dark:text-primary-dark hover:underline focus-visible:outline-none focus-visible:underline"
             >
-              Browse active listings
+              <LinkBody>Browse active listings</LinkBody>
             </Link>
           </div>
         ) : (
@@ -112,8 +113,9 @@ export function PublicSoldClient({ data }: { data: SoldData | null }) {
             href="/contact"
             className="inline-flex items-center gap-2 px-6 py-3 bg-primary-light dark:bg-primary-dark text-white dark:text-bg-dark text-sm font-bold uppercase tracking-wide hover:bg-button-light dark:hover:bg-button-dark transition-colors duration-200"
           >
-            Get a Free Home Valuation
-            <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            <LinkBody rightIcon={<ArrowRight className="w-4 h-4" aria-hidden="true" />}>
+              Get a Free Home Valuation
+            </LinkBody>
           </Link>
         </div>
       </div>

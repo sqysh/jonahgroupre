@@ -1,5 +1,6 @@
 import { FC } from 'react'
 import Link from 'next/link'
+import LinkBody from '@/components/common/LinkBody'
 import { largeChevron } from '../../common/styles'
 
 interface HeaderLinkProps {
@@ -21,7 +22,9 @@ const HeaderLink: FC<HeaderLinkProps> = ({ linkKey, active, textKey, ariaLabel }
           : 'hover:text-primary-light dark:hover:text-primary-dark'
       }`}
     >
-      <span className={`relative uppercase ${active ? largeChevron : ''}`}>{textKey}</span>
+      <LinkBody>
+        <span className={`relative uppercase ${active ? largeChevron : ''}`}>{textKey}</span>
+      </LinkBody>
     </Link>
   )
 }

@@ -4,6 +4,7 @@ import SqFtBedroomsAndBathroomsBox from './SqFtBedroomsAndBathroomsBox'
 import useVideo from '@/lib/hooks/useVideo'
 import Video from '../../../../components/common/Video'
 import Link from 'next/link'
+import LinkBody, { LinkPendingOverlay } from '@/components/common/LinkBody'
 import { addCommas } from '@/lib/utils/_shared.utils'
 import { motion } from 'framer-motion'
 import { MapPin } from 'lucide-react'
@@ -48,7 +49,8 @@ export default function HomeHero({ listing }: { listing: RepliersListing | null 
             <Link href={`/listings/${listing?.mlsNumber}`} className="w-full cursor-pointer">
               {/* Top Content Box */}
               <motion.div variants={fadeDown} className="text-white">
-                <div className="bg-black/60 px-4 py-3 sm:px-6 sm:py-4 w-full sm:w-fit">
+                <div className="relative bg-black/60 px-4 py-3 sm:px-6 sm:py-4 w-full sm:w-fit">
+                  <LinkPendingOverlay />
                   <h1 className="text-xs sm:text-sm uppercase tracking-widest font-semibold text-primary-dark mb-2">
                     Eileen Jonah · North Shore of Boston Realtor®
                   </h1>
@@ -137,7 +139,7 @@ export default function HomeHero({ listing }: { listing: RepliersListing | null 
                     href="/contact"
                     className="inline-block bg-primary-light dark:bg-primary-dark text-white dark:text-bg-dark font-bold uppercase text-xs sm:text-sm px-5 py-2.5 sm:px-6 sm:py-3 hover:bg-button-light dark:hover:bg-button-dark transition-colors duration-200"
                   >
-                    Contact Eileen
+                    <LinkBody>Contact Eileen</LinkBody>
                   </Link>
                 </motion.div>
               </div>

@@ -3,6 +3,7 @@
 import { Fragment, useState, useEffect } from 'react'
 import HeaderLink from './HeaderLink'
 import Link from 'next/link'
+import LinkBody from '@/components/common/LinkBody'
 import { LogIn, Search, Menu } from 'lucide-react'
 import { motion } from 'framer-motion'
 import { headerVariants, topBarVariants } from '@/lib/constants/motion.constants'
@@ -58,8 +59,7 @@ const Header = () => {
             href="/login"
             className="flex items-center gap-x-1.5 text-white/70 hover:text-primary-dark text-xs font-medium tracking-wide transition-colors duration-200 mr-3"
           >
-            <LogIn className="w-3 h-3" />
-            <span>Login</span>
+            <LinkBody leftIcon={<LogIn className="w-3 h-3" />}><span>Login</span></LinkBody>
           </Link>
 
           {/* Divider */}
@@ -83,7 +83,9 @@ const Header = () => {
             {/* Logo */}
             <motion.div whileHover={{ scale: 1.02 }} className={`relative ${logoLines}`}>
               <Link href="/">
-                <Logo width="w-48 990:w-60" />
+                <LinkBody>
+                  <Logo width="w-48 990:w-60" />
+                </LinkBody>
               </Link>
             </motion.div>
 

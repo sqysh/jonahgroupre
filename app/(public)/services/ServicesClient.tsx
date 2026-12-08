@@ -4,6 +4,7 @@ import Picture from '@/components/common/Picture'
 import { servicesData, servicesStatsData } from '@/lib/constants/services.constants'
 import { Mail } from 'lucide-react'
 import Link from 'next/link'
+import LinkBody from '@/components/common/LinkBody'
 
 export function ServicesClient() {
   return (
@@ -71,8 +72,7 @@ export function ServicesClient() {
                   href="/contact"
                   className="inline-flex items-center gap-2 px-6 py-3 bg-primary-light dark:bg-primary-dark text-white dark:text-bg-dark text-sm font-bold uppercase tracking-wide hover:bg-button-light dark:hover:bg-button-dark transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-light dark:focus-visible:ring-primary-dark focus-visible:ring-offset-2"
                 >
-                  <Mail className="w-4 h-4" aria-hidden="true" />
-                  Contact Eileen
+                  <LinkBody leftIcon={<Mail className="w-4 h-4" aria-hidden="true" />}>Contact Eileen</LinkBody>
                 </Link>
               </div>
             </div>

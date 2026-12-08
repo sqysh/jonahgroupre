@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import LinkBody from '@/components/common/LinkBody'
 import Picture from '@/components/common/Picture'
 import { ArrowRight, Award, MapPin } from 'lucide-react'
 import { NORTH_SHORE_TOWNS_DATA } from '@/lib/schema/north-shore-towns'
@@ -106,11 +107,16 @@ export default function AreasClient({ marketStats }: { marketStats: TownMarketSt
                 </div>
 
                 <span className="inline-flex items-center gap-1.5 text-sm font-bold text-primary-light dark:text-primary-dark uppercase tracking-wide">
-                  Explore {town.name} Homes
-                  <ArrowRight
-                    className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-200"
-                    aria-hidden="true"
-                  />
+                  <LinkBody
+                    rightIcon={
+                      <ArrowRight
+                        className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-200"
+                        aria-hidden="true"
+                      />
+                    }
+                  >
+                    Explore {town.name} Homes
+                  </LinkBody>
                 </span>
               </div>
             </Link>
@@ -142,7 +148,7 @@ export default function AreasClient({ marketStats }: { marketStats: TownMarketSt
               href="/contact"
               className="inline-flex items-center gap-2 px-6 py-3 border border-primary-light dark:border-primary-dark text-primary-light dark:text-primary-dark text-sm font-bold uppercase tracking-wide hover:bg-primary-light hover:text-white dark:hover:bg-primary-dark dark:hover:text-bg-dark transition-colors duration-200"
             >
-              Contact Eileen
+              <LinkBody>Contact Eileen</LinkBody>
             </Link>
           </div>
         </div>

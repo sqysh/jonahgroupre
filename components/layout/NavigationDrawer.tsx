@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import LinkBody from '@/components/common/LinkBody'
 import { headerLinksData } from '@/lib/utils/navigation.utils'
 import { usePathname } from 'next/navigation'
 import useRemoveScroll from '@/lib/hooks/useRemoveScroll'
@@ -32,7 +33,7 @@ export const NavigationDrawer = () => {
               href={link.linkKey}
               className="text-white text-sm uppercase font-bold py-3 px-4 border-t border-[#404040] hover:text-orange-500 duration-200"
             >
-              {link.textKey}
+              <LinkBody>{link.textKey}</LinkBody>
             </Link>
           ))}
         </div>

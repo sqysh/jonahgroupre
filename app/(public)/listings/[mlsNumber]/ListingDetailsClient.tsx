@@ -12,6 +12,7 @@ import { ChevronRight, Send } from 'lucide-react'
 import { ContactForm } from '../../contact/_components/ContactForm'
 import { useState } from 'react'
 import Link from 'next/link'
+import LinkBody from '@/components/common/LinkBody'
 import SqFtBedroomsAndBathroomsBox from '../../(home)/_components/SqFtBedroomsAndBathroomsBox'
 import Picture from '@/components/common/Picture'
 
@@ -79,7 +80,7 @@ const ListingDetailsClient = ({ listing }: { listing: any | null }) => {
               href="/"
               className="hover:text-primary-light dark:hover:text-primary-dark transition-colors duration-200"
             >
-              Home
+              <LinkBody>Home</LinkBody>
             </Link>
             <ChevronRight className="w-3 h-3" aria-hidden="true" />
           </li>
@@ -88,7 +89,7 @@ const ListingDetailsClient = ({ listing }: { listing: any | null }) => {
               href="/listings"
               className="hover:text-primary-light dark:hover:text-primary-dark transition-colors duration-200"
             >
-              Listings
+              <LinkBody>Listings</LinkBody>
             </Link>
             <ChevronRight className="w-3 h-3" aria-hidden="true" />
           </li>

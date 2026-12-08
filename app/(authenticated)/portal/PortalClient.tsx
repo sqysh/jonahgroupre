@@ -30,6 +30,7 @@ import { IContactSubmission } from '@/lib/types/contact-submission.types'
 import { updateUserName } from '@/lib/actions/user/updateUserName'
 import { updateSubmissionStatus } from '@/lib/actions/contact-submission/updateContactSubmission'
 import Link from 'next/link'
+import LinkBody from '@/components/common/LinkBody'
 import { createAdminUser } from '@/lib/actions/user/createAdminUser'
 import { deleteUser } from '@/lib/actions/user/deleteUser'
 import { deleteContactSubmission } from '@/lib/actions/contact-submission/deleteContactSubmission'
@@ -180,24 +181,21 @@ export default function PortalClient({ user, submissions, users }: PortalClientP
               href="/"
               className="inline-flex items-center gap-2 px-3 sm:px-4 py-2.5 text-xs font-bold uppercase tracking-wide border border-border-light dark:border-border-dark text-text-light dark:text-text-dark hover:border-primary-light dark:hover:border-primary-dark hover:text-primary-light dark:hover:text-primary-dark transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-light dark:focus-visible:ring-primary-dark"
             >
-              <Home className="w-4 h-4 shrink-0" aria-hidden="true" />
-              <span>Home</span>
+              <LinkBody leftIcon={<Home className="w-4 h-4 shrink-0" aria-hidden="true" />}><span>Home</span></LinkBody>
             </Link>
 
             <Link
               href="/portal/changelog"
               className="inline-flex items-center gap-2 px-3 sm:px-4 py-2.5 text-xs font-bold uppercase tracking-wide border border-border-light dark:border-border-dark text-text-light dark:text-text-dark hover:border-primary-light dark:hover:border-primary-dark hover:text-primary-light dark:hover:text-primary-dark transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-light dark:focus-visible:ring-primary-dark"
             >
-              <FileClock className="w-4 h-4 shrink-0" aria-hidden="true" />
-              <span>Changelog</span>
+              <LinkBody leftIcon={<FileClock className="w-4 h-4 shrink-0" aria-hidden="true" />}><span>Changelog</span></LinkBody>
             </Link>
 
             <Link
               href="/portal/backlinks"
               className="inline-flex items-center gap-2 px-3 sm:px-4 py-2.5 text-xs font-bold uppercase tracking-wide border border-border-light dark:border-border-dark text-text-light dark:text-text-dark hover:border-primary-light dark:hover:border-primary-dark hover:text-primary-light dark:hover:text-primary-dark transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-light dark:focus-visible:ring-primary-dark"
             >
-              <Link2 className="w-4 h-4 shrink-0" aria-hidden="true" />
-              <span>Backlinks</span>
+              <LinkBody leftIcon={<Link2 className="w-4 h-4 shrink-0" aria-hidden="true" />}><span>Backlinks</span></LinkBody>
             </Link>
 
             <button

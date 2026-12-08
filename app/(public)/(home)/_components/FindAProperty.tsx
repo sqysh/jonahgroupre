@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import LinkBody from '@/components/common/LinkBody'
 import { underline } from '../../../../components/common/styles'
 import { motion } from 'framer-motion'
 import { buttonVariants, containerVariants, titleVariants } from '@/lib/constants/motion.constants'
@@ -92,7 +93,7 @@ const FindAProperty = ({
                 href="/listings?page=1&county=Essex"
                 className="bg-button-light dark:bg-button-dark text-white dark:text-bg-dark text-sm font-semibold uppercase px-6 py-2.5 hover:bg-primary-light dark:hover:bg-primary-dark transition-colors duration-200"
               >
-                View All
+                <LinkBody>View All</LinkBody>
               </Link>
             </motion.div>
           </motion.div>

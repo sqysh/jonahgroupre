@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import LinkBody, { LinkPendingOverlay } from '@/components/common/LinkBody'
 import Picture from '@/components/common/Picture'
 import { RepliersListing } from '@/lib/types/repliers.types'
 import { ChevronRight, Award, Home as HomeIcon } from 'lucide-react'
@@ -32,7 +33,7 @@ const TownClient = ({ town, listings, faqs, marketStats }: TownClientProps) => {
               href="/"
               className="hover:text-primary-light dark:hover:text-primary-dark transition-colors duration-200"
             >
-              Home
+              <LinkBody>Home</LinkBody>
             </Link>
             <ChevronRight className="w-3 h-3" aria-hidden="true" />
           </li>
@@ -41,7 +42,7 @@ const TownClient = ({ town, listings, faqs, marketStats }: TownClientProps) => {
               href="/areas"
               className="hover:text-primary-light dark:hover:text-primary-dark transition-colors duration-200"
             >
-              Areas
+              <LinkBody>Areas</LinkBody>
             </Link>
             <ChevronRight className="w-3 h-3" aria-hidden="true" />
           </li>
@@ -74,7 +75,7 @@ const TownClient = ({ town, listings, faqs, marketStats }: TownClientProps) => {
               href="/contact"
               className="inline-flex items-center gap-2 px-6 py-3 bg-primary-light dark:bg-primary-dark text-white dark:text-bg-dark text-sm font-bold uppercase tracking-wide hover:bg-button-light dark:hover:bg-button-dark transition-colors duration-200"
             >
-              Contact Eileen About {town.name}
+              <LinkBody>Contact Eileen About {town.name}</LinkBody>
             </Link>
           </div>
 
@@ -137,8 +138,7 @@ const TownClient = ({ town, listings, faqs, marketStats }: TownClientProps) => {
             href={`/listings?city=${encodeURIComponent(town.name)}`}
             className="hidden sm:inline-flex items-center gap-1 text-sm font-bold text-primary-light dark:text-primary-dark uppercase tracking-wide hover:underline"
           >
-            View All
-            <ChevronRight className="w-4 h-4" aria-hidden="true" />
+            <LinkBody rightIcon={<ChevronRight className="w-4 h-4" aria-hidden="true" />}>View All</LinkBody>
           </Link>
         </div>
 
@@ -159,7 +159,8 @@ const TownClient = ({ town, listings, faqs, marketStats }: TownClientProps) => {
                   href={`/listings/${listing.mlsNumber}`}
                   className="group flex flex-col border border-border-light dark:border-border-dark overflow-hidden hover:border-primary-light dark:hover:border-primary-dark transition-colors duration-200"
                 >
-                  <div className="w-full aspect-4/3 overflow-hidden bg-surface2-light dark:bg-surface2-dark">
+                  <div className="relative w-full aspect-4/3 overflow-hidden bg-surface2-light dark:bg-surface2-dark">
+                    <LinkPendingOverlay />
                     {listing.images?.[0] && (
                       <Picture
                         priority={false}
@@ -199,7 +200,7 @@ const TownClient = ({ town, listings, faqs, marketStats }: TownClientProps) => {
               href="/contact"
               className="inline-flex items-center gap-2 text-sm font-bold text-primary-light dark:text-primary-dark uppercase tracking-wide hover:underline"
             >
-              Get Notified
+              <LinkBody>Get Notified</LinkBody>
             </Link>
           </div>
         )}
@@ -216,8 +217,9 @@ const TownClient = ({ town, listings, faqs, marketStats }: TownClientProps) => {
             href="/areas"
             className="inline-flex items-center gap-2 text-sm font-bold text-primary-light dark:text-primary-dark uppercase tracking-wide hover:underline"
           >
-            <ChevronRight className="w-4 h-4 rotate-180" aria-hidden="true" />
-            Explore All North Shore Communities
+            <LinkBody leftIcon={<ChevronRight className="w-4 h-4 rotate-180" aria-hidden="true" />}>
+              Explore All North Shore Communities
+            </LinkBody>
           </Link>
         </div>
       </div>

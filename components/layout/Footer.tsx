@@ -2,6 +2,7 @@
 
 import { headerLinksData } from '@/lib/utils/navigation.utils'
 import Link from 'next/link'
+import LinkBody from '@/components/common/LinkBody'
 import { eileenFb, eileenInsta } from '@/lib/constants/social-media.constants'
 import { FacebookIcon } from '@/public/svg/social-media'
 import { EILEEN } from '@/lib/schema/eileen'
@@ -117,7 +118,7 @@ const Footer = () => {
                   href={`/${town.slug}-realtor`}
                   className="text-footer-text-light dark:text-footer-text-dark hover:text-primary-light dark:hover:text-primary-dark text-sm transition-colors duration-200"
                 >
-                  {town.name}
+                  <LinkBody>{town.name}</LinkBody>
                 </Link>
               ))}
             </div>
@@ -133,7 +134,7 @@ const Footer = () => {
                   href={link.linkKey}
                   className="flex text-footer-text-light dark:text-footer-text-dark hover:text-primary-light dark:hover:text-primary-dark text-sm transition-colors duration-200"
                 >
-                  {link.textKey}
+                  <LinkBody>{link.textKey}</LinkBody>
                 </Link>
               ))}
             </div>

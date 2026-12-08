@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import LinkBody from '@/components/common/LinkBody'
 import type { TownMarketStats } from '@/lib/actions/repliers/getTownMarketStats'
 import { MARKET_DATA_SOURCE } from '@/lib/utils/market.utils'
 
@@ -68,7 +69,7 @@ export default function MarketComparisonTable({
                     href={`/${slugs[s.town]}-realtor`}
                     className="text-text-light dark:text-text-dark hover:text-primary-light dark:hover:text-primary-dark underline-offset-2 hover:underline"
                   >
-                    {s.town}
+                    <LinkBody>{s.town}</LinkBody>
                   </Link>
                 </th>
                 <td className={td}>{usd(s.medianSoldPrice)}</td>

@@ -1,5 +1,6 @@
 import { FC } from 'react'
 import Link from 'next/link'
+import { LinkPendingOverlay } from '@/components/common/LinkBody'
 import { MapPin, Tag, User, Calendar } from 'lucide-react'
 import Picture from '@/components/common/Picture'
 import PropertyCardBottomBox from './PropertyCardBottomBox'
@@ -24,6 +25,7 @@ const ListingsPropertyCard: FC<PropertyCardProps> = ({ property, index, sold = f
           {/* Image */}
           {property?.images && property.images.length > 0 ? (
             <div className="relative mb-3">
+              <LinkPendingOverlay />
               <Picture
                 className="w-full max-h-52 h-full object-cover aspect-video"
                 src={`https://cdn.repliers.io/${property.images[0]}`}

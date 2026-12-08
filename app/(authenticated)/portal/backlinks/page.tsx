@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from 'react'
 import Link from 'next/link'
+import LinkBody from '@/components/common/LinkBody'
 import { motion, AnimatePresence } from 'framer-motion'
 import { ChevronDown, ChevronLeft, ExternalLink, Search } from 'lucide-react'
 
@@ -70,8 +71,7 @@ export default function BacklinksPage() {
               href="/portal"
               className="inline-flex items-center gap-1.5 text-xs uppercase font-semibold text-muted-light dark:text-muted-dark hover:text-primary-light dark:hover:text-primary-dark transition-colors duration-200 mb-5 sm:mb-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-light dark:focus-visible:ring-primary-dark"
             >
-              <ChevronLeft className="w-3.5 h-3.5" aria-hidden="true" />
-              Back to Portal
+              <LinkBody leftIcon={<ChevronLeft className="w-3.5 h-3.5" aria-hidden="true" />}>Back to Portal</LinkBody>
             </Link>
             <h1 className="text-3xl xs:text-4xl sm:text-5xl font-bold text-text-light dark:text-text-dark mb-2 sm:mb-3">
               Backlink Listings
