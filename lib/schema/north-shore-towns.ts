@@ -23,7 +23,7 @@ export const NORTH_SHORE_TOWNS_DATA: TownData[] = [
     propertyTypes: ['Single Family', 'Colonial', 'Waterfront'],
     commute: '~30 min by train',
     vibe: 'Family Coastal',
-    image: '/images/towns/swampscott.jpg'
+    image: '/images/towns/swampscott-card.jpg'
   },
   {
     name: 'Lynn',
@@ -35,7 +35,7 @@ export const NORTH_SHORE_TOWNS_DATA: TownData[] = [
     propertyTypes: ['Multi-Family', 'Single Family', 'Condos'],
     commute: '~25 min by train',
     vibe: 'Urban Coastal',
-    image: '/images/towns/lynn.jpg'
+    image: '/images/towns/lynn-card.jpg'
   },
   {
     name: 'Marblehead',
@@ -47,7 +47,7 @@ export const NORTH_SHORE_TOWNS_DATA: TownData[] = [
     propertyTypes: ['Historic Homes', 'Waterfront'],
     commute: '~45 min by car',
     vibe: 'Classic New England',
-    image: '/images/towns/marblehead.jpg'
+    image: '/images/towns/marblehead-card.jpg'
   },
   {
     name: 'Salem',
@@ -59,7 +59,7 @@ export const NORTH_SHORE_TOWNS_DATA: TownData[] = [
     propertyTypes: ['Historic Homes', 'Condos'],
     commute: '~30 min by train/ferry',
     vibe: 'Urban, Cultural, Historic',
-    image: '/images/towns/salem.jpg'
+    image: '/images/towns/salem-card.jpg'
   },
   {
     name: 'Peabody',
@@ -71,7 +71,7 @@ export const NORTH_SHORE_TOWNS_DATA: TownData[] = [
     propertyTypes: ['Single Family', 'Condos', 'Townhomes'],
     commute: '~35 min by car',
     vibe: 'Convenient Suburban',
-    image: '/images/towns/peabody.jpg'
+    image: '/images/towns/peabody-card.jpg'
   },
   {
     name: 'Beverly',
@@ -83,7 +83,7 @@ export const NORTH_SHORE_TOWNS_DATA: TownData[] = [
     propertyTypes: ['Single Family', 'Condos'],
     commute: '~35 min by train',
     vibe: 'Family-Friendly Coastal',
-    image: '/images/towns/beverly.jpg'
+    image: '/images/towns/beverly-card.jpg'
   },
   {
     name: 'Danvers',
@@ -95,7 +95,7 @@ export const NORTH_SHORE_TOWNS_DATA: TownData[] = [
     propertyTypes: ['Single Family', 'Townhomes'],
     commute: '~40 min by car',
     vibe: 'Family Suburban',
-    image: '/images/towns/danvers.jpg'
+    image: '/images/towns/danvers-card.jpg'
   },
   {
     name: 'Middleton',
@@ -107,7 +107,7 @@ export const NORTH_SHORE_TOWNS_DATA: TownData[] = [
     propertyTypes: ['Single Family', 'New Construction'],
     commute: '~45 min by car',
     vibe: 'Rural Suburban',
-    image: '/images/towns/middleton.jpg'
+    image: '/images/towns/middleton-card.jpg'
   },
   {
     name: 'Nahant',
@@ -119,7 +119,7 @@ export const NORTH_SHORE_TOWNS_DATA: TownData[] = [
     propertyTypes: ['Single Family', 'Waterfront'],
     commute: '~30 min by car',
     vibe: 'Quiet Coastal',
-    image: '/images/towns/nahant.jpg'
+    image: '/images/towns/nahant-card.jpg'
   },
   {
     name: 'Saugus',
@@ -131,7 +131,7 @@ export const NORTH_SHORE_TOWNS_DATA: TownData[] = [
     propertyTypes: ['Single Family', 'Ranch', 'Condos'],
     commute: '~25 min by car',
     vibe: 'Convenient Value',
-    image: '/images/towns/saugus.jpg'
+    image: '/images/towns/saugus-card.jpg'
   },
   {
     name: 'Revere',
@@ -143,7 +143,7 @@ export const NORTH_SHORE_TOWNS_DATA: TownData[] = [
     propertyTypes: ['Condos', 'Multi-Family', 'Single Family'],
     commute: '~15 min by train',
     vibe: 'Emerging Urban',
-    image: '/images/towns/revere.jpg'
+    image: '/images/towns/revere-card.jpg'
   }
 ]
 
