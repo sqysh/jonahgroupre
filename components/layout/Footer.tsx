@@ -2,7 +2,9 @@
 
 import { headerLinksData } from '@/lib/utils/navigation.utils'
 import Link from 'next/link'
-import { eileenInsta } from '@/lib/constants/social-media.constants'
+import { eileenFb, eileenInsta } from '@/lib/constants/social-media.constants'
+import { FacebookIcon } from '@/public/svg/social-media'
+import { EILEEN } from '@/lib/schema/eileen'
 import { usePathname } from 'next/navigation'
 import { ChevronUp, Mail, MapPin, Phone } from 'lucide-react'
 import { logoLines } from '../common/styles'
@@ -24,32 +26,21 @@ const InstagramIcon = () => {
 
 const Footer = () => {
   const pathname = usePathname()
-  const routes = [
-    '/',
-    '/team',
-    '/listings',
-    /^\/listings\/\d+$/,
-    '/services',
-    '/contact',
-    '/search',
-    '/areas',
-    /-realtor$/
-  ]
+  const { office } = EILEEN
+  const socialClass =
+    'w-10 h-10 rounded-full bg-surface2-dark hover:bg-surface-light dark:hover:bg-border-dark duration-200 flex items-center justify-center text-primary-dark hover:text-primary-light'
 
-  const isRouteMatched = routes.some((route) =>
-    typeof route === 'string' ? route === pathname : route.test(pathname)
-  )
-
+  // RootLayoutWrapper already hides the footer on /login and /portal
   return (
-    <footer className={`${isRouteMatched ? 'flex' : 'hidden'} flex-col`}>
+    <footer className="flex flex-col">
       {/* Main Footer */}
       <div className="bg-footer-light dark:bg-footer-dark relative">
         <div className="max-w-300 mx-auto grid grid-cols-12 gap-y-8 sm:gap-8 pt-16 pb-9 px-6">
           {/* Logo Col */}
           <div
             className={`footer-after col-span-12 md:col-span-4 relative z-10 bg-repeat
-              before:absolute before:content-[''] before:h-77
-              before:w-[1000%] before:-top-16 before:bottom-0
+              before:absolute before:content-['']
+              before:w-[1000%] before:-top-16 before:-bottom-9
               before:z-0 before:bg-surface-dark
               before:990:right-0
               before:hidden before:990:block
@@ -60,14 +51,28 @@ const Footer = () => {
                 <Logo width="w-60" src="/images/logo-removebg.png" />
               </div>
               <p className="text-footer-text-light dark:text-footer-text-dark font-semibold text-sm mb-5">
-                Century 21 North East is dedicated to serving our communities with expert real
-                estate services.
+                {EILEEN.name}, Realtor® with {office.name} — serving the North Shore of Boston for{' '}
+                {EILEEN.yearsExperience} years. 2015 Massachusetts REALTOR® of the Year.
               </p>
-              <div
-                onClick={() => window.open(eileenInsta, '_blank')}
-                className="w-10 h-10 rounded-full bg-surface2-dark hover:bg-surface-light dark:hover:bg-border-dark duration-200 flex items-center justify-center group cursor-pointer text-primary-dark hover:text-primary-light"
-              >
-                <InstagramIcon />
+              <div className="flex gap-3">
+                <a
+                  href={eileenInsta}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Eileen Jonah on Instagram"
+                  className={socialClass}
+                >
+                  <InstagramIcon />
+                </a>
+                <a
+                  href={eileenFb}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Eileen Jonah on Facebook"
+                  className={socialClass}
+                >
+                  <FacebookIcon className="w-5 h-5" />
+                </a>
               </div>
             </div>
           </div>
@@ -78,20 +83,27 @@ const Footer = () => {
             <div className="flex items-center gap-2 mb-1.5">
               <MapPin className="text-primary-light dark:text-primary-dark w-3 h-3 shrink-0" />
               <p className="text-footer-text-light dark:text-footer-text-dark text-sm">
-                100 Sagamore St Lynn, MA 01902
+                {office.streetAddress}, {office.addressLocality}, {office.addressRegion}{' '}
+                {office.postalCode}
               </p>
             </div>
             <div className="flex items-center gap-2 mb-1.5">
               <Phone className="text-primary-light dark:text-primary-dark w-3 h-3 shrink-0" />
-              <p className="text-footer-text-light dark:text-footer-text-dark text-sm">
-                (781) 718-7665
-              </p>
+              <a
+                href={`tel:${EILEEN.phone}`}
+                className="text-footer-text-light dark:text-footer-text-dark hover:text-primary-light dark:hover:text-primary-dark text-sm"
+              >
+                {EILEEN.phoneDisplay}
+              </a>
             </div>
             <div className="flex items-center gap-2 mb-1.5">
               <Mail className="text-primary-light dark:text-primary-dark w-3 h-3 shrink-0" />
-              <p className="text-footer-text-light dark:text-footer-text-dark text-sm">
-                ejonah@c21ne.com
-              </p>
+              <a
+                href={`mailto:${EILEEN.email}`}
+                className="text-footer-text-light dark:text-footer-text-dark hover:text-primary-light dark:hover:text-primary-dark text-sm break-all"
+              >
+                {EILEEN.email}
+              </a>
             </div>
           </div>
 
