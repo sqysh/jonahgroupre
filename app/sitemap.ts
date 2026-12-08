@@ -1,6 +1,7 @@
 import { MetadataRoute } from 'next'
 import { getAgentListings } from '@/lib/actions/repliers/getAgentListings'
 import { getListings } from '@/lib/actions/repliers/getListings'
+import { NORTH_SHORE_TOWNS_DATA } from '@/lib/schema/north-shore-towns'
 
 const SITE_URL = 'https://www.jonahgroupre.com'
 
@@ -41,7 +42,20 @@ const staticRoutes: MetadataRoute.Sitemap = [
     lastModified: new Date(),
     changeFrequency: 'monthly',
     priority: 0.7
-  }
+  },
+  {
+    url: `${SITE_URL}/areas`,
+    lastModified: new Date(),
+    changeFrequency: 'weekly',
+    priority: 0.8
+  },
+  // One landing page per town — these answer "realtor in <town>" queries directly
+  ...NORTH_SHORE_TOWNS_DATA.map((town) => ({
+    url: `${SITE_URL}/${town.slug}-realtor`,
+    lastModified: new Date(),
+    changeFrequency: 'weekly' as const,
+    priority: 0.9
+  }))
 ]
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {

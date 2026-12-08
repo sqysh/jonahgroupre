@@ -33,15 +33,15 @@ export function ServicesClient() {
               <p className="text-xs uppercase font-bold tracking-widest text-primary-light dark:text-primary-dark mb-4">
                 Real Estate Services
               </p>
-              <h2 className="text-3xl sm:text-4xl font-bold text-text-light dark:text-text-dark mb-4 leading-tight">
+              <h1 className="text-3xl sm:text-4xl font-bold text-text-light dark:text-text-dark mb-4 leading-tight">
                 Let Us Guide You Through Your Real Estate Journey
-              </h2>
+              </h1>
               <div
                 className="w-10 h-1 bg-primary-light dark:bg-primary-dark mb-6"
                 aria-hidden="true"
               />
               <p className="text-base text-text2-light dark:text-text2-dark font-medium mb-10 leading-relaxed">
-                With over 20 years of experience, Eileen can help you list your home and market it
+                With 25 years of experience, Eileen can help you list your home and market it
                 for optimum exposure or buy your dream home with a competitive offer.
               </p>
 

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import ListingDetailsClient from '@/app/(public)/listings/[mlsNumber]/ListingDetailsClient'
 import { getListingByMlsNumberCached } from '@/lib/actions/repliers/getListingByMlsNumberCached'
+import { toJsonLd } from '@/lib/utils/_shared.utils'
 
 const SITE_URL = 'https://www.jonahgroupre.com'
 
@@ -43,6 +44,7 @@ export async function generateMetadata({
   const image = listing.images?.[0] ? `https://cdn.repliers.io/${listing.images[0]}` : undefined
 
   return {
+    alternates: { canonical: `/listings/${listing.mlsNumber}` },
     title,
     description,
     openGraph: {
@@ -89,7 +91,7 @@ export default async function ListingDetailsPage({
   // and AI agents parse for property price, address, and specs directly,
   // instead of having to infer them from body text.
   const listingJsonLd = {
-    __html: JSON.stringify({
+    __html: toJsonLd({
       '@context': 'https://schema.org',
       '@type': 'RealEstateListing',
       '@id': `${SITE_URL}/listings/${listing.mlsNumber}`,

@@ -4,8 +4,12 @@ import Link from 'next/link'
 import Picture from '@/components/common/Picture'
 import { ArrowRight, Award, MapPin } from 'lucide-react'
 import { NORTH_SHORE_TOWNS_DATA } from '@/lib/schema/north-shore-towns'
+import MarketComparisonTable from '@/components/listings/MarketComparisonTable'
+import type { TownMarketStats } from '@/lib/actions/repliers/getTownMarketStats'
 
-export default function AreasClient() {
+const TOWN_SLUGS = Object.fromEntries(NORTH_SHORE_TOWNS_DATA.map((t) => [t.name, t.slug]))
+
+export default function AreasClient({ marketStats }: { marketStats: TownMarketStats[] }) {
   return (
     <div className="bg-bg-light dark:bg-bg-dark">
       {/* Hero */}
@@ -18,8 +22,8 @@ export default function AreasClient() {
         </h1>
         <p className="text-base text-text2-light dark:text-text2-dark leading-relaxed max-w-2xl mb-6">
           From historic coastal towns to family-friendly suburbs, the North Shore offers diverse
-          communities with distinct character. As a licensed Realtor® serving this region for over
-          20 years — and the 2015 REALTOR® of the Year for both the North Shore Association of
+          communities with distinct character. As a licensed Realtor® serving this region for 25
+          years — and the 2015 REALTOR® of the Year for both the North Shore Association of
           REALTORS® and the state of Massachusetts — I provide hyper-local expertise across every
           town I serve.
         </p>
@@ -113,6 +117,8 @@ export default function AreasClient() {
           ))}
         </div>
       </div>
+
+      <MarketComparisonTable stats={marketStats} slugs={TOWN_SLUGS} />
 
       {/* CTA */}
       <div className="bg-surface-light dark:bg-surface-dark border-t border-border-light dark:border-border-dark">

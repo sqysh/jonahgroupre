@@ -1,32 +1,34 @@
+import { toJsonLd } from '@/lib/utils/_shared.utils'
+import { EILEEN, EILEEN_AWARDS, EILEEN_PROFILES, GOOGLE_BUSINESS_PROFILE } from './eileen'
 import { NORTH_SHORE_TOWNS } from './north-shore-towns'
 
+const { office } = EILEEN
+
+export const officeAddress = {
+  '@type': 'PostalAddress',
+  streetAddress: office.streetAddress,
+  addressLocality: office.addressLocality,
+  addressRegion: office.addressRegion,
+  postalCode: office.postalCode,
+  addressCountry: office.addressCountry
+}
+
 export const realEstateJsonLd = {
-  __html: JSON.stringify({
+  __html: toJsonLd({
     '@context': 'https://schema.org',
     '@type': ['RealEstateAgent', 'LocalBusiness'],
-    '@id': 'https://www.jonahgroupre.com/#eileen-jonah',
-    name: 'Eileen Jonah',
-    alternateName: 'Eileen Jonah Realtor',
-    image:
-      'https://firebasestorage.googleapis.com/v0/b/devon-hunt-nextjs.appspot.com/o/images%2Feileen-rp-4.png?alt=media&token=a9b5b5e8-1a69-4baa-8a86-49addbe1f973',
-    jobTitle: 'Realtor®',
-    description:
-      'Eileen Jonah is a licensed Realtor® serving the North Shore of Boston, Massachusetts — including Swampscott, Lynn, Marblehead, Salem, Peabody, Beverly, and Danvers. Specializing in residential real estate, home buying, and home selling.',
+    '@id': EILEEN.id,
+    name: EILEEN.name,
+    alternateName: EILEEN.alternateNames,
+    image: EILEEN.image,
+    jobTitle: EILEEN.jobTitle,
+    description: `Eileen Jonah (Eileen Jonah-Daly) is a top-rated Realtor® with ${office.name} serving the North Shore of Boston, Massachusetts. ${EILEEN.yearsExperience} years of experience, 2015 Massachusetts REALTOR® of the Year, and 2015 President of the North Shore Association of REALTORS®.`,
     url: 'https://www.jonahgroupre.com',
-    telephone: '+1-781-718-7665',
-    email: 'eileen@jonahgroupre.com',
-    address: {
-      '@type': 'PostalAddress',
-      addressLocality: 'Swampscott',
-      addressRegion: 'MA',
-      addressCountry: 'US'
-    },
-    geo: {
-      '@type': 'GeoCoordinates',
-      // Approximate Swampscott/North Shore centroid — replace with exact office coords if available
-      latitude: 42.4709,
-      longitude: -70.9128
-    },
+    telephone: EILEEN.phone,
+    email: EILEEN.email,
+    address: officeAddress,
+    geo: { '@type': 'GeoCoordinates', ...office.geo },
+    hasMap: GOOGLE_BUSINESS_PROFILE,
     areaServed: NORTH_SHORE_TOWNS.map((town) => ({
       '@type': 'City',
       name: town,
@@ -35,31 +37,27 @@ export const realEstateJsonLd = {
         name: 'Massachusetts'
       }
     })),
-    affiliation: {
-      '@type': 'Organization',
-      name: 'Century 21 North East',
-      url: 'https://www.jonahgroupre.com'
-    },
+    worksFor: { '@id': office.id },
+    memberOf: [
+      { '@type': 'Organization', name: 'North Shore Association of REALTORS®' },
+      { '@type': 'Organization', name: 'Massachusetts Association of REALTORS®' },
+      { '@type': 'Organization', name: 'National Association of REALTORS®' }
+    ],
+    award: EILEEN_AWARDS,
+    alumniOf: { '@type': 'CollegeOrUniversity', name: 'Simmons College' },
     knowsAbout: [
       'North Shore Massachusetts real estate',
       'Residential home buying',
       'Residential home selling',
-      'Property listings',
+      'First-time home buyers',
       'Market analysis'
     ],
     knowsLanguage: 'English',
     hasCredential: {
       '@type': 'EducationalOccupationalCredential',
-      name: 'Realtor®',
+      name: 'Massachusetts Real Estate Broker License',
       credentialCategory: 'professional license'
     },
-    // Fill these in with real profile URLs — sameAs is one of the strongest
-    // signals for entity verification across search and AI knowledge graphs
-    sameAs: [
-      // 'https://www.zillow.com/profile/EileenJonah',
-      // 'https://www.realtor.com/realestateagents/eileen-jonah',
-      // 'https://www.facebook.com/...',
-      // 'https://www.linkedin.com/in/...'
-    ].filter(Boolean)
+    sameAs: EILEEN_PROFILES
   })
 }

@@ -2,10 +2,12 @@ import { NextRequest, NextResponse } from 'next/server'
 import prisma from '@/prisma/client'
 import { getAgentListings } from '@/lib/actions/repliers/getAgentListings'
 import { createLog } from '@/lib/actions/log/createLog'
+import { submitToIndexNow } from '@/lib/seo/indexNow'
+import { SITE_URL } from '@/lib/schema/eileen'
 
 export async function GET(request: NextRequest) {
   const authHeader = request.headers.get('authorization')
-  if (authHeader !== `Bearer ${process.env.CRON_SECRET}`) {
+  if (!process.env.CRON_SECRET || authHeader !== `Bearer ${process.env.CRON_SECRET}`) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }
 
@@ -17,6 +19,8 @@ export async function GET(request: NextRequest) {
     })
 
     const listings = result?.listings ?? []
+    const previous = await prisma.eileenListing.findMany({ select: { mlsNumber: true } })
+    const previousMlsNumbers = new Set(previous.map((l) => l.mlsNumber))
 
     // Upsert every currently active listing
     await Promise.all(
@@ -55,10 +59,22 @@ export async function GET(request: NextRequest) {
       }
     })
 
+    // Tell Bing about listings that were added or went off-market (sold, withdrawn)
+    const activeSet = new Set<string>(activeMlsNumbers)
+    const changedMlsNumbers = [
+      ...activeMlsNumbers.filter((mls: string) => !previousMlsNumbers.has(mls)),
+      ...[...previousMlsNumbers].filter((mls) => !activeSet.has(mls))
+    ]
+    const changedUrls = changedMlsNumbers.map((mls) => `${SITE_URL}/listings/${mls}`)
+    const indexNowSubmitted =
+      changedUrls.length > 0 &&
+      (await submitToIndexNow([SITE_URL, `${SITE_URL}/sold`, ...changedUrls]).catch(() => false))
+
     await createLog({
       action: 'CRON_SYNC_EILEEN_LISTINGS',
       message: `Synced ${listings.length} active listings, removed ${deleted.count} stale entries`,
-      entity: 'EileenListing'
+      entity: 'EileenListing',
+      metadata: { changedListings: changedUrls.length, indexNowSubmitted }
     })
 
     return NextResponse.json({

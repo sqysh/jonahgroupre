@@ -1,19 +1,10 @@
-import { Metadata } from 'next'
 import HomeHero from './_components/HomeHero'
 import PropertySearch from './_components/PropertySearch'
 import FindAProperty from './_components/FindAProperty'
 import { RepliersResponse } from '@/lib/actions/repliers/getListings'
-
-export const metadata: Metadata = {
-  title: 'Eileen Jonah - Realtor® | Century 21 North East | Massachusetts Real Estate',
-  description: `Eileen Jonah is a licensed Realtor® with Century 21 North East specializing in Massachusetts residential real estate. Explore real-time property listings, market analysis, and expert guidance for buying or selling homes.`,
-  openGraph: {
-    title: 'Eileen Jonah - Realtor® | Massachusetts Real Estate Agent',
-    description:
-      'Licensed Realtor® with Century 21 North East specializing in residential property sales',
-    url: 'https://jonahgroupre.com'
-  }
-}
+import ReviewsSection from '@/components/common/ReviewsSection'
+import FaqSection from '@/components/common/FaqSection'
+import { HOME_FAQS } from '@/lib/schema/faq'
 
 export default function HomeClient({
   agentListings,
@@ -22,11 +13,22 @@ export default function HomeClient({
   agentListings: any
   allListings: RepliersResponse | null
 }) {
+  const eileenListings = agentListings?.listings ?? []
+
   return (
     <div className="min-h-screen w-full">
       <HomeHero listing={agentListings?.listings[0]} />
       <PropertySearch />
-      <FindAProperty allListings={agentListings?.listings ?? allListings} />
+      {eileenListings.length > 0 ? (
+        <FindAProperty listings={eileenListings} />
+      ) : (
+        <FindAProperty
+          listings={allListings?.listings ?? []}
+          subtitle="Homes for sale across the North Shore"
+        />
+      )}
+      <ReviewsSection />
+      <FaqSection title="North Shore Real Estate FAQ" faqs={HOME_FAQS} />
     </div>
   )
 }

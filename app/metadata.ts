@@ -1,10 +1,13 @@
 import { Metadata } from 'next'
 
 export const siteMetadata: Metadata = {
-  title: 'Eileen Jonah - Realtor® | Century 21 North East | Massachusetts Real Estate',
-  description: `Eileen Jonah is a licensed Realtor® with Century 21 North East specializing in Massachusetts residential real estate. Explore real-time property listings, market analysis, and expert guidance for buying or selling homes in Massachusetts.`,
+  title: 'Eileen Jonah - North Shore of Boston Realtor® | Century 21 North East',
+  description: `Eileen Jonah (Jonah-Daly) is a top-rated North Shore of Boston Realtor® with Century 21 North East in Lynn, MA — 25 years of experience and 2015 Massachusetts REALTOR® of the Year. Serving Swampscott, Lynn, Marblehead, Salem, Peabody, Beverly, and more.`,
   keywords: [
     'Eileen Jonah',
+    'Eileen Jonah-Daly',
+    'North Shore realtor',
+    'best realtor North Shore Boston',
     'Realtor®',
     'Century 21 North East',
     'Massachusetts real estate agent',
@@ -43,9 +46,9 @@ export const siteMetadata: Metadata = {
   openGraph: {
     type: 'website',
     url: 'https://www.jonahgroupre.com',
-    title: 'Eileen Jonah - Realtor® | Massachusetts Real Estate Agent',
+    title: 'Eileen Jonah - North Shore of Boston Realtor® | Century 21 North East',
     description:
-      'Licensed Realtor® with Century 21 North East specializing in residential property sales and purchases',
+      'Top-rated North Shore Realtor® — 25 years of experience and 2015 Massachusetts REALTOR® of the Year.',
     siteName: 'Eileen Jonah - Century 21 North East',
     images: [
       {
@@ -59,15 +62,12 @@ export const siteMetadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Eileen Jonah - Realtor® | Massachusetts Real Estate',
+    title: 'Eileen Jonah - North Shore of Boston Realtor® | Century 21 North East',
     description:
-      'Expert real estate agent with Century 21 North East. Browse listings and find your ideal Massachusetts home.',
+      'Top-rated North Shore Realtor® — 25 years of experience and 2015 Massachusetts REALTOR® of the Year.',
     images: [
       'https://firebasestorage.googleapis.com/v0/b/devon-hunt-nextjs.appspot.com/o/images%2Feileen-rp-4.png?alt=media&token=a9b5b5e8-1a69-4baa-8a86-49addbe1f973'
     ]
-  },
-  alternates: {
-    canonical: 'https://www.jonahgroupre.com'
   },
   verification: {
     google: 'OuxeEZp64qrl0BNdNXTTebxFxZ5WpGiugUNVOTZoWxc' // just the content value, not the whole meta tag

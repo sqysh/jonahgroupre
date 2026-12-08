@@ -6,7 +6,7 @@ import ListingDetailsImageCarousel from '@/app/(public)/listings/[mlsNumber]/_co
 import DetailsGridOne from '@/app/(public)/listings/[mlsNumber]/_components/DetailsGridOne'
 import DetailsGridTwo from '@/app/(public)/listings/[mlsNumber]/_components/DetailsGridTwo'
 import DetailsGridThree from '@/app/(public)/listings/[mlsNumber]/_components/DetailsGridThree'
-import { addCommas } from '@/lib/utils/_shared.utils'
+import { addCommas, toJsonLd } from '@/lib/utils/_shared.utils'
 import dynamic from 'next/dynamic'
 import { ChevronRight, Send } from 'lucide-react'
 import { ContactForm } from '../../contact/_components/ContactForm'
@@ -39,7 +39,7 @@ const ListingDetailsClient = ({ listing }: { listing: any | null }) => {
   const SITE_URL = 'https://www.jonahgroupre.com'
 
   const breadcrumbJsonLd = {
-    __html: JSON.stringify({
+    __html: toJsonLd({
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
       itemListElement: [
@@ -109,9 +109,9 @@ const ListingDetailsClient = ({ listing }: { listing: any | null }) => {
         <div className="max-w-3xl px-3 1240:px-0 990:max-w-247.5 lg:max-w-300 absolute bottom-0 left-1/2 -translate-x-1/2 w-full">
           <div className="max-w-screen-sm bg-black/70">
             <div className="text-white p-4 sm:p-6">
-              <h2 className="text-2xl sm:text-4xl font-bold mb-3 leading-tight">
+              <h1 className="text-2xl sm:text-4xl font-bold mb-3 leading-tight">
                 {fullAddress}, {listing?.address?.city}
-              </h2>
+              </h1>
               <div className="flex items-center gap-2">
                 <p className="text-xl sm:text-2xl font-bold leading-6">
                   ${addCommas(listing?.listPrice)}

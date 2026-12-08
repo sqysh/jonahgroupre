@@ -2,18 +2,12 @@
 
 import Picture from '@/components/common/Picture'
 import { ContactForm } from '@/app/(public)/contact/_components/ContactForm'
-import { FacebookIcon } from '@/public/svg/social-media'
+import { FacebookIcon, InstagramIcon } from '@/public/svg/social-media'
+import ReviewsSection from '@/components/common/ReviewsSection'
 import { Send } from 'lucide-react'
-import { Metadata } from 'next'
 import { useState } from 'react'
 
 const eileenFb = 'https://www.facebook.com/EileenJonahDaly'
-
-export const metadata: Metadata = {
-  title: 'Eileen Jonah - North Shore MA Realtor® | Century 21 North East',
-  description:
-    'Meet Eileen Jonah, a North Shore Massachusetts Realtor® with 20+ years experience serving Swampscott, Lynn, Marblehead, Salem, Peabody, Beverly, and Danvers.'
-}
 
 export function EileenJonahClient() {
   const [bioExpanded, setBioExpanded] = useState(false)
@@ -27,6 +21,10 @@ export function EileenJonahClient() {
       {
         icon: FacebookIcon,
         externalLink: eileenFb
+      },
+      {
+        icon: InstagramIcon,
+        externalLink: 'https://www.instagram.com/eileenjonah/'
       }
     ],
     bio: "Over 20 years of real estate experience allows me to effectively help sellers and buyers navigate the complexities of the real estate transaction. I specialize in residential real estate across the North Shore of Boston, Massachusetts — including Swampscott, Lynn, Marblehead, Salem, Peabody, Beverly, and Danvers. A calm demeanor and attention to detail ensures that my clients home sale is in capable hands. Always one step ahead of the deal, I go above and beyond when it comes to client care and service. C21 North East's cutting edge technology and detailed marketing strategies play a large part in the buying and selling process, but my clients also receive direct and personal attention. \n Contact me anytime via cell (yes, I DO answer my phone) or email or text 7 days a week. With a degree in Business and Marketing from Simmons College, I take my continuing education seriously and know that in this ever-changing industry a REALTOR™ must be constantly learning to adapt. I am a registered Massachusetts REALTOR™.\n I also believe that community advocacy is an integral part of protecting home ownership; to that end, I am an active member of the local, state and national Association of REALTORS™. I have sat on several committees at the local North Shore Association of REALTORS™, I served as the 2015 President at NSAR and was awarded both the NSAR and Massachusetts 2015 REALTOR™ of the YEAR.\n As a full-time REALTOR™ it's my priority to connect with buyers and sellers to promote the value of homeownership in Massachusetts. In order to best serve our clients and agents, after 20 years of operating an independent family real estate company, JONAH REALTORS™ ,we joined C21 North East to enable us to offer the same highly localized market intelligence with the power of a Global Brand. Please contact me to learn more about selling, buying. My goal is to make you a client for life and leave you with the confidence to refer me to friends, family and associates."
@@ -72,7 +70,7 @@ export function EileenJonahClient() {
                         North East
                       </p>
                       <p className="text-sm text-muted-light dark:text-muted-dark leading-7 max-w-xs">
-                        Bringing 20+ years of local expertise combined with the power and reach of a
+                        Bringing 25 years of local expertise combined with the power and reach of a
                         global brand.
                       </p>
                     </div>
@@ -107,7 +105,7 @@ export function EileenJonahClient() {
                 <div className="space-y-6">
                   <div>
                     <p className="text-4xl font-bold text-primary-light dark:text-primary-dark">
-                      20+
+                      25
                     </p>
                     <p className="text-sm text-muted-light dark:text-muted-dark mt-2">
                       Years in Real Estate
@@ -214,6 +212,10 @@ export function EileenJonahClient() {
               </button>
             </div>
           </div>
+          <div className="mt-20 -mx-3 border-t border-border-light dark:border-border-dark">
+            <ReviewsSection />
+          </div>
+
           {/* Contact Form */}
           <div className="mt-20 pt-12 border-t border-border-light dark:border-border-dark">
             <div className="max-w-155 mx-auto w-full">

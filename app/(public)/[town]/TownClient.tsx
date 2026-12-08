@@ -6,13 +6,19 @@ import { RepliersListing } from '@/lib/types/repliers.types'
 import { ChevronRight, Award, Home as HomeIcon } from 'lucide-react'
 import { TownData } from '@/lib/schema/north-shore-towns'
 import { addCommas } from '@/lib/utils/_shared.utils'
+import FaqSection from '@/components/common/FaqSection'
+import MarketSnapshot from '@/components/listings/MarketSnapshot'
+import type { TownMarketStats } from '@/lib/actions/repliers/getTownMarketStats'
+import type { Faq } from '@/lib/schema/faq'
 
 interface TownClientProps {
   town: TownData
   listings: RepliersListing[]
+  faqs: Faq[]
+  marketStats: TownMarketStats | null
 }
 
-const TownClient = ({ town, listings }: TownClientProps) => {
+const TownClient = ({ town, listings, faqs, marketStats }: TownClientProps) => {
   return (
     <div className="bg-bg-light dark:bg-bg-dark">
       {/* Breadcrumb */}
@@ -119,6 +125,8 @@ const TownClient = ({ town, listings }: TownClientProps) => {
         </div>
       </div>
 
+      {marketStats && <MarketSnapshot stats={marketStats} />}
+
       {/* Live listings */}
       <div className="px-3 max-w-3xl 990:max-w-247.5 xl:max-w-300 mx-auto py-16">
         <div className="flex items-center justify-between mb-8">
@@ -195,6 +203,10 @@ const TownClient = ({ town, listings }: TownClientProps) => {
             </Link>
           </div>
         )}
+      </div>
+
+      <div className="border-t border-border-light dark:border-border-dark">
+        <FaqSection title={`${town.name} Real Estate FAQ`} faqs={faqs} />
       </div>
 
       {/* Back to areas */}

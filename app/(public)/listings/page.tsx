@@ -12,10 +12,13 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const params = await searchParams
   const countyFilter = params.county
-  const cityList = countyFilter ? MA_COUNTIES[countyFilter] : undefined
+  const cityList =
+    countyFilter && Object.hasOwn(MA_COUNTIES, countyFilter) ? MA_COUNTIES[countyFilter] : undefined
   const cityLabel = cityList?.join(', ') || params.city || 'North Shore Massachusetts'
 
   return {
+    // Filtered and paginated variants all point at the main listings page
+    alternates: { canonical: '/listings' },
     title: `Homes for Sale in ${cityLabel} | Eileen Jonah, Century 21 North East`,
     description: `Browse current listings in ${cityLabel} with Eileen Jonah, Realtor® at Century 21 North East. Live MLS data, updated daily.`
   }
@@ -28,7 +31,8 @@ export default async function ListingsPage({
 }) {
   const params = await searchParams
   const countyFilter = params.county
-  const cityList = countyFilter ? MA_COUNTIES[countyFilter] : undefined
+  const cityList =
+    countyFilter && Object.hasOwn(MA_COUNTIES, countyFilter) ? MA_COUNTIES[countyFilter] : undefined
 
   const data = await getListings({
     page: params.page ? parseInt(params.page) : 1,

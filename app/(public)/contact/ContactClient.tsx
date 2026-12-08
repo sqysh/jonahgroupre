@@ -13,9 +13,9 @@ export function ContactClient() {
         <div className="max-w-155 mx-auto w-full">
           {/* Header */}
           <div className="mb-10">
-            <h2 className="text-2xl sm:text-3xl font-bold uppercase text-text-light dark:text-text-dark mb-2">
-              Get in Touch
-            </h2>
+            <h1 className="text-2xl sm:text-3xl font-bold uppercase text-text-light dark:text-text-dark mb-2">
+              Contact Eileen Jonah
+            </h1>
             <div
               className="w-10 h-1 bg-primary-light dark:bg-primary-dark mb-4"
               aria-hidden="true"

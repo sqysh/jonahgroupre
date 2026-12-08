@@ -27,7 +27,7 @@ export default function HomeHero({ listing }: { listing: RepliersListing | null 
 
   return (
     <div className="relative w-full h-105 xs:h-120 sm:h-125">
-      <Video videoRef={videoRef} src="/videos/home-banner-video.mp4" />
+      <Video videoRef={videoRef} src="/videos/home-banner-video.mp4" poster="/images/home-banner-poster.jpg" />
 
       {/* Overlay */}
       <motion.div
@@ -49,21 +49,25 @@ export default function HomeHero({ listing }: { listing: RepliersListing | null 
               {/* Top Content Box */}
               <motion.div variants={fadeDown} className="text-white">
                 <div className="bg-black/60 px-4 py-3 sm:px-6 sm:py-4 w-full sm:w-fit">
+                  <h1 className="text-xs sm:text-sm uppercase tracking-widest font-semibold text-primary-dark mb-2">
+                    Eileen Jonah · North Shore of Boston Realtor®
+                  </h1>
+
                   {/* Mobile title */}
-                  <motion.h1
+                  <motion.h2
                     variants={fadeDown}
                     className="text-[22px] leading-tight font-semibold mb-2 sm:hidden"
                   >
                     {listing?.details?.style || listing?.class}
-                  </motion.h1>
+                  </motion.h2>
 
                   {/* Desktop title */}
-                  <motion.h1
+                  <motion.h2
                     variants={fadeDown}
                     className="text-[32px] font-semibold mb-3 hidden sm:block duration-200 hover:text-primary-dark"
                   >
                     {listing?.details?.style || listing?.class} {fullAddress} {cityState}
-                  </motion.h1>
+                  </motion.h2>
 
                   <div className="flex flex-col gap-y-2 md:flex-row md:items-end md:justify-between md:gap-0">
                     {/* Price */}
@@ -117,15 +121,15 @@ export default function HomeHero({ listing }: { listing: RepliersListing | null 
                   variants={fadeDown}
                   className="text-[22px] leading-tight font-semibold mb-3 sm:text-[32px] sm:mb-4"
                 >
-                  Featured Listings Coming Soon
+                  Eileen Jonah, North Shore of Boston Realtor®
                 </motion.h1>
 
                 <motion.p
                   variants={fadeUp}
                   className="text-border-light text-xs sm:text-sm mb-5 sm:mb-6 max-w-70 sm:max-w-md leading-relaxed"
                 >
-                  Check back soon or contact Eileen to learn about available properties in
-                  Massachusetts.
+                  25 years helping buyers and sellers across the North Shore. Contact Eileen to
+                  learn about homes for sale in Swampscott, Lynn, Marblehead, Salem, and beyond.
                 </motion.p>
 
                 <motion.div variants={fadeUp}>
