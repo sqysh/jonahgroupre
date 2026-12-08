@@ -1,7 +1,8 @@
 'use client'
 
 import { useEffect } from 'react'
-import useForm from '@/lib/hooks/useForm'
+import { useForm } from 'react-hook-form'
+import { zodResolver } from '@hookform/resolvers/zod'
 import {
   ALL_TYPES_OPTIONS,
   BATHROOM_OPTIONS,
@@ -10,87 +11,70 @@ import {
   MIN_PRICE_OPTIONS,
   STATUS_OPTIONS
 } from '@/lib/constants/form-select-options.constants'
-import { ADVANCED_SEARCH_FIELDS } from '@/lib/constants/form-input-fields'
+import {
+  emptyPropertySearch,
+  propertySearchSchema,
+  PropertySearchQuery,
+  PropertySearchValues
+} from '@/lib/schemas/propertySearch.schema'
 import { useRouter, useSearchParams } from 'next/navigation'
-import cleanInputs from '@/lib/utils/cleanInputs'
 import { Filter, Rotate3d, Search } from 'lucide-react'
 import { getPropertySearchFormStyles } from '@/lib/utils/listings.utils'
 
 export default function PropertySearchForm({ type }: { type: string }) {
   const router = useRouter()
-  const { inputs, handleInput, handleSelect, setInputs } = useForm(ADVANCED_SEARCH_FIELDS)
   const searchParams = useSearchParams()
   const styles = getPropertySearchFormStyles(type)
+  const { register, handleSubmit, reset } = useForm<
+    PropertySearchValues,
+    unknown,
+    PropertySearchQuery
+  >({
+    resolver: zodResolver(propertySearchSchema),
+    defaultValues: emptyPropertySearch
+  })
 
-  // Sync URL params with form inputs on mount and when URL changes
+  // Fill the form from the URL (the params written by onSubmit below)
   useEffect(() => {
-    const urlInputs: any = {}
+    const plus = (value: string | null) => (value ? `${value}+` : '')
+    reset({
+      class: searchParams.get('class') ?? '',
+      status: searchParams.get('standardStatus') ?? '',
+      bedrooms: plus(searchParams.get('minBedrooms')),
+      totalBaths: plus(searchParams.get('minBaths')),
+      minPrice: searchParams.get('minPrice') ?? '',
+      maxPrice: searchParams.get('maxPrice') ?? '',
+      mlsNumber: searchParams.get('mlsNumber') ?? ''
+    })
+  }, [searchParams, reset])
 
-    // Map Repliers API params back to form field names
-    if (searchParams.get('class')) urlInputs.class = searchParams.get('class')
-    if (searchParams.get('status')) urlInputs.status = searchParams.get('status')
-    if (searchParams.get('numBedrooms'))
-      urlInputs.numBedrooms = searchParams.get('numBedrooms') + '+'
-    if (searchParams.get('numBathrooms'))
-      urlInputs.numBathrooms = searchParams.get('numBathrooms') + '+'
-    if (searchParams.get('minPrice')) urlInputs.minPrice = searchParams.get('minPrice')
-    if (searchParams.get('maxPrice')) urlInputs.maxPrice = searchParams.get('maxPrice')
-    if (searchParams.get('minSqft'))
-      urlInputs.minSqft = parseInt(searchParams.get('minSqft') || '0')
-    if (searchParams.get('maxSqft'))
-      urlInputs.maxSqft = parseInt(searchParams.get('maxSqft') || '10000')
-    if (searchParams.get('city')) urlInputs.city = searchParams.get('city')
-    if (searchParams.get('mlsNumber')) urlInputs.mlsNumber = searchParams.get('mlsNumber')
-
-    if (Object.keys(urlInputs).length > 0) {
-      setInputs((prev: any) => ({ ...prev, ...urlInputs }))
+  const onSubmit = (values: PropertySearchQuery) => {
+    // Map form fields to Repliers API params, dropping empty ones
+    const mapped: Record<string, string> = {
+      class: values.class,
+      standardStatus: values.status,
+      minBedrooms: values.bedrooms.replace('+', ''),
+      minBaths: values.totalBaths.replace('+', ''),
+      minPrice: values.minPrice,
+      maxPrice: values.maxPrice,
+      mlsNumber: values.mlsNumber
     }
-  }, [searchParams, setInputs])
+    const params = new URLSearchParams(Object.entries(mapped).filter(([, value]) => value !== ''))
 
-  const handleSubmitPropertySearch = (e: { preventDefault: () => void }) => {
-    e.preventDefault()
-    const cleanedInputs = cleanInputs(inputs)
-
-    if (Object.keys(cleanedInputs).length > 0) {
-      // Map old field names to new Repliers API params
-      const mappedInputs: Record<string, string> = {}
-
-      if (cleanedInputs.class) mappedInputs.class = String(cleanedInputs.class)
-      if (cleanedInputs.status) mappedInputs.standardStatus = cleanedInputs.status
-
-      // CRITICAL: Strip the "+" before sending to API
-      if (cleanedInputs.bedrooms) {
-        mappedInputs.minBedrooms = String(cleanedInputs.bedrooms).replace('+', '')
-      }
-      if (cleanedInputs.totalBaths) {
-        mappedInputs.minBaths = String(cleanedInputs.totalBaths).replace('+', '')
-      }
-
-      if (cleanedInputs.minPrice) mappedInputs.minPrice = String(cleanedInputs.minPrice)
-      if (cleanedInputs.maxPrice) mappedInputs.maxPrice = String(cleanedInputs.maxPrice)
-      if (cleanedInputs.minSqft) mappedInputs.minSqft = String(cleanedInputs.minSqft)
-      if (cleanedInputs.maxSqft) mappedInputs.maxSqft = String(cleanedInputs.maxSqft)
-      if (cleanedInputs.mlsNumber) mappedInputs.mlsNumber = String(cleanedInputs.mlsNumber)
-      if (cleanedInputs.city) mappedInputs.city = String(cleanedInputs.city)
-
-      const queryString = new URLSearchParams(mappedInputs).toString()
-      router.push(`/listings?${queryString}`)
-    }
+    if (params.size > 0) router.push(`/listings?${params.toString()}`)
   }
 
   const handleReset = (e: { preventDefault: () => void }) => {
     e.preventDefault()
-    setInputs({})
+    reset(emptyPropertySearch)
     router.push('/listings')
   }
 
   return (
-    <form onSubmit={handleSubmitPropertySearch}>
+    <form onSubmit={handleSubmit(onSubmit)} noValidate>
       <div className={styles.form}>
         <select
-          name="class"
-          onChange={handleSelect}
-          value={(inputs.class as string) || ''}
+          {...register('class')}
           className={styles.inputs}
           aria-label="Property Type"
           tabIndex={0}
@@ -103,9 +87,7 @@ export default function PropertySearchForm({ type }: { type: string }) {
         </select>
 
         <select
-          name="status"
-          onChange={handleSelect}
-          value={(inputs.status as string) || ''}
+          {...register('status')}
           className={styles.inputs}
           aria-label="Property Status"
           tabIndex={0}
@@ -118,9 +100,7 @@ export default function PropertySearchForm({ type }: { type: string }) {
         </select>
 
         <select
-          name="bedrooms"
-          onChange={handleSelect}
-          value={(inputs.bedrooms as string) || ''}
+          {...register('bedrooms')}
           className={styles.inputs}
           aria-label="Bedrooms"
           tabIndex={0}
@@ -133,9 +113,7 @@ export default function PropertySearchForm({ type }: { type: string }) {
         </select>
 
         <select
-          name="totalBaths"
-          onChange={handleSelect}
-          value={(inputs.totalBaths as string) || ''}
+          {...register('totalBaths')}
           className={styles.inputs}
           aria-label="Bathrooms"
           tabIndex={0}
@@ -149,9 +127,7 @@ export default function PropertySearchForm({ type }: { type: string }) {
 
         <div className={styles.minMaxContainer}>
           <select
-            name="minPrice"
-            onChange={handleSelect}
-            value={(inputs.minPrice as string) || ''}
+            {...register('minPrice')}
             className={`w-full ${styles.inputs}`}
             aria-label="Min Price"
             tabIndex={0}
@@ -163,9 +139,7 @@ export default function PropertySearchForm({ type }: { type: string }) {
             ))}
           </select>
           <select
-            name="maxPrice"
-            onChange={handleSelect}
-            value={(inputs.maxPrice as string) || ''}
+            {...register('maxPrice')}
             className={`w-full ${styles.inputs}`}
             aria-label="Max Price"
             tabIndex={0}
@@ -179,12 +153,11 @@ export default function PropertySearchForm({ type }: { type: string }) {
         </div>
 
         <input
-          name="mlsNumber"
-          onChange={handleInput}
-          value={(inputs.mlsNumber as string) || ''}
+          {...register('mlsNumber')}
           className={styles.inputs}
           aria-label="MLS Number"
           placeholder="MLS Number"
+          maxLength={20}
         />
 
         <div className={`${styles.button} flex gap-x-2 items-center w-full justify-end`}>

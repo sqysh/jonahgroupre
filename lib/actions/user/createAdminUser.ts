@@ -1,14 +1,17 @@
 'use server'
 
 import prisma from '@/prisma/client'
-import { auth } from '../../auth/auth'
+import { requireRole } from '../../auth/requireRole'
 import { createLog } from '../log/createLog'
+import { adminUserSchema, AdminUserValues } from '../../schemas/user.schema'
 
-export async function createAdminUser(email: string, firstName: string, lastName: string) {
-  const session = await auth()
-  if (!session || session.user.role !== 'SUPER_USER') {
-    return { success: false, error: 'Unauthorized' }
-  }
+export async function createAdminUser(input: AdminUserValues) {
+  const creator = await requireRole(['SUPER_USER'])
+  if (!creator) return { success: false, error: 'Unauthorized' }
+
+  const parsed = adminUserSchema.safeParse(input)
+  if (!parsed.success) return { success: false, error: 'Invalid user details.' }
+  const { email, firstName, lastName } = parsed.data
 
   try {
     const existing = await prisma.user.findUnique({ where: { email } })
@@ -18,17 +21,12 @@ export async function createAdminUser(email: string, firstName: string, lastName
       data: { email, firstName, lastName, role: 'ADMIN' }
     })
 
-    const creator = await prisma.user.findUnique({
-      where: { id: session.user.id },
-      select: { firstName: true, lastName: true }
-    })
-
     await createLog({
       action: 'USER_CREATED',
-      message: `${creator?.firstName} ${creator?.lastName} created admin account for ${firstName} ${lastName}`,
+      message: `${creator.firstName} ${creator.lastName} created admin account for ${firstName} ${lastName}`,
       entity: 'User',
       entityId: user.id,
-      metadata: { email, role: 'ADMIN', createdBy: session.user.id }
+      metadata: { email, role: 'ADMIN', createdBy: creator.id }
     })
 
     return { success: true }

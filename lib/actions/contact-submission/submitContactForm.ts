@@ -3,26 +3,39 @@
 import prisma from '@/prisma/client'
 import { createLog } from '../log/createLog'
 import { sendContactSubmission } from '../../email/sendContactSubmission'
+import { getClientIp } from '../../utils/rateLimit'
+import { contactSchema, ContactFormValues } from '../../schemas/contact.schema'
 
-export async function submitContactForm(data: {
-  firstName: string
-  lastName: string
-  email?: string
-  phoneNumber?: string
-  propertyType?: string
-  priceRange?: string
-  timeframe?: string
-  subject: string
-  message: string
-}) {
+const MAX_PER_HOUR = 3
+
+export async function submitContactForm(input: ContactFormValues) {
+  // Honeypot: the hidden "website" field is only filled in by bots. Pretend it worked.
+  if (input.website) return { success: true }
+
+  const parsed = contactSchema.safeParse(input)
+  if (!parsed.success) return { success: false, error: 'Invalid submission' }
+  const data = parsed.data
+  const ipAddress = await getClientIp()
+
   try {
-    const submission = await prisma.contactSubmission.create({ data })
+    const recent = await prisma.contactSubmission.count({
+      where: { ipAddress, createdAt: { gte: new Date(Date.now() - 60 * 60 * 1000) } }
+    })
+    if (recent >= MAX_PER_HOUR) {
+      return {
+        success: false,
+        error: 'Too many messages sent. Please try again later or call us directly.'
+      }
+    }
+
+    const submission = await prisma.contactSubmission.create({ data: { ...data, ipAddress } })
 
     await createLog({
       action: 'CONTACT_FORM_SUBMITTED',
       message: `${data.firstName} ${data.lastName} filled out a contact form`,
       entity: 'ContactSubmission',
       entityId: submission.id,
+      ipAddress,
       metadata: {
         email: data.email,
         propertyType: data.propertyType,

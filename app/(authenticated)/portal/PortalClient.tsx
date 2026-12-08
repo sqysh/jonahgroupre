@@ -1,6 +1,8 @@
 'use client'
 
 import { useState } from 'react'
+import { useForm } from 'react-hook-form'
+import { zodResolver } from '@hookform/resolvers/zod'
 import { useRouter } from 'next/navigation'
 import {
   User,
@@ -31,6 +33,12 @@ import Link from 'next/link'
 import { createAdminUser } from '@/lib/actions/user/createAdminUser'
 import { deleteUser } from '@/lib/actions/user/deleteUser'
 import { deleteContactSubmission } from '@/lib/actions/contact-submission/deleteContactSubmission'
+import {
+  adminUserSchema,
+  AdminUserValues,
+  profileSchema,
+  ProfileValues
+} from '@/lib/schemas/user.schema'
 
 interface PortalClientProps {
   user: {
@@ -53,16 +61,19 @@ interface PortalClientProps {
 
 export default function PortalClient({ user, submissions, users }: PortalClientProps) {
   const router = useRouter()
-  const [firstName, setFirstName] = useState(user.firstName ?? '')
-  const [lastName, setLastName] = useState(user.lastName ?? '')
-  const [saving, setSaving] = useState(false)
+  const profileForm = useForm<ProfileValues>({
+    resolver: zodResolver(profileSchema),
+    defaultValues: { firstName: user.firstName ?? '', lastName: user.lastName ?? '' }
+  })
   const [saveMsg, setSaveMsg] = useState<string | null>(null)
   const [expandedId, setExpandedId] = useState<string | null>(null)
   const [statuses, setStatuses] = useState<Record<string, string>>(
     Object.fromEntries(submissions.map((s) => [s.id, s.status]))
   )
-  const [adminForm, setAdminForm] = useState({ email: '', firstName: '', lastName: '' })
-  const [adminSaving, setAdminSaving] = useState(false)
+  const adminForm = useForm<AdminUserValues>({
+    resolver: zodResolver(adminUserSchema),
+    defaultValues: { email: '', firstName: '', lastName: '' }
+  })
   const [adminMsg, setAdminMsg] = useState<string | null>(null)
   const [adminError, setAdminError] = useState<string | null>(null)
 
@@ -80,30 +91,19 @@ export default function PortalClient({ user, submissions, users }: PortalClientP
     setDeletingSubmissionId(null)
   }
 
-  const handleAdminInput = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const { name, value } = e.target
-    setAdminForm((prev) => ({ ...prev, [name]: value }))
-  }
-
-  const handleCreateAdmin = async () => {
-    if (!adminForm.email || !adminForm.firstName || !adminForm.lastName) {
-      setAdminError('All fields are required.')
-      return
-    }
-    setAdminSaving(true)
+  const handleCreateAdmin = async (values: AdminUserValues) => {
     setAdminError(null)
     setAdminMsg(null)
 
-    const result = await createAdminUser(adminForm.email, adminForm.firstName, adminForm.lastName)
+    const result = await createAdminUser(values)
 
     if (result.success) {
       router.refresh()
       setAdminMsg('Admin user created.')
-      setAdminForm({ email: '', firstName: '', lastName: '' })
+      adminForm.reset()
     } else {
       setAdminError(result.error ?? 'Failed to create user.')
     }
-    setAdminSaving(false)
     setTimeout(() => {
       setAdminMsg(null)
       setAdminError(null)
@@ -123,16 +123,14 @@ export default function PortalClient({ user, submissions, users }: PortalClientP
     setDeletingId(null)
   }
 
-  const handleSaveProfile = async () => {
-    setSaving(true)
-    const result = await updateUserName(firstName, lastName)
+  const handleSaveProfile = async (values: ProfileValues) => {
+    const result = await updateUserName(values)
     if (result.success) {
       setSaveMsg('Saved!')
       router.refresh()
     } else {
       setSaveMsg('Failed to save.')
     }
-    setSaving(false)
     setTimeout(() => setSaveMsg(null), 3000)
   }
 
@@ -231,7 +229,11 @@ export default function PortalClient({ user, submissions, users }: PortalClientP
             </h2>
           </div>
 
-          <div className="flex flex-col gap-4">
+          <form
+            onSubmit={profileForm.handleSubmit(handleSaveProfile)}
+            noValidate
+            className="flex flex-col gap-4"
+          >
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="flex flex-col gap-1.5">
                 <label
@@ -243,12 +245,17 @@ export default function PortalClient({ user, submissions, users }: PortalClientP
                 <input
                   id="firstName"
                   type="text"
-                  value={firstName}
-                  onChange={(e) => setFirstName(e.target.value)}
+                  {...profileForm.register('firstName')}
+                  aria-invalid={!!profileForm.formState.errors.firstName}
                   className="bg-bg-light dark:bg-bg-dark border border-border-light dark:border-border-dark px-3 py-2.5 text-sm text-text-light dark:text-text-dark placeholder:text-muted-light dark:placeholder:text-muted-dark focus:border-primary-light dark:focus:border-primary-dark focus:outline-none transition-colors duration-200"
                   placeholder="First name"
                   aria-label="First name"
                 />
+                {profileForm.formState.errors.firstName && (
+                  <p role="alert" className="text-xs text-red-500">
+                    {profileForm.formState.errors.firstName.message}
+                  </p>
+                )}
               </div>
               <div className="flex flex-col gap-1.5">
                 <label
@@ -260,12 +267,17 @@ export default function PortalClient({ user, submissions, users }: PortalClientP
                 <input
                   id="lastName"
                   type="text"
-                  value={lastName}
-                  onChange={(e) => setLastName(e.target.value)}
+                  {...profileForm.register('lastName')}
+                  aria-invalid={!!profileForm.formState.errors.lastName}
                   className="bg-bg-light dark:bg-bg-dark border border-border-light dark:border-border-dark px-3 py-2.5 text-sm text-text-light dark:text-text-dark placeholder:text-muted-light dark:placeholder:text-muted-dark focus:border-primary-light dark:focus:border-primary-dark focus:outline-none transition-colors duration-200"
                   placeholder="Last name"
                   aria-label="Last name"
                 />
+                {profileForm.formState.errors.lastName && (
+                  <p role="alert" className="text-xs text-red-500">
+                    {profileForm.formState.errors.lastName.message}
+                  </p>
+                )}
               </div>
             </div>
 
@@ -280,16 +292,16 @@ export default function PortalClient({ user, submissions, users }: PortalClientP
                 <span />
               )}
               <button
-                onClick={handleSaveProfile}
-                disabled={saving}
+                type="submit"
+                disabled={profileForm.formState.isSubmitting}
                 aria-label="Save profile"
                 className="flex items-center gap-2 px-5 py-2.5 bg-primary-light dark:bg-primary-dark text-white dark:text-bg-dark text-xs font-bold uppercase hover:bg-button-light dark:hover:bg-button-dark transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-light dark:focus-visible:ring-primary-dark disabled:opacity-50"
               >
                 <Save className="w-3.5 h-3.5" aria-hidden="true" />
-                {saving ? 'Saving...' : 'Save'}
+                {profileForm.formState.isSubmitting ? 'Saving...' : 'Save'}
               </button>
             </div>
-          </div>
+          </form>
         </section>
 
         {/* Submissions */}
@@ -566,7 +578,11 @@ export default function PortalClient({ user, submissions, users }: PortalClientP
             </h2>
           </div>
 
-          <div className="flex flex-col gap-4">
+          <form
+            onSubmit={adminForm.handleSubmit(handleCreateAdmin)}
+            noValidate
+            className="flex flex-col gap-4"
+          >
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="flex flex-col gap-1.5">
                 <label
@@ -577,14 +593,18 @@ export default function PortalClient({ user, submissions, users }: PortalClientP
                 </label>
                 <input
                   id="adminFirstName"
-                  name="firstName"
                   type="text"
-                  value={adminForm.firstName}
-                  onChange={handleAdminInput}
+                  {...adminForm.register('firstName')}
+                  aria-invalid={!!adminForm.formState.errors.firstName}
                   placeholder="First name"
                   aria-label="Admin first name"
                   className="bg-bg-light dark:bg-bg-dark border border-border-light dark:border-border-dark px-3 py-2.5 text-sm text-text-light dark:text-text-dark placeholder:text-placeholder-light dark:placeholder:text-placeholder-dark focus:border-primary-light dark:focus:border-primary-dark focus:outline-none transition-colors duration-200"
                 />
+                {adminForm.formState.errors.firstName && (
+                  <p role="alert" className="text-xs text-red-500">
+                    {adminForm.formState.errors.firstName.message}
+                  </p>
+                )}
               </div>
               <div className="flex flex-col gap-1.5">
                 <label
@@ -595,14 +615,18 @@ export default function PortalClient({ user, submissions, users }: PortalClientP
                 </label>
                 <input
                   id="adminLastName"
-                  name="lastName"
                   type="text"
-                  value={adminForm.lastName}
-                  onChange={handleAdminInput}
+                  {...adminForm.register('lastName')}
+                  aria-invalid={!!adminForm.formState.errors.lastName}
                   placeholder="Last name"
                   aria-label="Admin last name"
                   className="bg-bg-light dark:bg-bg-dark border border-border-light dark:border-border-dark px-3 py-2.5 text-sm text-text-light dark:text-text-dark placeholder:text-placeholder-light dark:placeholder:text-placeholder-dark focus:border-primary-light dark:focus:border-primary-dark focus:outline-none transition-colors duration-200"
                 />
+                {adminForm.formState.errors.lastName && (
+                  <p role="alert" className="text-xs text-red-500">
+                    {adminForm.formState.errors.lastName.message}
+                  </p>
+                )}
               </div>
             </div>
 
@@ -615,14 +639,18 @@ export default function PortalClient({ user, submissions, users }: PortalClientP
               </label>
               <input
                 id="adminEmail"
-                name="email"
                 type="email"
-                value={adminForm.email}
-                onChange={handleAdminInput}
+                {...adminForm.register('email')}
+                aria-invalid={!!adminForm.formState.errors.email}
                 placeholder="email@example.com"
                 aria-label="Admin email address"
                 className="bg-bg-light dark:bg-bg-dark border border-border-light dark:border-border-dark px-3 py-2.5 text-sm text-text-light dark:text-text-dark placeholder:text-placeholder-light dark:placeholder:text-placeholder-dark focus:border-primary-light dark:focus:border-primary-dark focus:outline-none transition-colors duration-200"
               />
+              {adminForm.formState.errors.email && (
+                <p role="alert" className="text-xs text-red-500">
+                  {adminForm.formState.errors.email.message}
+                </p>
+              )}
             </div>
 
             <div className="flex items-center justify-between pt-1">
@@ -639,16 +667,16 @@ export default function PortalClient({ user, submissions, users }: PortalClientP
               {!adminError && !adminMsg && <span />}
 
               <button
-                onClick={handleCreateAdmin}
-                disabled={adminSaving}
+                type="submit"
+                disabled={adminForm.formState.isSubmitting}
                 aria-label="Create admin user"
                 className="flex items-center gap-2 px-5 py-2.5 bg-primary-light dark:bg-primary-dark text-white dark:text-bg-dark text-xs font-bold uppercase hover:bg-button-light dark:hover:bg-button-dark transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-light dark:focus-visible:ring-primary-dark disabled:opacity-50"
               >
                 <UserPlus className="w-3.5 h-3.5" aria-hidden="true" />
-                {adminSaving ? 'Creating...' : 'Create'}
+                {adminForm.formState.isSubmitting ? 'Creating...' : 'Create'}
               </button>
             </div>
-          </div>
+          </form>
         </section>
       </div>
     </main>
