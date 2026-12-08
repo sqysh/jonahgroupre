@@ -1,4 +1,5 @@
 import './globals.css'
+import { Analytics } from '@vercel/analytics/next'
 import 'ol/ol.css'
 import { RootLayoutWrapper } from './root-layout'
 import { siteMetadata } from './metadata'
@@ -25,6 +26,7 @@ export default async function RootLayout({
       </head>
       <body>
         <RootLayoutWrapper>{children}</RootLayoutWrapper>
+        <Analytics />
       </body>
     </html>
   )
