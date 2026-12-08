@@ -4,6 +4,7 @@ import { Metadata } from 'next'
 import { Suspense } from 'react'
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/sold' },
   title: 'Sold Listings | Eileen Jonah, Century 21 North East',
   description:
     "Browse Eileen Jonah's recently sold properties across the North Shore of Boston, Massachusetts — Swampscott, Lynn, Marblehead, Salem, Peabody, Beverly, and Danvers."

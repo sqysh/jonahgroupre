@@ -8,11 +8,12 @@ import { RepliersListing } from '@/lib/types/repliers.types'
 interface PropertyCardProps {
   property: RepliersListing
   index: number
+  sold?: boolean
 }
 
 const addCommas = (num: number) => num.toLocaleString()
 
-const ListingsPropertyCard: FC<PropertyCardProps> = ({ property, index }) => {
+const ListingsPropertyCard: FC<PropertyCardProps> = ({ property, index, sold = false }) => {
   return (
     <Link
       href={`/listings/${property?.mlsNumber}`}
@@ -32,7 +33,7 @@ const ListingsPropertyCard: FC<PropertyCardProps> = ({ property, index }) => {
               />
               <div className="absolute top-3 left-3">
                 <span className="bg-primary-light dark:bg-primary-dark text-white dark:text-bg-dark text-xs font-semibold px-2 py-1">
-                  {property?.type === 'Sale' ? 'For Sale' : 'For Rent'}
+                  {sold ? 'Sold' : property?.type === 'Sale' ? 'For Sale' : 'For Rent'}
                 </span>
               </div>
             </div>
@@ -52,10 +53,10 @@ const ListingsPropertyCard: FC<PropertyCardProps> = ({ property, index }) => {
           {/* Price */}
           <div className="flex items-baseline gap-2 mb-3">
             <span className="font-bold text-primary-light dark:text-primary-dark text-xs">
-              Start From
+              {sold ? (property?.soldPrice ? 'Sold For' : 'Listed At') : 'Start From'}
             </span>
             <p className="font-bold text-text-light dark:text-text-dark leading-6">
-              ${addCommas(property?.listPrice)}
+              ${addCommas((sold && property?.soldPrice) || property?.listPrice)}
             </p>
           </div>
 

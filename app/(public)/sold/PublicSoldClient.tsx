@@ -1,12 +1,22 @@
 'use client'
 
+import Link from 'next/link'
 import { useRouter, useSearchParams } from 'next/navigation'
+import { ArrowRight } from 'lucide-react'
 import ListingsPropertyCard from '@/components/listings/ListingsPropertyCard'
 import { RepliersListing } from '@/lib/types/repliers.types'
 
-export function PublicSoldClient({ data }: any) {
+interface SoldData {
+  listings: RepliersListing[]
+  count: number
+  page: number
+  numPages: number
+}
+
+export function PublicSoldClient({ data }: { data: SoldData | null }) {
   const router = useRouter()
   const searchParams = useSearchParams()
+  const listings = data?.listings ?? []
 
   const handlePageChange = (newPage: number) => {
     const current = new URLSearchParams(Array.from(searchParams.entries()))
@@ -16,58 +26,95 @@ export function PublicSoldClient({ data }: any) {
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
+  const pageButtonClass =
+    'px-5 py-2.5 border border-border-light dark:border-border-dark bg-bg-light dark:bg-bg-dark text-text-light dark:text-text-dark text-sm font-semibold uppercase hover:border-primary-light dark:hover:border-primary-dark hover:text-primary-light dark:hover:text-primary-dark transition-colors duration-200 disabled:opacity-40 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-light dark:focus-visible:ring-primary-dark'
+
   return (
-    <div className="min-h-dvh bg-gray-50">
+    <div className="min-h-screen bg-bg-light dark:bg-bg-dark">
       {/* Header */}
-      <div className="bg-white border-b border-gray-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-          <h1 className="text-3xl font-bold text-gray-900 mb-2">Sold Properties</h1>
-          <p className="text-gray-600">
-            Showing {data.listings.length} of {data.count.toLocaleString()} properties
+      <div className="bg-surface-light dark:bg-surface-dark border-b border-border-light dark:border-border-dark">
+        <div className="max-w-300 mx-auto px-4 sm:px-6 py-8">
+          <h1 className="text-2xl sm:text-3xl font-bold uppercase text-text-light dark:text-text-dark mb-1">
+            Sold Properties
+          </h1>
+          <div
+            className="w-10 h-1 bg-primary-light dark:bg-primary-dark mt-3 mb-4"
+            aria-hidden="true"
+          />
+          <p className="text-sm text-muted-light dark:text-muted-dark">
+            Homes Eileen Jonah has recently sold across the North Shore of Boston
+            {data && data.count > 0 && <> · {data.count.toLocaleString()} sold</>}
           </p>
         </div>
       </div>
+
       {/* Listings Grid */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        {data.listings.length === 0 ? (
-          <div className="text-center py-12">
-            <p className="text-gray-500 text-lg">No properties found matching your criteria.</p>
-            <button
-              onClick={() => router.push('/sold')}
-              className="mt-4 text-orange-500 hover:text-orange-600 font-medium"
+      <div className="max-w-300 mx-auto px-4 sm:px-6 py-8 sm:py-12">
+        {listings.length === 0 ? (
+          <div className="text-center py-16">
+            <p className="text-muted-light dark:text-muted-dark text-base mb-4">
+              {data ? 'No sold properties to show right now.' : 'Sold properties could not be loaded. Please try again shortly.'}
+            </p>
+            <Link
+              href="/listings"
+              className="text-sm font-semibold uppercase text-primary-light dark:text-primary-dark hover:underline focus-visible:outline-none focus-visible:underline"
             >
-              Clear filters and try again
-            </button>
+              Browse active listings
+            </Link>
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
-            {data?.listings?.map((listing: RepliersListing, index: number) => (
-              <ListingsPropertyCard key={listing.mlsNumber} property={listing} index={index} />
+            {listings.map((listing, index) => (
+              <ListingsPropertyCard key={listing.mlsNumber} property={listing} index={index} sold />
             ))}
           </div>
         )}
 
         {/* Pagination */}
-        <div className="mt-12 flex items-center justify-center gap-2">
-          <button
-            onClick={() => handlePageChange(data.page - 1)}
-            disabled={data.page === 1}
-            className="px-6 py-3 border border-gray-300 rounded-lg bg-white hover:bg-gray-50 text-gray-700 font-medium disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
-          >
-            Previous
-          </button>
+        {data && data.numPages > 1 && (
+          <div className="mt-12 flex items-center justify-center gap-2">
+            <button
+              onClick={() => handlePageChange(data.page - 1)}
+              disabled={data.page === 1}
+              aria-label="Previous page"
+              className={pageButtonClass}
+            >
+              Previous
+            </button>
 
-          <div className="px-6 py-3 bg-orange-500 text-white rounded-lg font-medium">
-            Page {data.page} of {data.numPages.toLocaleString()}
+            <div className="px-5 py-2.5 bg-primary-light dark:bg-primary-dark text-white dark:text-bg-dark text-sm font-bold">
+              {data.page} / {data.numPages.toLocaleString()}
+            </div>
+
+            <button
+              onClick={() => handlePageChange(data.page + 1)}
+              disabled={data.page === data.numPages}
+              aria-label="Next page"
+              className={pageButtonClass}
+            >
+              Next
+            </button>
           </div>
+        )}
+      </div>
 
-          <button
-            onClick={() => handlePageChange(data.page + 1)}
-            disabled={data.page === data.numPages}
-            className="px-6 py-3 border border-gray-300 rounded-lg bg-white hover:bg-gray-50 text-gray-700 font-medium disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+      {/* Seller CTA */}
+      <div className="bg-surface-light dark:bg-surface-dark border-t border-border-light dark:border-border-dark">
+        <div className="max-w-300 mx-auto px-4 sm:px-6 py-16 text-center">
+          <h2 className="text-2xl sm:text-3xl font-bold text-text-light dark:text-text-dark mb-3">
+            Thinking About Selling?
+          </h2>
+          <p className="text-sm text-muted-light dark:text-muted-dark max-w-xl mx-auto mb-8">
+            Find out what your North Shore home is worth. Eileen will prepare a free market
+            analysis based on recent sales in your neighborhood.
+          </p>
+          <Link
+            href="/contact"
+            className="inline-flex items-center gap-2 px-6 py-3 bg-primary-light dark:bg-primary-dark text-white dark:text-bg-dark text-sm font-bold uppercase tracking-wide hover:bg-button-light dark:hover:bg-button-dark transition-colors duration-200"
           >
-            Next
-          </button>
+            Get a Free Home Valuation
+            <ArrowRight className="w-4 h-4" aria-hidden="true" />
+          </Link>
         </div>
       </div>
     </div>
