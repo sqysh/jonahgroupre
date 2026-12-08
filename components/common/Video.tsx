@@ -1,9 +1,10 @@
 type Props = {
   videoRef: any
   src: string
+  poster?: string
 }
 
-export default function Video({ videoRef, src }: Props) {
+export default function Video({ videoRef, src, poster }: Props) {
   return (
     <video
       ref={videoRef}
@@ -13,6 +14,7 @@ export default function Video({ videoRef, src }: Props) {
       loop
       playsInline
       preload="auto"
+      poster={poster}
     >
       <source src={src} type="video/mp4" />
     </video>
