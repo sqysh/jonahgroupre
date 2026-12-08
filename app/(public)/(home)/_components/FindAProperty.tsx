@@ -7,8 +7,14 @@ import { buttonVariants, containerVariants, titleVariants } from '@/lib/constant
 import { RepliersListing } from '@/lib/types/repliers.types'
 import HorizontalScrollCards from './HorizontalScrollCards'
 
-const FindAProperty = ({ allListings }: { allListings: RepliersListing[] }) => {
-  if (allListings?.length === 0) {
+const FindAProperty = ({
+  listings,
+  subtitle = 'Your Perfect Home Awaits'
+}: {
+  listings: RepliersListing[]
+  subtitle?: string
+}) => {
+  if (listings.length === 0) {
     return (
       <motion.div
         initial="hidden"
@@ -19,11 +25,11 @@ const FindAProperty = ({ allListings }: { allListings: RepliersListing[] }) => {
         <div className="max-w-300 mx-auto w-full px-3">
           {/* Header */}
           <motion.div variants={titleVariants} className={`pb-4 relative ${underline} mb-12`}>
-            <h1 className="text-3xl mb-1 uppercase font-semibold text-text-light dark:text-text-dark">
+            <h2 className="text-3xl mb-1 uppercase font-semibold text-text-light dark:text-text-dark">
               Find a Property
-            </h1>
+            </h2>
             <p className="uppercase font-normal text-muted-light dark:text-muted-dark text-sm">
-              Your Perfect Home Awaits
+              {subtitle}
             </p>
           </motion.div>
 
@@ -66,11 +72,11 @@ const FindAProperty = ({ allListings }: { allListings: RepliersListing[] }) => {
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between mb-12 gap-8">
           {/* Title */}
           <motion.div variants={titleVariants} className={`pb-4 relative ${underline}`}>
-            <h1 className="text-3xl mb-1 uppercase font-semibold text-text-light dark:text-text-dark">
+            <h2 className="text-3xl mb-1 uppercase font-semibold text-text-light dark:text-text-dark">
               Find a Property
-            </h1>
+            </h2>
             <p className="uppercase font-normal text-muted-light dark:text-muted-dark text-sm">
-              Your Perfect Home Awaits
+              {subtitle}
             </p>
           </motion.div>
 
@@ -94,7 +100,7 @@ const FindAProperty = ({ allListings }: { allListings: RepliersListing[] }) => {
 
         {/* Carousel */}
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }}>
-          <HorizontalScrollCards items={allListings} />
+          <HorizontalScrollCards items={listings} />
         </motion.div>
       </div>
     </motion.div>

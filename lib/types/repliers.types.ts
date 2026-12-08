@@ -39,6 +39,7 @@ export interface RepliersListing {
     email?: string
     phone?: string
     type?: string
+    brokerage?: { name?: string | null }
   }>
 
   assignment: string | null

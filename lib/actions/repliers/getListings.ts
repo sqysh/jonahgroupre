@@ -12,7 +12,7 @@ interface GetListingsParams {
   maxBaths?: number
   minBedrooms?: number
   maxBedrooms?: number
-  city?: string
+  city?: string | string[]
   propertyType?: string
   minSqft?: number
   maxSqft?: number

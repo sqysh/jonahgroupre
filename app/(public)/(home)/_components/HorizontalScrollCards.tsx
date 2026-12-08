@@ -31,6 +31,8 @@ const HorizontalScrollCards: React.FC<HorizontalScrollCardsProps> = ({ items, ti
             ]
               .filter(Boolean)
               .join(' ')
+            const brokerage =
+              property?.office?.brokerageName || property?.agents?.[0]?.brokerage?.name
 
             return (
               <Link
@@ -155,6 +157,13 @@ const HorizontalScrollCards: React.FC<HorizontalScrollCardsProps> = ({ items, ti
                   )}
 
                   <div className="flex-1" />
+
+                  {/* MLS display rules require crediting the listing brokerage */}
+                  {brokerage && (
+                    <p className="text-xs text-muted-light dark:text-muted-dark truncate">
+                      Listing courtesy of {brokerage}
+                    </p>
+                  )}
                 </div>
 
                 {/* Bottom Stats Box */}
