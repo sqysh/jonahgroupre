@@ -1,4 +1,4 @@
-import { ContactSubmissionEmailProps } from '@/lib/types/contact-submission.types'
+import type { ContactSubmissionEmailProps } from '@/lib/types/contact-submission.types'
 
 const escapeHtml = (value: string) =>
   value
@@ -17,6 +17,43 @@ const escapeFields = (props: ContactSubmissionEmailProps): ContactSubmissionEmai
     ])
   ) as ContactSubmissionEmailProps
 
+const PORTAL_URL = 'https://www.jonahgroupre.com/portal'
+const BRAND = '#65a30d'
+const INK = '#18181b'
+const MUTED = '#71717a'
+const BORDER = '#e4e4e7'
+const FONT = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+
+const formatSubmitted = (createdAt?: Date) =>
+  new Intl.DateTimeFormat('en-US', {
+    weekday: 'short',
+    month: 'short',
+    day: 'numeric',
+    hour: 'numeric',
+    minute: '2-digit',
+    timeZone: 'America/New_York',
+    timeZoneName: 'short'
+  }).format(createdAt ?? new Date())
+
+// One label/value row in a details table (values are already escaped)
+const detailRow = (label: string, value: string, isLast = false) => `
+  <tr>
+    <td style="padding: 12px 0; ${isLast ? '' : `border-bottom: 1px solid ${BORDER};`} font-size: 13px; color: ${MUTED}; width: 120px; vertical-align: top;">${label}</td>
+    <td style="padding: 12px 0; ${isLast ? '' : `border-bottom: 1px solid ${BORDER};`} font-size: 14px; color: ${INK}; font-weight: 600; vertical-align: top;">${value}</td>
+  </tr>`
+
+const detailsTable = (rows: [string, string | undefined][]) => {
+  const present = rows.filter((row): row is [string, string] => Boolean(row[1]))
+  if (present.length === 0) return ''
+  return `
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse: collapse;">
+    ${present.map(([label, value], i) => detailRow(label, value, i === present.length - 1)).join('')}
+  </table>`
+}
+
+const sectionLabel = (text: string) =>
+  `<p style="margin: 0 0 8px 0; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: ${MUTED};">${text}</p>`
+
 export const contactSubmissionTemplate = (props: ContactSubmissionEmailProps) => {
   const {
     id,
@@ -28,168 +65,131 @@ export const contactSubmissionTemplate = (props: ContactSubmissionEmailProps) =>
     priceRange,
     timeframe,
     subject,
-    message,
-    createdAt
+    message
   } = escapeFields(props)
-  const submitted = new Intl.DateTimeFormat('en-US', {
-    dateStyle: 'long',
-    timeStyle: 'short',
-    timeZone: 'America/New_York'
-  }).format(createdAt ?? new Date())
 
-  const propertyTypeLabel =
-    propertyType === 'buy'
-      ? 'Buying'
-      : propertyType === 'sell'
-        ? 'Selling'
-        : propertyType === 'both'
-          ? 'Buying &amp; Selling'
-          : null
+  const submitted = formatSubmitted(props.createdAt)
+  const reference = id.slice(-8).toUpperCase()
+  const telHref = phoneNumber ? `tel:${phoneNumber.replace(/[^\d+]/g, '')}` : ''
+  // Inbox preview line: who it's from and the start of their message
+  const preview = escapeHtml(`${props.firstName}: ${props.message.replace(/\s+/g, ' ').slice(0, 110)}`)
 
-  const detailsBlock =
-    propertyTypeLabel || priceRange || timeframe
-      ? `
-    <table role="presentation" style="width: 100%; border-collapse: collapse; margin-bottom: 24px;">
-      <tr>
-        ${
-          propertyTypeLabel
-            ? `<td style="padding-right: 32px; vertical-align: top; width: 33%;">
-              <p style="margin: 0 0 4px 0; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: #71717a; font-weight: 600; font-family: 'Courier New', monospace;">Intent</p>
-              <p style="margin: 0; font-size: 14px; font-weight: 600; color: #111111;">${propertyTypeLabel}</p>
-            </td>`
-            : ''
-        }
-        ${
-          priceRange
-            ? `<td style="padding-right: 32px; vertical-align: top; width: 33%;">
-              <p style="margin: 0 0 4px 0; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: #71717a; font-weight: 600; font-family: 'Courier New', monospace;">Budget</p>
-              <p style="margin: 0; font-size: 14px; font-weight: 600; color: #111111;">${priceRange}</p>
-            </td>`
-            : ''
-        }
-        ${
-          timeframe
-            ? `<td style="vertical-align: top; width: 33%;">
-              <p style="margin: 0 0 4px 0; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: #71717a; font-weight: 600; font-family: 'Courier New', monospace;">Timeframe</p>
-              <p style="margin: 0; font-size: 14px; font-weight: 600; color: #111111;">${timeframe}</p>
-            </td>`
-            : ''
-        }
-      </tr>
-    </table>
-    <div style="height: 1px; background: #e0e0e0; margin-bottom: 24px;"></div>
-  `
+  const buttons = [
+    email
+      ? `<a href="mailto:${email}?subject=${encodeURIComponent(`Re: ${props.subject}`)}" style="display: inline-block; background: ${BRAND}; color: #ffffff; text-decoration: none; font-size: 14px; font-weight: 600; padding: 12px 22px; border-radius: 8px; margin: 0 8px 8px 0;">Reply to ${firstName}</a>`
+      : '',
+    phoneNumber
+      ? `<a href="${telHref}" style="display: inline-block; background: #ffffff; color: ${INK}; text-decoration: none; font-size: 14px; font-weight: 600; padding: 11px 21px; border: 1px solid ${BORDER}; border-radius: 8px; margin: 0 8px 8px 0;">Call ${phoneNumber}</a>`
       : ''
+  ].join('')
 
-  const replyButton = email
-    ? `<a href="mailto:${email}?subject=Re: ${encodeURIComponent(props.subject)}" style="display: inline-block; background: #65a30d; color: #ffffff; text-decoration: none; padding: 10px 20px; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; font-family: 'Courier New', monospace;">Reply to ${firstName}</a>`
-    : ''
+  const contactRows = detailsTable([
+    ['Email', email ? `<a href="mailto:${email}" style="color: ${BRAND}; text-decoration: none;">${email}</a>` : undefined],
+    ['Phone', phoneNumber ? `<a href="${telHref}" style="color: ${BRAND}; text-decoration: none;">${phoneNumber}</a>` : undefined]
+  ])
 
-  const callButton = phoneNumber
-    ? `<a href="tel:${phoneNumber}" style="display: inline-block; background: #ffffff; color: #111111; text-decoration: none; padding: 10px 20px; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; font-family: 'Courier New', monospace; border: 1px solid #e0e0e0; margin-left: ${email ? '8px' : '0'};">Call ${firstName}</a>`
-    : ''
+  const interestRows = detailsTable([
+    ['Property type', propertyType],
+    ['Budget', priceRange],
+    ['Timeframe', timeframe]
+  ])
 
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>New Contact Submission — ${subject}</title>
+  <meta name="color-scheme" content="light">
+  <meta name="supported-color-schemes" content="light">
+  <title>New inquiry from ${firstName} ${lastName}</title>
   <style>
-    @media only screen and (max-width: 480px) {
-      .name-heading { font-size: 20px !important; }
-      .message-text { font-size: 13px !important; }
-      .cta-button   { padding: 10px 16px !important; font-size: 11px !important; }
+    @media only screen and (max-width: 520px) {
+      .card-pad { padding: 24px 20px !important; }
+      .name { font-size: 22px !important; }
     }
   </style>
 </head>
-<body style="margin: 0; padding: 0; background: #f5f5f5; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
-  <div style="max-width: 600px; margin: 0 auto; padding: 40px 16px;">
+<body style="margin: 0; padding: 0; background: #f4f4f5; font-family: ${FONT}; -webkit-font-smoothing: antialiased;">
+  <div style="display: none; max-height: 0; overflow: hidden; opacity: 0;">${preview}</div>
 
-    <!-- Header -->
-    <div style="background: #111111; padding: 20px 32px; border-bottom: 4px solid #65a30d; margin-bottom: 0;">
-      <table role="presentation" style="width: 100%; border-collapse: collapse;">
-        <tr>
-          <td>
-            <p style="margin: 0; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: #65a30d; font-weight: 600; font-family: 'Courier New', monospace;">Century 21 North East</p>
-            <p style="margin: 4px 0 0 0; font-size: 20px; font-weight: 700; color: #f0f0f0; line-height: 1.2;">New Contact Submission</p>
-          </td>
-          <td style="text-align: right; vertical-align: middle; white-space: nowrap;">
-            <p style="margin: 0; font-size: 11px; color: #666666; font-family: 'Courier New', monospace;">${submitted}</p>
-          </td>
-        </tr>
-      </table>
-    </div>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background: #f4f4f5;">
+    <tr>
+      <td align="center" style="padding: 32px 12px;">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width: 600px;">
 
-    <!-- Body -->
-    <div style="background: #ffffff; padding: 28px 32px;">
+          <!-- Brand -->
+          <tr>
+            <td style="padding: 0 4px 16px 4px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+                <tr>
+                  <td style="font-size: 13px; font-weight: 700; color: ${INK};">
+                    <span style="display: inline-block; width: 8px; height: 8px; border-radius: 4px; background: ${BRAND}; margin-right: 8px; vertical-align: middle;"></span>Eileen Jonah · CENTURY 21 North East
+                  </td>
+                  <td align="right" style="font-size: 12px; color: ${MUTED};">${submitted}</td>
+                </tr>
+              </table>
+            </td>
+          </tr>
 
-      <!-- Subject pill -->
-      <div style="margin-bottom: 20px;">
-        <span style="display: inline-block; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 700; color: #4d7c0f; background: #f0fdf4; padding: 4px 10px; border: 1px solid #bbf7d0; font-family: 'Courier New', monospace;">${subject}</span>
-      </div>
+          <!-- Card -->
+          <tr>
+            <td style="background: #ffffff; border: 1px solid ${BORDER}; border-radius: 12px; overflow: hidden;">
+              <div style="height: 4px; background: ${BRAND}; line-height: 4px; font-size: 0;">&nbsp;</div>
 
-      <!-- Name -->
-      <p class="name-heading" style="margin: 0 0 16px 0; font-size: 24px; font-weight: 700; color: #111111; line-height: 1.2;">${firstName} ${lastName}</p>
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+                <tr>
+                  <td class="card-pad" style="padding: 32px 36px;">
+                    <p style="margin: 0 0 6px 0; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: ${BRAND};">New website inquiry</p>
+                    <h1 class="name" style="margin: 0 0 6px 0; font-size: 26px; line-height: 1.25; font-weight: 700; color: ${INK};">${firstName} ${lastName}</h1>
+                    <p style="margin: 0 0 24px 0; font-size: 15px; line-height: 1.5; color: #3f3f46;">${subject}</p>
 
-      <!-- Contact info -->
-      <table role="presentation" style="border-collapse: collapse; margin-bottom: 24px;">
-        <tr>
-          ${
-            email
-              ? `<td style="padding-right: 32px; padding-bottom: 8px; vertical-align: top;">
-              <p style="margin: 0 0 2px 0; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: #71717a; font-weight: 600; font-family: 'Courier New', monospace;">Email</p>
-              <a href="mailto:${email}" style="font-size: 14px; color: #65a30d; text-decoration: none; font-weight: 500;">${email}</a>
-            </td>`
-              : ''
-          }
-          ${
-            phoneNumber
-              ? `<td style="padding-bottom: 8px; vertical-align: top;">
-              <p style="margin: 0 0 2px 0; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: #71717a; font-weight: 600; font-family: 'Courier New', monospace;">Phone</p>
-              <a href="tel:${phoneNumber}" style="font-size: 14px; color: #65a30d; text-decoration: none; font-weight: 500;">${phoneNumber}</a>
-            </td>`
-              : ''
-          }
-        </tr>
-      </table>
+                    ${buttons ? `<div style="margin-bottom: 20px;">${buttons}</div>` : ''}
 
-      <!-- Divider -->
-      <div style="height: 1px; background: #e0e0e0; margin-bottom: 24px;"></div>
+                    ${sectionLabel('Message')}
+                    <div style="background: #fafafa; border-left: 3px solid ${BRAND}; border-radius: 0 8px 8px 0; padding: 16px 18px; margin-bottom: 28px;">
+                      <p style="margin: 0; font-size: 15px; line-height: 1.65; color: ${INK}; white-space: pre-wrap;">${message}</p>
+                    </div>
 
-      <!-- Property details (conditional) -->
-      ${detailsBlock}
+                    ${contactRows ? `${sectionLabel('Contact')}<div style="margin-bottom: 24px;">${contactRows}</div>` : ''}
+                    ${interestRows ? `${sectionLabel('Looking for')}${interestRows}` : ''}
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
 
-      <!-- Message label -->
-      <p style="margin: 0 0 10px 0; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: #71717a; font-weight: 600; font-family: 'Courier New', monospace;">Message</p>
+          <!-- Footer -->
+          <tr>
+            <td style="padding: 20px 4px 0 4px; font-size: 12px; line-height: 1.6; color: ${MUTED};">
+              ${email ? `Reply to this email to respond directly to ${firstName}. ` : ''}All inquiries are saved in your <a href="${PORTAL_URL}" style="color: ${BRAND}; text-decoration: none; font-weight: 600;">portal</a>.<br>
+              Sent from the contact form on jonahgroupre.com · Ref #${reference}
+            </td>
+          </tr>
 
-      <!-- Message body -->
-      <p class="message-text" style="margin: 0; font-size: 14px; line-height: 1.8; color: #444444; white-space: pre-wrap;">${message}</p>
-
-    </div>
-
-    <!-- CTA bar -->
-    <div style="background: #f5f5f5; padding: 20px 32px; border-top: 1px solid #e0e0e0;">
-      <table role="presentation" style="width: 100%; border-collapse: collapse;">
-        <tr>
-          <td style="vertical-align: middle;">
-            ${replyButton}${callButton}
-          </td>
-          <td style="text-align: right; vertical-align: middle;">
-            <p style="margin: 0; font-size: 10px; color: #9b9fa4; font-family: 'Courier New', monospace;">#${id.slice(-8).toUpperCase()}</p>
-          </td>
-        </tr>
-      </table>
-    </div>
-
-    <!-- Footer -->
-    <div style="background: #111111; padding: 16px 32px; border-top: 2px solid #65a30d;">
-      <p style="margin: 0; font-size: 11px; color: #858585; line-height: 1.6;">
-        This submission was received via jonahgroupre.com. Do not reply directly to this email.
-      </p>
-    </div>
-
-  </div>
+        </table>
+      </td>
+    </tr>
+  </table>
 </body>
 </html>`
 }
+
+// Plain-text version for clients that don't render HTML (also helps deliverability)
+export const contactSubmissionText = (props: ContactSubmissionEmailProps) =>
+  [
+    `New website inquiry — ${props.firstName} ${props.lastName}`,
+    props.subject,
+    '',
+    props.message,
+    '',
+    props.email ? `Email: ${props.email}` : '',
+    props.phoneNumber ? `Phone: ${props.phoneNumber}` : '',
+    props.propertyType ? `Property type: ${props.propertyType}` : '',
+    props.priceRange ? `Budget: ${props.priceRange}` : '',
+    props.timeframe ? `Timeframe: ${props.timeframe}` : '',
+    '',
+    `Received ${formatSubmitted(props.createdAt)} · Ref #${props.id.slice(-8).toUpperCase()}`,
+    `All inquiries: ${PORTAL_URL}`
+  ]
+    .filter((line, i, lines) => line !== '' || lines[i - 1] !== '')
+    .join('\n')

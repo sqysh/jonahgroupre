@@ -1,7 +1,7 @@
 import { createLog } from '../actions/log/createLog'
 import { getErrorMessage } from '../utils/_error.utils'
 import { resend } from './resend'
-import { contactSubmissionTemplate } from './templates/contact-submission.template'
+import { contactSubmissionTemplate, contactSubmissionText } from './templates/contact-submission.template'
 
 interface ContactSubmissionEmailProps {
   id: string
@@ -25,8 +25,11 @@ export async function sendContactSubmission(
     await resend.emails.send({
       from: `Jonah Group Real Estate <${process.env.RESEND_FROM_EMAIL}>`,
       to,
-      subject: `New Contact: ${submission.firstName} ${submission.lastName} — ${submission.subject}`,
-      html: contactSubmissionTemplate(submission)
+      // Hitting Reply goes straight to the person who filled out the form
+      replyTo: submission.email || undefined,
+      subject: `New inquiry from ${submission.firstName} ${submission.lastName} — ${submission.subject}`,
+      html: contactSubmissionTemplate(submission),
+      text: contactSubmissionText(submission)
     })
   } catch (error) {
     await createLog({
