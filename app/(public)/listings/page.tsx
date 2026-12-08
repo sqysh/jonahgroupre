@@ -4,6 +4,7 @@ import { Suspense } from 'react'
 import { Metadata } from 'next'
 import { SearchParams } from '@/lib/types/listings.types'
 import { MA_COUNTIES } from '@/lib/constants/listings.constants'
+import { NORTH_SHORE_TOWNS } from '@/lib/schema/north-shore-towns'
 
 export async function generateMetadata({
   searchParams
@@ -37,7 +38,8 @@ export default async function ListingsPage({
   const data = await getListings({
     page: params.page ? parseInt(params.page) : 1,
     class: params.class,
-    city: cityList || params.city || undefined,
+    // Default to the North Shore towns Eileen serves; an MLS number search stays statewide
+    city: cityList || params.city || (params.mlsNumber ? undefined : NORTH_SHORE_TOWNS),
     minPrice: params.minPrice ? parseInt(params.minPrice) : undefined,
     maxPrice: params.maxPrice ? parseInt(params.maxPrice) : undefined,
     minBedrooms: params.minBedrooms ? parseInt(params.minBedrooms) : undefined,

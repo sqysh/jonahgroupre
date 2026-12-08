@@ -6,6 +6,7 @@ import { RepliersListing } from '@/lib/types/repliers.types'
 import { useState } from 'react'
 import { ChevronDown, Filter, Rotate3d } from 'lucide-react'
 import { MA_COUNTIES } from '@/lib/constants/listings.constants'
+import { NORTH_SHORE_TOWNS } from '@/lib/schema/north-shore-towns'
 
 interface ListingsClientProps {
   data: {
@@ -99,7 +100,7 @@ export default function ListingsClient({ data }: ListingsClientProps) {
                   className={selectClass}
                   aria-label="Filter by county"
                 >
-                  <option value="">All Counties</option>
+                  <option value="">North Shore</option>
                   {Object.keys(MA_COUNTIES)
                     .sort()
                     .map((county) => (
@@ -122,15 +123,12 @@ export default function ListingsClient({ data }: ListingsClientProps) {
                   className={selectClass}
                   aria-label="Filter by city"
                 >
-                  <option value="">All Cities</option>
-                  <option value="Boston">Boston</option>
-                  <option value="Cambridge">Cambridge</option>
-                  <option value="Somerville">Somerville</option>
-                  <option value="Brookline">Brookline</option>
-                  <option value="Newton">Newton</option>
-                  <option value="Quincy">Quincy</option>
-                  <option value="Lynn">Lynn</option>
-                  <option value="Salem">Salem</option>
+                  <option value="">All North Shore Towns</option>
+                  {NORTH_SHORE_TOWNS.map((town) => (
+                    <option key={town} value={town}>
+                      {town}
+                    </option>
+                  ))}
                 </select>
               </div>
 
