@@ -1,5 +1,6 @@
 'use server'
 
+import { checkBotId } from 'botid/server'
 import prisma from '@/prisma/client'
 import { createLog } from '../log/createLog'
 import { sendContactSubmission } from '../../email/sendContactSubmission'
@@ -12,8 +13,17 @@ export async function submitContactForm(input: ContactFormValues) {
   // Honeypot: the hidden "website" field is only filled in by bots. Pretend it worked.
   if (input.website) return { success: true }
 
+  // Vercel BotID verdict (always human in local development)
+  const verification = await checkBotId()
+  if (verification.isBot) {
+    return {
+      success: false,
+      error: "We couldn't verify your submission. Please try again or call (781) 718-7665."
+    }
+  }
+
   const parsed = contactSchema.safeParse(input)
-  if (!parsed.success) return { success: false, error: 'Invalid submission' }
+  if (!parsed.success) return { success: false, error: 'Please check the form and try again.' }
   const data = parsed.data
   const ipAddress = await getClientIp()
 
@@ -51,6 +61,6 @@ export async function submitContactForm(input: ContactFormValues) {
 
     return { success: true }
   } catch {
-    return { success: false, error: 'Failed to submit' }
+    return { success: false, error: 'Something went wrong. Please try again or call (781) 718-7665.' }
   }
 }

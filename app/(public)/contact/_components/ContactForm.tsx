@@ -41,7 +41,7 @@ export function ContactForm({ setSubmitted }: { setSubmitted: (submitted: boolea
       setSubmitted(true)
       reset(initialForm)
     } else {
-      setError(result.error?.startsWith('Too many') ? result.error : 'Something went wrong. Please try again.')
+      setError(result.error ?? 'Something went wrong. Please try again.')
     }
   }
 
