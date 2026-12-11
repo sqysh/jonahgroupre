@@ -79,7 +79,7 @@ const DetailsGridTwo: FC<DetailsGridTwoProps> = ({ listing }) => {
             key={tab}
             onClick={() => setSection(tab)}
             aria-pressed={section === tab}
-            className={`px-6 sm:px-8 h-full text-sm font-semibold uppercase tracking-wide transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-light dark:focus-visible:ring-primary-dark focus-visible:ring-inset ${
+            className={`flex-1 sm:flex-none px-4 sm:px-8 h-full text-sm font-semibold uppercase tracking-wide transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-light dark:focus-visible:ring-primary-dark focus-visible:ring-inset ${
               section === tab
                 ? 'bg-primary-light dark:bg-primary-dark text-white dark:text-bg-dark'
                 : 'text-muted-light dark:text-muted-dark hover:text-text-light dark:hover:text-text-dark hover:bg-border-subtle-light dark:hover:bg-border-subtle-dark'

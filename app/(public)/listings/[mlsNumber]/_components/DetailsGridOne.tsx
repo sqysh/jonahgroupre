@@ -164,13 +164,13 @@ const DetailsGridOne = ({ listing }: { listing: RepliersListing }) => {
     <div className="w-full mb-16">
       {/* Tab Bar — scrollable on tiny screens */}
       <div className="mb-7 border border-border-light dark:border-border-dark overflow-x-auto">
-        <div className="flex min-w-max bg-surface2-light dark:bg-surface2-dark h-12">
+        <div className="flex bg-surface2-light dark:bg-surface2-dark h-12">
           {['Overview', 'Location', 'Additional'].map((tab) => (
             <button
               key={tab}
               onClick={() => setSection(tab)}
               aria-pressed={section === tab}
-              className={`px-5 h-full text-xs font-semibold uppercase tracking-wide transition-colors duration-200 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-light dark:focus-visible:ring-primary-dark focus-visible:ring-inset ${
+              className={`flex-1 sm:flex-none px-2 sm:px-5 h-full text-xs font-semibold uppercase tracking-wide transition-colors duration-200 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-light dark:focus-visible:ring-primary-dark focus-visible:ring-inset ${
                 section === tab
                   ? 'bg-primary-light dark:bg-primary-dark text-white dark:text-bg-dark'
                   : 'text-muted-light dark:text-muted-dark hover:text-text-light dark:hover:text-text-dark hover:bg-border-subtle-light dark:hover:bg-border-subtle-dark'

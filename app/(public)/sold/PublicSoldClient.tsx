@@ -28,7 +28,7 @@ export function PublicSoldClient({ data }: { data: SoldData | null }) {
   }
 
   const pageButtonClass =
-    'px-5 py-2.5 border border-border-light dark:border-border-dark bg-bg-light dark:bg-bg-dark text-text-light dark:text-text-dark text-sm font-semibold uppercase hover:border-primary-light dark:hover:border-primary-dark hover:text-primary-light dark:hover:text-primary-dark transition-colors duration-200 disabled:opacity-40 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-light dark:focus-visible:ring-primary-dark'
+    'px-3 sm:px-5 py-2.5 border border-border-light dark:border-border-dark bg-bg-light dark:bg-bg-dark text-text-light dark:text-text-dark text-sm font-semibold uppercase hover:border-primary-light dark:hover:border-primary-dark hover:text-primary-light dark:hover:text-primary-dark transition-colors duration-200 disabled:opacity-40 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-light dark:focus-visible:ring-primary-dark'
 
   return (
     <div className="min-h-screen bg-bg-light dark:bg-bg-dark">
@@ -83,7 +83,7 @@ export function PublicSoldClient({ data }: { data: SoldData | null }) {
               Previous
             </button>
 
-            <div className="px-5 py-2.5 bg-primary-light dark:bg-primary-dark text-white dark:text-bg-dark text-sm font-bold">
+            <div className="px-3 sm:px-5 py-2.5 bg-primary-light dark:bg-primary-dark text-white dark:text-bg-dark text-sm font-bold whitespace-nowrap">
               {data.page} / {data.numPages.toLocaleString()}
             </div>
 
