@@ -37,13 +37,13 @@ export function EileenJonahClient() {
       <div className="max-w-300 mx-auto w-full">
         <div className="max-w-3xl 990:max-w-247.5 xl:max-w-300 mx-auto w-full">
           {/* Hero Section */}
-          <div className="mt-16 mb-12 -mx-3">
+          <div className="mt-8 sm:mt-16 mb-12 -mx-3">
             <div className="grid grid-cols-12 bg-primary-light dark:bg-primary-dark">
               {/* Accent stripe */}
               <div className="hidden sm:block col-span-2 bg-primary-light dark:bg-primary-dark" />
 
               {/* Content */}
-              <div className="col-span-12 sm:col-span-10 bg-bg-light dark:bg-bg-dark pt-16 px-6 sm:px-8">
+              <div className="col-span-12 sm:col-span-10 bg-bg-light dark:bg-bg-dark pt-8 sm:pt-16 px-6 sm:px-8">
                 <div className="flex flex-col sm:flex-row items-center justify-between gap-8 sm:gap-12">
                   {/* Image */}
                   <div className="w-full sm:w-auto flex justify-center sm:justify-start">
@@ -95,7 +95,7 @@ export function EileenJonahClient() {
           </div>
 
           {/* Bio Content */}
-          <div className="grid grid-cols-12 gap-10 sm:gap-16">
+          <div className="grid grid-cols-12 gap-y-10 sm:gap-16">
             {/* Left — Stats */}
             <div className="col-span-12 sm:col-span-4 xl:col-span-3">
               <div className="bg-surface-light dark:bg-surface-dark border border-border-light dark:border-border-dark p-6 sm:p-8 mb-8">
