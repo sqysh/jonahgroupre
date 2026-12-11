@@ -5,19 +5,24 @@ import HeaderLink from './HeaderLink'
 import Link from 'next/link'
 import LinkBody from '@/components/common/LinkBody'
 import { LogIn, Search, Menu } from 'lucide-react'
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import { headerVariants, topBarVariants } from '@/lib/constants/motion.constants'
 import { headerLinksData } from '@/lib/utils/navigation.utils'
 import { usePathname } from 'next/navigation'
-import PropertySearchModal from './PropertySearchModal'
+import dynamic from 'next/dynamic'
 import { logoLines } from '../../common/styles'
 import Logo from '../../common/Logo'
 import { useAppStore } from '@/stores/appStore'
+
+// Only fetched once someone opens search
+const PropertySearchModal = dynamic(() => import('./PropertySearchModal'), { ssr: false })
 
 const Header = () => {
   const path = usePathname()
   const { navigationDrawer, openNavigationDrawer } = useAppStore()
   const [searchOpen, setSearchOpen] = useState(false)
+  const [searchMounted, setSearchMounted] = useState(false)
+  if (searchOpen && !searchMounted) setSearchMounted(true)
 
   // cmd+k / ctrl+k
   useEffect(() => {
@@ -33,10 +38,12 @@ const Header = () => {
 
   return (
     <Fragment>
-      <PropertySearchModal isOpen={searchOpen} onClose={() => setSearchOpen(false)} />
+      {searchMounted && (
+        <PropertySearchModal isOpen={searchOpen} onClose={() => setSearchOpen(false)} />
+      )}
 
       {/* Top Bar */}
-      <motion.div
+      <m.div
         initial="hidden"
         animate="visible"
         variants={topBarVariants}
@@ -65,10 +72,10 @@ const Header = () => {
           {/* Divider */}
           <div className="w-px h-4 bg-white/10" />
         </div>
-      </motion.div>
+      </m.div>
 
       {/* Main Header */}
-      <motion.div
+      <m.div
         animate={navigationDrawer ? 'open' : 'closed'}
         variants={headerVariants}
         transition={{ duration: 0.2 }}
@@ -81,47 +88,49 @@ const Header = () => {
         <div className="bg-navbar-light dark:bg-navbar-dark h-20 border-b border-border-light dark:border-border-dark w-full">
           <div className="max-w-300 mx-auto w-full flex items-center justify-between h-full pl-3">
             {/* Logo */}
-            <motion.div whileHover={{ scale: 1.02 }} className={`relative ${logoLines}`}>
+            <m.div whileHover={{ scale: 1.02 }} className={`relative ${logoLines}`}>
               <Link href="/">
                 <LinkBody>
-                  <Logo width="w-48 990:w-60" />
+                  <Logo width="w-48 990:w-60" sizes="(min-width: 990px) 240px, 192px" />
                 </LinkBody>
               </Link>
-            </motion.div>
+            </m.div>
 
             {/* Mobile — search + menu */}
             <div className="flex items-center gap-2 990:hidden">
-              <motion.button
+              <m.button
                 whileTap={{ scale: 0.95 }}
                 onClick={() => setSearchOpen(true)}
+                aria-label="Search properties"
                 className="w-10 flex items-center justify-center"
               >
                 <Search className="w-5 h-5 text-text-light dark:text-text-dark" />
-              </motion.button>
+              </m.button>
 
-              <motion.div
+              <m.button
                 whileTap={{ scale: 0.95 }}
+                aria-label="Open menu"
                 className={`w-10 flex items-center justify-center ${
                   navigationDrawer ? 'hidden' : 'block'
                 }`}
                 onClick={openNavigationDrawer}
               >
                 <Menu className="w-5 h-5 cursor-pointer text-text-light dark:text-text-dark" />
-              </motion.div>
+              </m.button>
             </div>
 
             {/* Desktop Navigation */}
             <div className="hidden 990:flex items-center h-full w-full">
               <div className="flex justify-end items-center w-full gap-6 pr-12">
                 {headerLinksData(path).map(({ linkKey, active, textKey }, i) => (
-                  <motion.div key={i} whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+                  <m.div key={i} whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
                     <HeaderLink linkKey={linkKey} active={active} textKey={textKey} />
-                  </motion.div>
+                  </m.div>
                 ))}
               </div>
 
               {/* Search Button — replaces old phone/mail button */}
-              <motion.div
+              <m.div
                 className="hidden sm:flex flex-col z-10 h-20 px-10 items-center justify-center bg-primary-light dark:bg-primary-dark relative cursor-pointer
                   group transition-colors duration-200
                   before:absolute before:content-[''] before:right-full before:z-10 before:bottom-0 before:top-0   
@@ -138,11 +147,11 @@ const Header = () => {
                 onClick={() => setSearchOpen(true)}
               >
                 <Search className="text-white dark:text-bg-dark w-7 h-7 transition-transform duration-200 group-hover:scale-110" />
-              </motion.div>
+              </m.div>
             </div>
           </div>
         </div>
-      </motion.div>
+      </m.div>
     </Fragment>
   )
 }

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, useCallback } from 'react'
 import { useRouter } from 'next/navigation'
-import { motion, AnimatePresence } from 'framer-motion'
+import { m, AnimatePresence } from 'framer-motion'
 import { Search, X, MapPin, ChevronRight, Loader2 } from 'lucide-react'
 import { RepliersListing } from '@/lib/types/repliers.types'
 import { searchListings } from '@/lib/actions/repliers/searchListings'
@@ -122,7 +122,7 @@ export default function PropertySearchModal({ isOpen, onClose }: PropertySearchM
     <AnimatePresence>
       {isOpen && (
         <>
-          <motion.div
+          <m.div
             key="backdrop"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -132,7 +132,7 @@ export default function PropertySearchModal({ isOpen, onClose }: PropertySearchM
             onClick={onClose}
           />
 
-          <motion.div
+          <m.div
             key="modal"
             initial={{ opacity: 0, y: -16, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -176,7 +176,7 @@ export default function PropertySearchModal({ isOpen, onClose }: PropertySearchM
               {/* Results */}
               <AnimatePresence mode="wait">
                 {showResults && (
-                  <motion.div
+                  <m.div
                     key="results"
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
@@ -267,7 +267,7 @@ export default function PropertySearchModal({ isOpen, onClose }: PropertySearchM
                         close
                       </span>
                     </div>
-                  </motion.div>
+                  </m.div>
                 )}
               </AnimatePresence>
 
@@ -279,7 +279,7 @@ export default function PropertySearchModal({ isOpen, onClose }: PropertySearchM
                 </div>
               )}
             </div>
-          </motion.div>
+          </m.div>
         </>
       )}
     </AnimatePresence>

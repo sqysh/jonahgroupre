@@ -1,6 +1,6 @@
 'use client'
 
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import { MapPin, Bed, Bath, Square } from 'lucide-react'
 
 // ── Hero Skeleton ─────────────────────────────────────────────────────────────
@@ -128,7 +128,7 @@ const FindAPropertySkeleton = () => (
 // ── Composed Home Skeleton ────────────────────────────────────────────────────
 export default function HomeSkeleton() {
   return (
-    <motion.div
+    <m.div
       className="min-h-screen w-full"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
@@ -137,6 +137,6 @@ export default function HomeSkeleton() {
       <HomeHeroSkeleton />
       <PropertySearchSkeleton />
       <FindAPropertySkeleton />
-    </motion.div>
+    </m.div>
   )
 }
