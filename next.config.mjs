@@ -1,5 +1,9 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  experimental: {
+    // Tailwind CSS is small; inlining it removes the render-blocking stylesheet request
+    inlineCss: true,
+  },
   images: {
     remotePatterns: [
       {
