@@ -79,7 +79,7 @@ const TownClient = ({ town, listings, faqs, marketStats }: TownClientProps) => {
             </Link>
           </div>
 
-          <div className="relative aspect-4/3 w-full overflow-hidden">
+          <div className="relative aspect-16/10 w-full overflow-hidden">
             <Picture
               src={town.image}
               alt={`${town.name}, Massachusetts`}
