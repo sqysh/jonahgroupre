@@ -79,7 +79,7 @@ const Footer = () => {
           </div>
 
           {/* Contact Col */}
-          <div className="col-span-6 md:col-span-2">
+          <div className="col-span-12 sm:col-span-6 md:col-span-2">
             <h5 className="text-text-dark text-lg font-bold mb-5">Get in touch</h5>
             <div className="flex items-center gap-2 mb-1.5">
               <MapPin className="text-primary-light dark:text-primary-dark w-3 h-3 shrink-0" />
@@ -101,7 +101,7 @@ const Footer = () => {
               <Mail className="text-primary-light dark:text-primary-dark w-3 h-3 shrink-0" />
               <a
                 href={`mailto:${EILEEN.email}`}
-                className="text-footer-text-light dark:text-footer-text-dark hover:text-primary-light dark:hover:text-primary-dark text-sm break-all"
+                className="text-footer-text-light dark:text-footer-text-dark hover:text-primary-light dark:hover:text-primary-dark text-sm break-words min-w-0"
               >
                 {EILEEN.email}
               </a>
@@ -109,7 +109,7 @@ const Footer = () => {
           </div>
 
           {/* Areas We Serve Col */}
-          <div className="col-span-6 md:col-span-3">
+          <div className="col-span-12 sm:col-span-6 md:col-span-3">
             <h5 className="text-text-dark text-lg font-bold mb-5">Areas We Serve</h5>
             <div className="grid grid-cols-2 gap-x-4 gap-y-2">
               {NORTH_SHORE_TOWNS_DATA.map((town) => (
