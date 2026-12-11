@@ -16,14 +16,14 @@ interface HorizontalScrollCardsProps {
 
 const HorizontalScrollCards: React.FC<HorizontalScrollCardsProps> = ({ items, title }) => {
   return (
-    <div className="w-full max-w-300 mx-auto px-3 xl:px-0">
+    <div className="w-full max-w-300 mx-auto">
       {title && (
         <h2 className="text-3xl font-bold text-text-light dark:text-text-dark mb-8">{title}</h2>
       )}
 
       {/* Horizontal Scroll Container */}
-      <div className="overflow-x-auto no-scrollbar -mx-3 px-3">
-        <div className="flex pb-4">
+      <div className="overflow-x-auto no-scrollbar snap-x snap-mandatory -mx-3 px-3 scroll-px-3">
+        <div className="flex gap-4 pb-4">
           {items?.map((property, index) => {
             const fullAddress = [
               property?.address?.streetNumber,
@@ -39,7 +39,7 @@ const HorizontalScrollCards: React.FC<HorizontalScrollCardsProps> = ({ items, ti
               <Link
                 key={property.mlsNumber}
                 href={`/listings/${property?.mlsNumber}`}
-                className="shrink-0 w-87.5 sm:w-100 h-162.5 bg-surface-light dark:bg-surface-dark shadow-md hover:shadow-xl transition-shadow duration-300 flex flex-col"
+                className="shrink-0 snap-start w-[calc(100vw-3rem)] max-w-87.5 sm:w-100 sm:max-w-none h-162.5 bg-surface-light dark:bg-surface-dark shadow-md hover:shadow-xl transition-shadow duration-300 flex flex-col"
               >
                 {/* Image Section */}
                 <div className="relative w-full h-64 shrink-0">

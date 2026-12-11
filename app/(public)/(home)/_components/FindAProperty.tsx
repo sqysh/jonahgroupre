@@ -21,7 +21,7 @@ const FindAProperty = ({
         initial="hidden"
         animate="visible"
         variants={containerVariants}
-        className="pt-24 pb-36"
+        className="pt-16 pb-20 sm:pt-24 sm:pb-36"
       >
         <div className="max-w-300 mx-auto w-full px-3">
           {/* Header */}
@@ -66,7 +66,7 @@ const FindAProperty = ({
       initial="hidden"
       animate="visible"
       variants={containerVariants}
-      className="pt-24 pb-36"
+      className="pt-16 pb-20 sm:pt-24 sm:pb-36"
     >
       <div className="max-w-300 mx-auto w-full px-3">
         {/* Header Section */}
