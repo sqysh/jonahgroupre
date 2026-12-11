@@ -1,3 +1,4 @@
+import { preconnect } from 'react-dom'
 import { PublicSoldClient } from '@/app/(public)/sold/PublicSoldClient'
 import { getAgentListings } from '@/lib/actions/repliers/getAgentListings'
 import { Metadata } from 'next'
@@ -15,6 +16,9 @@ export default async function PublicSoldPage({
 }: {
   searchParams: Promise<{ page: string }>
 }) {
+  // Listing photos come from Repliers' CDN, so warm up that connection early
+  preconnect('https://cdn.repliers.io')
+
   const { page } = await searchParams
   const result = await getAgentListings({
     agentName: 'Eileen Jonah',

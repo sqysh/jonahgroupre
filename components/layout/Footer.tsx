@@ -49,7 +49,7 @@ const Footer = () => {
           >
             <div className="relative z-10">
               <div className={`mb-9 ${logoLines}`}>
-                <Logo width="w-60" src="/images/logo-removebg.png" />
+                <Logo width="w-60" src="/images/logo-removebg.png" sizes="240px" priority={false} />
               </div>
               <p className="text-footer-text-light dark:text-footer-text-dark font-semibold text-sm mb-5">
                 {EILEEN.name}, Realtor® with {office.name} — serving the North Shore of Boston for{' '}
@@ -80,7 +80,7 @@ const Footer = () => {
 
           {/* Contact Col */}
           <div className="col-span-12 sm:col-span-6 md:col-span-2">
-            <h5 className="text-text-dark text-lg font-bold mb-5">Get in touch</h5>
+            <h2 className="text-text-dark text-lg font-bold mb-5">Get in touch</h2>
             <div className="flex items-center gap-2 mb-1.5">
               <MapPin className="text-primary-light dark:text-primary-dark w-3 h-3 shrink-0" />
               <p className="text-footer-text-light dark:text-footer-text-dark text-sm">
@@ -110,7 +110,7 @@ const Footer = () => {
 
           {/* Areas We Serve Col */}
           <div className="col-span-12 sm:col-span-6 md:col-span-3">
-            <h5 className="text-text-dark text-lg font-bold mb-5">Areas We Serve</h5>
+            <h2 className="text-text-dark text-lg font-bold mb-5">Areas We Serve</h2>
             <div className="grid grid-cols-2 gap-x-4 gap-y-2">
               {NORTH_SHORE_TOWNS_DATA.map((town) => (
                 <Link
@@ -126,7 +126,7 @@ const Footer = () => {
 
           {/* Nav Links Col */}
           <div className="col-span-12 md:col-span-3">
-            <h5 className="text-text-dark text-lg font-bold mb-5">Quick Links</h5>
+            <h2 className="text-text-dark text-lg font-bold mb-5">Quick Links</h2>
             <div className="flex flex-col gap-2">
               {headerLinksData(pathname).map((link, i) => (
                 <Link

@@ -31,7 +31,7 @@ const ListingsPropertyCard: FC<PropertyCardProps> = ({ property, index, sold = f
                 src={`https://cdn.repliers.io/${property.images[0]}`}
                 alt={property?.mlsNumber || 'Property Listing'}
                 sizes="(min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw"
-                priority={true}
+                priority={index < 3}
               />
               <div className="absolute top-3 left-3">
                 <span className="bg-primary-light dark:bg-primary-dark text-white dark:text-bg-dark text-xs font-semibold px-2 py-1">

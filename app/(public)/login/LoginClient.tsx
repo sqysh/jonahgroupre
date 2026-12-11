@@ -13,7 +13,7 @@ export default function LoginClient({ accessDenied }: { accessDenied: boolean })
       <div className="w-full max-w-105 min-w-75 bg-surface-light dark:bg-surface-dark border border-border-light dark:border-border-dark p-8 sm:p-10">
         {/* Logo */}
         <div className="flex justify-center mb-8">
-          <Logo width="w-48" src="/images/logo-removebg.png" />
+          <Logo width="w-48" src="/images/logo-removebg.png" sizes="192px" />
         </div>
 
         {/* Heading */}

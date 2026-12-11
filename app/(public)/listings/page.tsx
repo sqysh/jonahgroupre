@@ -1,3 +1,4 @@
+import { preconnect } from 'react-dom'
 import { getListings } from '@/lib/actions/repliers/getListings'
 import ListingsClient from '@/app/(public)/listings/ListingsClient'
 import { Suspense } from 'react'
@@ -30,6 +31,9 @@ export default async function ListingsPage({
 }: {
   searchParams: Promise<SearchParams>
 }) {
+  // Listing photos come from Repliers' CDN, so warm up that connection early
+  preconnect('https://cdn.repliers.io')
+
   const params = await searchParams
   const countyFilter = params.county
   const cityList =

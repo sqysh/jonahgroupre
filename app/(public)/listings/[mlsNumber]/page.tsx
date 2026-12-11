@@ -1,3 +1,4 @@
+import { preconnect } from 'react-dom'
 import type { Metadata } from 'next'
 import ListingDetailsClient from '@/app/(public)/listings/[mlsNumber]/ListingDetailsClient'
 import { getListingByMlsNumberCached } from '@/lib/actions/repliers/getListingByMlsNumberCached'
@@ -66,6 +67,9 @@ export default async function ListingDetailsPage({
 }: {
   params: Promise<{ mlsNumber: string }>
 }) {
+  // Listing photos come from Repliers' CDN, so warm up that connection early
+  preconnect('https://cdn.repliers.io')
+
   const { mlsNumber } = await params
   const listing = await getListingByMlsNumberCached(mlsNumber)
 
