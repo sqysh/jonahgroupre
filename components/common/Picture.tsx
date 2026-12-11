@@ -10,6 +10,7 @@ interface PitureProps {
   className: string;
   priority: boolean;
   sizes?: string;
+  fetchPriority?: "high" | "low" | "auto";
   imgRef?: RefObject<HTMLImageElement>;
   onClick?: MouseEventHandler<HTMLImageElement>;
 }
@@ -20,6 +21,7 @@ const Picture: FC<PitureProps> = ({
   className,
   priority = false,
   sizes = "100vw",
+  fetchPriority,
   imgRef,
   onClick,
 }) => {
@@ -33,7 +35,9 @@ const Picture: FC<PitureProps> = ({
       height="0"
       sizes={sizes}
       className={className}
-      priority={priority}
+      // `priority` is deprecated in Next 16; eager + high fetch priority is the replacement
+      loading={priority ? "eager" : "lazy"}
+      fetchPriority={fetchPriority ?? (priority ? "high" : "auto")}
       loader={src.startsWith("https://cdn.repliers.io/") ? repliersImageLoader : undefined}
     />
   );

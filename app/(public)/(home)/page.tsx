@@ -2,7 +2,6 @@ import type { Metadata } from 'next'
 import { getAgentListings } from '@/lib/actions/repliers/getAgentListings'
 import { getListings } from '@/lib/actions/repliers/getListings'
 import HomeClient from './HomeClient'
-import { Suspense } from 'react'
 import { faqJsonLd, HOME_FAQS } from '@/lib/schema/faq'
 import { NORTH_SHORE_TOWNS } from '@/lib/schema/north-shore-towns'
 
@@ -30,9 +29,7 @@ export default async function HomePage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={faqJsonLd(HOME_FAQS)} />
-      <Suspense fallback={null}>
-        <HomeClient agentListings={agentListings} allListings={allListings} />
-      </Suspense>
+      <HomeClient agentListings={agentListings} allListings={allListings} />
     </>
   )
 }

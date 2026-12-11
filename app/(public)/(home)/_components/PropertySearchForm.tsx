@@ -1,7 +1,7 @@
 'use client'
 
-import { useEffect } from 'react'
-import { useForm } from 'react-hook-form'
+import { Suspense, useEffect } from 'react'
+import { useForm, UseFormReset } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import {
   ALL_TYPES_OPTIONS,
@@ -21,20 +21,11 @@ import { useRouter, useSearchParams } from 'next/navigation'
 import { Filter, Rotate3d, Search } from 'lucide-react'
 import { getPropertySearchFormStyles } from '@/lib/utils/listings.utils'
 
-export default function PropertySearchForm({ type }: { type: string }) {
-  const router = useRouter()
+// Fill the form from the URL (the params written by onSubmit below). Kept in its own
+// Suspense boundary so useSearchParams doesn't force the whole page to render client-side.
+function SyncFormFromUrl({ reset }: { reset: UseFormReset<PropertySearchValues> }) {
   const searchParams = useSearchParams()
-  const styles = getPropertySearchFormStyles(type)
-  const { register, handleSubmit, reset } = useForm<
-    PropertySearchValues,
-    unknown,
-    PropertySearchQuery
-  >({
-    resolver: zodResolver(propertySearchSchema),
-    defaultValues: emptyPropertySearch
-  })
 
-  // Fill the form from the URL (the params written by onSubmit below)
   useEffect(() => {
     const plus = (value: string | null) => (value ? `${value}+` : '')
     reset({
@@ -47,6 +38,21 @@ export default function PropertySearchForm({ type }: { type: string }) {
       mlsNumber: searchParams.get('mlsNumber') ?? ''
     })
   }, [searchParams, reset])
+
+  return null
+}
+
+export default function PropertySearchForm({ type }: { type: string }) {
+  const router = useRouter()
+  const styles = getPropertySearchFormStyles(type)
+  const { register, handleSubmit, reset } = useForm<
+    PropertySearchValues,
+    unknown,
+    PropertySearchQuery
+  >({
+    resolver: zodResolver(propertySearchSchema),
+    defaultValues: emptyPropertySearch
+  })
 
   const onSubmit = (values: PropertySearchQuery) => {
     // Map form fields to Repliers API params, dropping empty ones
@@ -72,6 +78,9 @@ export default function PropertySearchForm({ type }: { type: string }) {
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} noValidate>
+      <Suspense fallback={null}>
+        <SyncFormFromUrl reset={reset} />
+      </Suspense>
       <div className={styles.form}>
         <select
           {...register('class')}
@@ -163,6 +172,7 @@ export default function PropertySearchForm({ type }: { type: string }) {
         <div className={`${styles.button} flex gap-x-2 items-center w-full justify-end`}>
           <button
             type="submit"
+            aria-label={type === 'listings' ? 'Apply filters' : 'Search properties'}
             className="gap-1.5 flex justify-center w-28 shrink-0 items-center py-2.5 bg-primary-light dark:bg-primary-dark border-2 border-primary-light dark:border-primary-dark group duration-200 hover:bg-transparent"
           >
             {type === 'listings' ? (

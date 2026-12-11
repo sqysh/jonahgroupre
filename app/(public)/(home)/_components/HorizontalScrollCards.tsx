@@ -8,6 +8,7 @@ import PropertyCardBottomBox from '../../../../components/listings/PropertyCardB
 import { addCommas } from '@/lib/utils/_shared.utils'
 import { MapPin, Tag, Calendar, User } from 'lucide-react'
 import { RepliersListing } from '@/lib/types/repliers.types'
+import usePageLoaded from '@/lib/hooks/usePageLoaded'
 
 interface HorizontalScrollCardsProps {
   items: RepliersListing[]
@@ -15,6 +16,9 @@ interface HorizontalScrollCardsProps {
 }
 
 const HorizontalScrollCards: React.FC<HorizontalScrollCardsProps> = ({ items, title }) => {
+  // Cards sit below the hero; fetch their photos after the page loads
+  const pageLoaded = usePageLoaded()
+
   return (
     <div className="w-full max-w-300 mx-auto">
       {title && (
@@ -42,17 +46,19 @@ const HorizontalScrollCards: React.FC<HorizontalScrollCardsProps> = ({ items, ti
                 className="shrink-0 snap-start w-[calc(100vw-3rem)] max-w-87.5 sm:w-100 sm:max-w-none h-162.5 bg-surface-light dark:bg-surface-dark shadow-md hover:shadow-xl transition-shadow duration-300 flex flex-col"
               >
                 {/* Image Section */}
-                <div className="relative w-full h-64 shrink-0">
-                    <LinkPendingOverlay />
+                <div className="relative w-full h-64 shrink-0 bg-surface2-light dark:bg-surface2-dark">
+                  <LinkPendingOverlay />
                   {property?.images && property.images.length > 0 ? (
                     <>
-                      <Picture
-                        className="w-full h-full object-cover"
-                        src={`https://cdn.repliers.io/${property.images[0]}`}
-                        alt={property?.mlsNumber || 'Property Image'}
-                        sizes="(min-width: 640px) 400px, 350px"
-                        priority={index < 3}
-                      />
+                      {pageLoaded && (
+                        <Picture
+                          className="w-full h-full object-cover"
+                          src={`https://cdn.repliers.io/${property.images[0]}`}
+                          alt={property?.mlsNumber || 'Property Image'}
+                          sizes="(min-width: 640px) 400px, 350px"
+                          priority={false}
+                        />
+                      )}
                       <div className="absolute top-4 left-4 flex flex-col gap-2">
                         <div className="bg-primary-light dark:bg-primary-dark text-white dark:text-bg-dark px-3 py-1 text-xs font-semibold">
                           {property?.type === 'Sale' ? 'For Sale' : 'For Rent'}
