@@ -2,6 +2,7 @@ import { FC, useState } from 'react'
 import Picture from '@/components/common/Picture'
 import { ChevronLeft, ChevronRight, X } from 'lucide-react'
 import { AnimatePresence, motion } from 'framer-motion'
+import usePageLoaded from '@/lib/hooks/usePageLoaded'
 
 interface ListingImageCarouselProps {
   images: any
@@ -10,6 +11,8 @@ interface ListingImageCarouselProps {
 const ListingImageCarousel: FC<ListingImageCarouselProps> = ({ images }) => {
   const [currentIndex, setCurrentIndex] = useState(0)
   const [isFullscreen, setIsFullscreen] = useState(false)
+  // Thumbnails wait for page load so they don't compete with the main photo (the LCP)
+  const pageLoaded = usePageLoaded()
 
   if (!images || images.length === 0) {
     return (
@@ -27,7 +30,7 @@ const ListingImageCarousel: FC<ListingImageCarouselProps> = ({ images }) => {
       <div className="mb-16">
         {/* Main Image */}
         <div className="mb-4 relative overflow-hidden w-full bg-surface-light dark:bg-surface-dark aspect-video">
-          <AnimatePresence mode="wait">
+          <AnimatePresence mode="wait" initial={false}>
             <motion.div
               key={currentIndex}
               initial={{ opacity: 0 }}
@@ -79,25 +82,26 @@ const ListingImageCarousel: FC<ListingImageCarouselProps> = ({ images }) => {
               onClick={() => setCurrentIndex(i)}
               aria-label={`View image ${i + 1}`}
               aria-pressed={i === currentIndex}
-              className={`aspect-square overflow-hidden transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-light dark:focus-visible:ring-primary-dark ${
+              className={`aspect-square overflow-hidden bg-surface2-light dark:bg-surface2-dark transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-light dark:focus-visible:ring-primary-dark ${
                 i === currentIndex
                   ? 'ring-2 ring-primary-light dark:ring-primary-dark ring-offset-2 ring-offset-bg-light dark:ring-offset-bg-dark scale-105'
                   : 'opacity-50 hover:opacity-100'
               }`}
             >
-              <Picture
-                priority={false}
-                src={`https://cdn.repliers.io/${img}`}
-                alt={`Thumbnail ${i + 1}`}
-                sizes="(min-width: 768px) 120px, 17vw"
-                className="w-full h-full object-cover"
-              />
+              {pageLoaded && (
+                <Picture
+                  priority={false}
+                  src={`https://cdn.repliers.io/${img}`}
+                  alt={`Thumbnail ${i + 1}`}
+                  sizes="(min-width: 768px) 120px, 17vw"
+                  className="w-full h-full object-cover"
+                />
+              )}
             </button>
           ))}
         </div>
       </div>
 
-      {/* Fullscreen Modal */}
       {/* Fullscreen Modal */}
       <AnimatePresence>
         {isFullscreen && (
@@ -137,7 +141,6 @@ const ListingImageCarousel: FC<ListingImageCarouselProps> = ({ images }) => {
                 <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6 text-white dark:text-bg-dark" />
               </button>
             </div>
-            =
             <Picture
               priority
               src={`https://cdn.repliers.io/${images[currentIndex]}`}
