@@ -85,7 +85,7 @@ const Header = () => {
             : 'sticky top-0 z-50'
         }`}
       >
-        <div className="bg-navbar-light dark:bg-navbar-dark h-20 border-b border-border-light dark:border-border-dark w-full">
+        <div className="bg-navbar-light dark:bg-navbar-dark h-20 border-b border-border-light dark:border-border-dark w-full overflow-x-clip">
           <div className="max-w-300 mx-auto w-full flex items-center justify-between h-full pl-3">
             {/* Logo */}
             <m.div whileHover={{ scale: 1.02 }} className={`relative ${logoLines}`}>
