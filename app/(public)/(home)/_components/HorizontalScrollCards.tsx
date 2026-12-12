@@ -7,11 +7,11 @@ import { LinkPendingOverlay } from '@/components/common/LinkBody'
 import PropertyCardBottomBox from '../../../../components/listings/PropertyCardBottomBox'
 import { addCommas } from '@/lib/utils/_shared.utils'
 import { MapPin, Tag, Calendar, User } from 'lucide-react'
-import { RepliersListing } from '@/lib/types/repliers.types'
+import { HomeListing } from '../homeListing'
 import usePageLoaded from '@/lib/hooks/usePageLoaded'
 
 interface HorizontalScrollCardsProps {
-  items: RepliersListing[]
+  items: HomeListing[]
   title?: string
 }
 
@@ -36,8 +36,7 @@ const HorizontalScrollCards: React.FC<HorizontalScrollCardsProps> = ({ items, ti
             ]
               .filter(Boolean)
               .join(' ')
-            const brokerage =
-              property?.office?.brokerageName || property?.agents?.[0]?.brokerage?.name
+            const brokerage = property?.brokerage
 
             return (
               <Link
@@ -138,11 +137,11 @@ const HorizontalScrollCards: React.FC<HorizontalScrollCardsProps> = ({ items, ti
                   )}
 
                   {/* Agent Info */}
-                  {property?.agents?.[0]?.name && (
+                  {property?.agentName && (
                     <div className="flex items-center gap-2 mb-2">
                       <User className="w-4 h-4 text-primary-light dark:text-primary-dark" />
                       <p className="text-text2-light dark:text-text2-dark text-sm">
-                        {property.agents[0].name}
+                        {property.agentName}
                       </p>
                     </div>
                   )}

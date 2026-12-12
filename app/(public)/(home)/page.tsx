@@ -1,7 +1,9 @@
 import type { Metadata } from 'next'
+import { RepliersListing } from '@/lib/types/repliers.types'
 import { getAgentListings } from '@/lib/actions/repliers/getAgentListings'
 import { getListings } from '@/lib/actions/repliers/getListings'
 import HomeClient from './HomeClient'
+import { toHomeListing } from './homeListing'
 import { faqJsonLd, HOME_FAQS } from '@/lib/schema/faq'
 import { NORTH_SHORE_TOWNS } from '@/lib/schema/north-shore-towns'
 
@@ -26,10 +28,18 @@ export default async function HomePage() {
     city: NORTH_SHORE_TOWNS
   })
 
+  const eileenListings: RepliersListing[] = agentListings?.listings ?? []
+  const isEileens = eileenListings.length > 0
+
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={faqJsonLd(HOME_FAQS)} />
-      <HomeClient agentListings={agentListings} allListings={allListings} />
+      <HomeClient
+        heroListing={eileenListings[0] ? toHomeListing(eileenListings[0]) : null}
+        listings={(isEileens ? eileenListings : (allListings?.listings ?? [])).map(toHomeListing)}
+        isEileens={isEileens}
+        northShoreCount={allListings?.count ?? null}
+      />
     </>
   )
 }
