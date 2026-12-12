@@ -14,7 +14,7 @@ export function ServicesClient() {
         <div className="">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-10 990:gap-16 items-center md:max-990:items-start">
             {/* Image */}
-            <div className="order-1 md:order-2 md:max-990:sticky md:max-990:top-28">
+            <div className="order-1 md:order-2 md:max-990:sticky md:max-990:top-24">
               <div className="relative aspect-square w-full max-w-[min(30rem,70svh)] mx-auto md:max-w-full">
                 <div
                   className="absolute -top-3 -left-3 w-full h-full border-2 border-primary-light dark:border-primary-dark"

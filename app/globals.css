@@ -240,6 +240,14 @@ select:valid {
   }
 
   @supports (animation-timeline: scroll()) {
+    /* Lime line under the header fills as the page is read */
+    .header-progress {
+      animation-name: header-progress;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-duration: auto;
+      animation-timeline: scroll(root);
+    }
     /* Hero media drifts at a slower pace than the page */
     .parallax-hero-media {
       animation-name: parallax-hero-media;
@@ -315,6 +323,15 @@ select:valid {
   }
 }
 
+/* Hidden unless the scroll-driven animation above can drive it */
+.header-progress {
+  transform: scaleX(0);
+}
+@keyframes header-progress {
+  to {
+    transform: scaleX(1);
+  }
+}
 @keyframes hero-settle {
   from {
     transform: scale(1.08);
