@@ -26,21 +26,31 @@ export default function HomeHero({ listing }: { listing: HomeListing | null }) {
     : ''
 
   return (
-    <div className="relative w-full h-105 xs:h-120 sm:h-125">
-      {/* Real image instead of a video poster so it's preloaded, sized per device, and paints as LCP */}
-      <Picture
-        src="/images/home-banner-poster.jpg"
-        alt=""
-        className="absolute inset-0 w-full h-full object-cover z-0"
-        priority={true}
-      />
-      <Video videoRef={videoRef} src="/videos/home-banner-video.mp4" />
+    <div className="relative w-full h-105 xs:h-120 sm:h-125 overflow-hidden">
+      {/* Media drifts slower than the page (parallax) and settles from a slight zoom on load */}
+      <div className="absolute inset-0 parallax-hero-media">
+        <div className="absolute inset-0 hero-settle">
+          {/* Real image instead of a video poster so it's preloaded, sized per device, and paints as LCP */}
+          <Picture
+            src="/images/home-banner-poster.jpg"
+            alt=""
+            className="absolute inset-0 w-full h-full object-cover z-0"
+            priority={true}
+          />
+          <Video videoRef={videoRef} src="/videos/home-banner-video.mp4" />
+        </div>
+      </div>
 
       {/* Overlay */}
       <div className="absolute inset-0 z-10 bg-black/50 animate-fade-in motion-reduce:animate-none" />
+      {/* Deepens as the hero scrolls away */}
+      <div
+        className="absolute inset-0 z-10 bg-black opacity-0 pointer-events-none parallax-hero-shade"
+        aria-hidden="true"
+      />
 
       {!noListings ? (
-        <div className="absolute inset-0 z-20 flex flex-col justify-center px-3 sm:px-4">
+        <div className="absolute inset-0 z-20 flex flex-col justify-center px-3 sm:px-4 parallax-hero-content">
           <div className="max-w-300 mx-auto w-full flex flex-col">
             <Link href={`/listings/${listing?.mlsNumber}`} className="w-full cursor-pointer">
               {/* Top Content Box */}
@@ -100,7 +110,7 @@ export default function HomeHero({ listing }: { listing: HomeListing | null }) {
         </div>
       ) : (
         /* Empty State */
-        <div className="absolute inset-0 z-20 flex flex-col justify-center px-3 sm:px-4">
+        <div className="absolute inset-0 z-20 flex flex-col justify-center px-3 sm:px-4 parallax-hero-content">
           <div className="max-w-300 mx-auto w-full flex flex-col">
             <div className="text-white animate-fade-down [animation-delay:300ms] motion-reduce:animate-none">
               <div className="bg-black/60 px-4 py-6 sm:px-6 sm:py-8 w-full sm:w-fit">

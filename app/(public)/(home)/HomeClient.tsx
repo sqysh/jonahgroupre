@@ -26,8 +26,12 @@ export default function HomeClient({
       ) : (
         <FindAProperty listings={listings} subtitle="Homes for sale across the North Shore" />
       )}
-      <ReviewsSection />
-      <FaqSection title="North Shore Real Estate FAQ" faqs={HOME_FAQS} />
+      <div className="scroll-reveal">
+        <ReviewsSection />
+      </div>
+      <div className="scroll-reveal">
+        <FaqSection title="North Shore Real Estate FAQ" faqs={HOME_FAQS} />
+      </div>
     </div>
   )
 }

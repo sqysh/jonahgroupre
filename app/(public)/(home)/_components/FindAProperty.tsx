@@ -55,7 +55,7 @@ const FindAProperty = ({
         {/* Header Section */}
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between mb-12 gap-8">
           {/* Title */}
-          <div className={`pb-4 relative ${underline}`}>
+          <div className={`pb-4 relative ${underline} scroll-reveal`}>
             <h2 className="text-3xl mb-1 uppercase font-semibold text-text-light dark:text-text-dark">
               Find a Property
             </h2>
@@ -65,7 +65,7 @@ const FindAProperty = ({
           </div>
 
           {/* Controls */}
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-3 scroll-reveal scroll-reveal-late">
             <div className="transition-transform duration-200 hover:scale-105 active:scale-95">
               <Link
                 href="/listings?page=1&county=Essex"
@@ -78,7 +78,7 @@ const FindAProperty = ({
         </div>
 
         {/* Carousel */}
-        <div>
+        <div className="scroll-reveal scroll-reveal-late">
           <HorizontalScrollCards items={listings} />
         </div>
       </div>

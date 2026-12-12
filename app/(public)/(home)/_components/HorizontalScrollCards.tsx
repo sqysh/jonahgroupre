@@ -42,7 +42,7 @@ const HorizontalScrollCards: React.FC<HorizontalScrollCardsProps> = ({ items, ti
               <Link
                 key={property.mlsNumber}
                 href={`/listings/${property?.mlsNumber}`}
-                className="shrink-0 snap-start w-[calc(100vw-3rem)] max-w-87.5 sm:w-100 sm:max-w-none h-162.5 bg-surface-light dark:bg-surface-dark shadow-md hover:shadow-xl transition-shadow duration-300 flex flex-col"
+                className="carousel-focus shrink-0 snap-start w-[calc(100vw-3rem)] max-w-87.5 sm:w-100 sm:max-w-none h-162.5 bg-surface-light dark:bg-surface-dark shadow-md hover:shadow-xl transition-shadow duration-300 flex flex-col"
               >
                 {/* Image Section */}
                 <div className="relative w-full h-64 shrink-0 bg-surface2-light dark:bg-surface2-dark">

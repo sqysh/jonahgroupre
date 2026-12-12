@@ -228,3 +228,142 @@ input[type="checkbox"]:checked::before {
 select:valid {
   color: #9b9fa4;
 }
+
+/* ─── SCROLL-DRIVEN MOTION (home page) ─────────────────────────────────────── */
+/* Pure CSS scroll-driven animations: they run on the compositor with no JS, so
+   they don't cost TBT or LCP. Browsers without animation-timeline support, and
+   visitors who prefer reduced motion, get the static page. */
+@media (prefers-reduced-motion: no-preference) {
+  /* Hero media eases out of a slight zoom on load */
+  .hero-settle {
+    animation: hero-settle 2.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @supports (animation-timeline: scroll()) {
+    /* Hero media drifts at a slower pace than the page */
+    .parallax-hero-media {
+      animation-name: parallax-hero-media;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-duration: auto;
+      animation-timeline: scroll(root);
+      animation-range: 0 100vh;
+    }
+    /* Shade deepens over the hero as it scrolls away */
+    .parallax-hero-shade {
+      animation-name: parallax-hero-shade;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-duration: auto;
+      animation-timeline: scroll(root);
+      animation-range: 0 80vh;
+    }
+    /* Hero listing card floats up and fades out */
+    .parallax-hero-content {
+      animation-name: parallax-hero-content;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-duration: auto;
+      animation-timeline: scroll(root);
+      animation-range: 0 60vh;
+    }
+
+    /* Content rises into place over its first stretch of travel into the viewport.
+       Ranges are in vh so tall sections finish as quickly as short ones. */
+    .scroll-reveal {
+      animation-name: scroll-reveal;
+      animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+      animation-fill-mode: both;
+      animation-duration: auto;
+      animation-timeline: view();
+      animation-range: cover 0% cover 22vh;
+    }
+    .scroll-reveal-late {
+      animation-range: cover 6vh cover 28vh;
+    }
+    /* Hairline accents draw themselves in */
+    .scroll-draw {
+      animation-name: scroll-draw;
+      animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+      animation-fill-mode: both;
+      animation-duration: auto;
+      animation-timeline: view();
+      animation-range: cover 4vh cover 26vh;
+    }
+    /* Oversized watermark text glides sideways across its section */
+    .scroll-drift {
+      animation-name: scroll-drift;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-duration: auto;
+      animation-timeline: view();
+    }
+    /* Carousel cards settle to full size as they reach the middle of the track */
+    .carousel-focus {
+      animation-name: carousel-focus;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-duration: auto;
+      animation-timeline: view(inline);
+    }
+  }
+}
+
+@keyframes hero-settle {
+  from {
+    transform: scale(1.08);
+  }
+}
+@keyframes parallax-hero-media {
+  to {
+    transform: translateY(30%);
+  }
+}
+@keyframes parallax-hero-shade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 0.6;
+  }
+}
+@keyframes parallax-hero-content {
+  to {
+    opacity: 0;
+    transform: translateY(-90px);
+  }
+}
+@keyframes scroll-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(48px);
+  }
+}
+@keyframes scroll-draw {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes scroll-drift {
+  from {
+    transform: translateX(8%);
+  }
+  to {
+    transform: translateX(-28%);
+  }
+}
+@keyframes carousel-focus {
+  entry 0% {
+    opacity: 0.45;
+    transform: scale(0.9);
+  }
+  entry 100%,
+  exit 0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  exit 100% {
+    opacity: 0.45;
+    transform: scale(0.9);
+  }
+}
