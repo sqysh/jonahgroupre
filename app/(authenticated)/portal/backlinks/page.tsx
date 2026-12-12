@@ -3,7 +3,7 @@
 import { useMemo, useState } from 'react'
 import Link from 'next/link'
 import LinkBody from '@/components/common/LinkBody'
-import { m, AnimatePresence } from 'framer-motion'
+import { motion, AnimatePresence } from 'framer-motion'
 import { ChevronDown, ChevronLeft, ExternalLink, Search } from 'lucide-react'
 
 const backlinks = [
@@ -117,7 +117,7 @@ export default function BacklinksPage() {
               const isOpen = expanded.has(key)
 
               return (
-                <m.div
+                <motion.div
                   key={key}
                   initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -142,7 +142,7 @@ export default function BacklinksPage() {
                       </p>
                     </div>
 
-                    <m.div
+                    <motion.div
                       animate={{ rotate: isOpen ? 180 : 0 }}
                       transition={{ duration: 0.2 }}
                       className="shrink-0"
@@ -151,12 +151,12 @@ export default function BacklinksPage() {
                         className="w-5 h-5 sm:w-6 sm:h-6 text-muted-light dark:text-muted-dark"
                         aria-hidden="true"
                       />
-                    </m.div>
+                    </motion.div>
                   </button>
 
                   <AnimatePresence initial={false}>
                     {isOpen && (
-                      <m.div
+                      <motion.div
                         initial={{ height: 0, opacity: 0 }}
                         animate={{ height: 'auto', opacity: 1 }}
                         exit={{ height: 0, opacity: 0 }}
@@ -182,10 +182,10 @@ export default function BacklinksPage() {
                             />
                           </a>
                         </div>
-                      </m.div>
+                      </motion.div>
                     )}
                   </AnimatePresence>
-                </m.div>
+                </motion.div>
               )
             })}
 

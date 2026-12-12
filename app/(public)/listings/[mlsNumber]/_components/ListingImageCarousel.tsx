@@ -1,7 +1,7 @@
 import { FC, useState } from 'react'
 import Picture from '@/components/common/Picture'
 import { ChevronLeft, ChevronRight, X } from 'lucide-react'
-import { AnimatePresence, m } from 'framer-motion'
+import { AnimatePresence, motion } from 'framer-motion'
 
 interface ListingImageCarouselProps {
   images: any
@@ -28,7 +28,7 @@ const ListingImageCarousel: FC<ListingImageCarouselProps> = ({ images }) => {
         {/* Main Image */}
         <div className="mb-4 relative overflow-hidden w-full bg-surface-light dark:bg-surface-dark aspect-video">
           <AnimatePresence mode="wait">
-            <m.div
+            <motion.div
               key={currentIndex}
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -44,7 +44,7 @@ const ListingImageCarousel: FC<ListingImageCarouselProps> = ({ images }) => {
                 className="w-full h-full object-contain cursor-pointer"
                 onClick={() => setIsFullscreen(true)}
               />
-            </m.div>
+            </motion.div>
           </AnimatePresence>
 
           {/* Nav Buttons */}
@@ -101,7 +101,7 @@ const ListingImageCarousel: FC<ListingImageCarouselProps> = ({ images }) => {
       {/* Fullscreen Modal */}
       <AnimatePresence>
         {isFullscreen && (
-          <m.div
+          <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -148,7 +148,7 @@ const ListingImageCarousel: FC<ListingImageCarouselProps> = ({ images }) => {
             <div className="absolute bottom-4 left-1/2 -translate-x-1/2 bg-black/60 text-white px-4 py-2 text-sm z-10">
               {currentIndex + 1} / {images.length}
             </div>
-          </m.div>
+          </motion.div>
         )}
       </AnimatePresence>
     </>
