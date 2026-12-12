@@ -51,7 +51,6 @@ export default function LoginClient({ accessDenied }: { accessDenied: boolean })
           <button
             type="submit"
             className="w-full flex items-center justify-center gap-3 px-6 py-3.5 bg-surface2-light dark:bg-surface2-dark border border-border-light dark:border-border-dark text-text-light dark:text-text-dark font-semibold text-sm uppercase tracking-wide hover:border-primary-light dark:hover:border-primary-dark hover:text-primary-light dark:hover:text-primary-dark transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-light dark:focus-visible:ring-primary-dark focus-visible:ring-offset-2 focus-visible:ring-offset-surface-light dark:focus-visible:ring-offset-surface-dark"
-            aria-label="Sign in with Google"
           >
             {/* Google SVG */}
             <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false">

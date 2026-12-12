@@ -166,7 +166,7 @@ export default function HomeSearchWizard({ initialCount }: { initialCount: numbe
       <div className="relative max-w-300 mx-auto w-full grid grid-cols-12 gap-y-8 md:gap-x-10 items-center">
         {/* Pitch */}
         <div className="col-span-12 md:col-span-5">
-          <p className="flex items-center gap-3 uppercase text-xs font-bold tracking-widest text-primary-dark mb-4 scroll-reveal">
+          <p className="flex items-center gap-3 uppercase text-xs font-bold tracking-widest text-primary-dark mb-4 scroll-rise">
             <span
               className="h-px w-10 bg-primary-dark origin-left scroll-draw"
               aria-hidden="true"
@@ -175,18 +175,18 @@ export default function HomeSearchWizard({ initialCount }: { initialCount: numbe
           </p>
           <h2
             id="home-search-heading"
-            className="text-3xl sm:text-4xl lg:text-5xl font-bold text-text-dark leading-tight mb-5 scroll-reveal"
+            className="text-3xl sm:text-4xl lg:text-5xl font-bold text-text-dark leading-tight mb-5 scroll-rise"
           >
             Find your place on the North Shore
           </h2>
-          <p className="text-text2-dark text-base sm:text-lg leading-relaxed max-w-md scroll-reveal scroll-reveal-late">
+          <p className="text-text2-dark text-base sm:text-lg leading-relaxed max-w-md scroll-rise scroll-reveal-late">
             Three quick questions, then every matching home for sale, straight from the MLS and
             updated daily.
           </p>
         </div>
 
         {/* Wizard */}
-        <div className="col-span-12 md:col-span-7 bg-surface2-dark border border-white/10 scroll-reveal scroll-reveal-late">
+        <div className="col-span-12 md:col-span-7 bg-surface2-dark border border-white/10 scroll-rise scroll-reveal-late">
           {/* Progress */}
           <div className="grid grid-cols-3 gap-1 p-4 sm:p-6 pb-0 sm:pb-0">
             {STEPS.map((label, i) => {

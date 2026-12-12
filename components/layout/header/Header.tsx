@@ -46,9 +46,9 @@ const Header = () => {
           {/* Search hint */}
           <button
             onClick={() => setSearchOpen(true)}
-            className="hidden 990:flex items-center gap-x-2 text-white/40 hover:text-white/70 transition-colors duration-200 mr-2"
+            className="hidden 990:flex items-center gap-x-2 text-white/60 hover:text-white/85 transition-colors duration-200 mr-2"
           >
-            <kbd className="flex items-center gap-1 px-1.5 py-0.5 text-[10px] font-mono border border-white/10 text-white/40">
+            <kbd className="flex items-center gap-1 px-1.5 py-0.5 text-[10px] font-mono border border-white/15 text-white/60">
               ⌘K
             </kbd>
             <span className="text-11 tracking-wide">Search properties</span>

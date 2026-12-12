@@ -270,7 +270,8 @@ select:valid {
 
     /* Content rises into place over its first stretch of travel into the viewport.
        Ranges are in vh so tall sections finish as quickly as short ones. */
-    .scroll-reveal {
+    .scroll-reveal,
+    .scroll-rise {
       animation-name: scroll-reveal;
       animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
       animation-fill-mode: both;
@@ -280,6 +281,11 @@ select:valid {
     }
     .scroll-reveal-late {
       animation-range: cover 6vh cover 28vh;
+    }
+    /* Rise without the fade, for content that can sit at the fold on first load:
+       a half-faded snapshot there reads as low-contrast text */
+    .scroll-rise {
+      animation-name: scroll-rise;
     }
     /* Hairline accents draw themselves in */
     .scroll-draw {
@@ -339,6 +345,11 @@ select:valid {
     transform: translateY(48px);
   }
 }
+@keyframes scroll-rise {
+  from {
+    transform: translateY(48px);
+  }
+}
 @keyframes scroll-draw {
   from {
     transform: scaleX(0);
@@ -354,16 +365,20 @@ select:valid {
 }
 @keyframes carousel-focus {
   entry 0% {
-    opacity: 0.45;
     transform: scale(0.9);
   }
   entry 100%,
   exit 0% {
-    opacity: 1;
     transform: scale(1);
   }
   exit 100% {
-    opacity: 0.45;
     transform: scale(0.9);
   }
+}
+
+/* OpenLayers map zoom buttons default to 22px; meet the 24px minimum tap target.
+   Scoped under .ol-viewport to outrank ol.css, which the root layout imports after this file. */
+.ol-viewport .ol-control button {
+  width: 2rem;
+  height: 2rem;
 }
