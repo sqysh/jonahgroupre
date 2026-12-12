@@ -15,6 +15,7 @@ import Link from 'next/link'
 import LinkBody from '@/components/common/LinkBody'
 import SqFtBedroomsAndBathroomsBox from '../../(home)/_components/SqFtBedroomsAndBathroomsBox'
 import Picture from '@/components/common/Picture'
+import usePageLoaded from '@/lib/hooks/usePageLoaded'
 
 const SingleListingMap = dynamic(
   () => import('@/app/(public)/listings/[mlsNumber]/_components/SingleListingMap'),
@@ -23,6 +24,8 @@ const SingleListingMap = dynamic(
 
 const ListingDetailsClient = ({ listing }: { listing: any | null }) => {
   const [submitted, setSubmitted] = useState(false)
+  // Map tiles wait for page load so they don't compete with the listing photo
+  const pageLoaded = usePageLoaded()
 
   const fullAddress = listing
     ? [
@@ -102,11 +105,13 @@ const ListingDetailsClient = ({ listing }: { listing: any | null }) => {
         </ol>
       </nav>
       {/* Map + Address Overlay */}
-      <div className="h-105 max-h-[max(18rem,calc(100svh-8rem))] w-full relative">
-        <SingleListingMap
-          latitude={listing?.map?.latitude || 0}
-          longitude={listing?.map?.longitude || 0}
-        />
+      <div className="h-105 max-h-[max(18rem,calc(100svh-8rem))] w-full relative bg-surface2-light dark:bg-surface2-dark">
+        {pageLoaded && (
+          <SingleListingMap
+            latitude={listing?.map?.latitude || 0}
+            longitude={listing?.map?.longitude || 0}
+          />
+        )}
         <div className="max-w-3xl px-3 1240:px-0 990:max-w-247.5 lg:max-w-300 absolute bottom-0 left-1/2 -translate-x-1/2 w-full">
           <div className="max-w-screen-sm bg-black/70">
             <div className="text-white p-4 sm:p-6">
