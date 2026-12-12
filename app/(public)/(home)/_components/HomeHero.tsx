@@ -26,7 +26,7 @@ export default function HomeHero({ listing }: { listing: HomeListing | null }) {
     : ''
 
   return (
-    <div className="relative w-full h-105 xs:h-120 sm:h-125 overflow-hidden">
+    <div className="relative w-full h-105 xs:h-120 sm:h-125 max-h-[max(20rem,calc(100svh-5rem))] overflow-hidden">
       {/* Media drifts slower than the page (parallax) and settles from a slight zoom on load */}
       <div className="absolute inset-0 parallax-hero-media">
         <div className="absolute inset-0 hero-settle">

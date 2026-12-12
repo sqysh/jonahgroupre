@@ -278,7 +278,7 @@ export default function ListingsClient({ data }: ListingsClientProps) {
             </button>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 min-[600px]:grid-cols-2 lg:grid-cols-3">
             {data?.listings?.map((listing, index) => (
               <ListingsPropertyCard key={listing.mlsNumber} property={listing} index={index} />
             ))}

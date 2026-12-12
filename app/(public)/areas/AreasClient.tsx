@@ -61,7 +61,7 @@ export default function AreasClient({ marketStats }: { marketStats: TownMarketSt
           Towns &amp; Cities I Serve
         </h2>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
+        <div className="grid grid-cols-1 min-[600px]:grid-cols-2 gap-8">
           {NORTH_SHORE_TOWNS_DATA.map((town) => (
             <Link
               key={town.slug}

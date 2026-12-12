@@ -40,13 +40,13 @@ export function EileenJonahClient() {
           <div className="mt-8 sm:mt-16 mb-12 -mx-3">
             <div className="grid grid-cols-12 bg-primary-light dark:bg-primary-dark">
               {/* Accent stripe */}
-              <div className="hidden sm:block col-span-2 bg-primary-light dark:bg-primary-dark" />
+              <div className="hidden md:block col-span-2 bg-primary-light dark:bg-primary-dark" />
 
               {/* Content */}
-              <div className="col-span-12 sm:col-span-10 bg-bg-light dark:bg-bg-dark pt-8 sm:pt-16 px-6 sm:px-8">
-                <div className="flex flex-col sm:flex-row items-center justify-between gap-8 sm:gap-12">
+              <div className="col-span-12 md:col-span-10 bg-bg-light dark:bg-bg-dark pt-8 sm:pt-16 px-6 sm:px-8">
+                <div className="flex flex-col md:flex-row items-center justify-between gap-8 md:gap-12">
                   {/* Image */}
-                  <div className="w-full sm:w-auto flex justify-center sm:justify-start">
+                  <div className="w-full md:w-auto flex justify-center md:justify-start">
                     <div className="w-64 h-80 sm:w-80 sm:h-96">
                       <Picture
                         src={eileenData.img}
@@ -58,7 +58,7 @@ export function EileenJonahClient() {
                   </div>
 
                   {/* Branding */}
-                  <div className="w-full sm:w-auto flex-1 sm:pl-8 pb-8 sm:pb-0">
+                  <div className="w-full md:w-auto flex-1 md:pl-8 pb-8 md:pb-0">
                     <div className="border-l-4 border-primary-light dark:border-primary-dark pl-6 sm:pl-8 py-4">
                       <p className="uppercase text-xs font-bold text-primary-light dark:text-primary-dark tracking-widest mb-3">
                         Affiliated With
@@ -95,9 +95,9 @@ export function EileenJonahClient() {
           </div>
 
           {/* Bio Content */}
-          <div className="grid grid-cols-12 gap-y-10 sm:gap-16">
+          <div className="grid grid-cols-12 gap-y-10 md:gap-16">
             {/* Left — Stats */}
-            <div className="col-span-12 sm:col-span-4 xl:col-span-3">
+            <div className="col-span-12 md:col-span-4 xl:col-span-3">
               <div className="bg-surface-light dark:bg-surface-dark border border-border-light dark:border-border-dark p-6 sm:p-8 mb-8">
                 <p className="uppercase text-xs font-bold text-muted-light dark:text-muted-dark mb-6 tracking-wide">
                   Key Credentials
@@ -176,7 +176,7 @@ export function EileenJonahClient() {
             </div>
 
             {/* Right — Bio */}
-            <div className="col-span-12 sm:col-span-8 xl:col-span-9">
+            <div className="col-span-12 md:col-span-8 xl:col-span-9">
               <div className="mb-8">
                 {bioExpanded ? (
                   <div className="space-y-6">

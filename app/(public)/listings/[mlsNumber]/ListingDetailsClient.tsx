@@ -102,7 +102,7 @@ const ListingDetailsClient = ({ listing }: { listing: any | null }) => {
         </ol>
       </nav>
       {/* Map + Address Overlay */}
-      <div className="h-105 w-full relative">
+      <div className="h-105 max-h-[max(18rem,calc(100svh-8rem))] w-full relative">
         <SingleListingMap
           latitude={listing?.map?.latitude || 0}
           longitude={listing?.map?.longitude || 0}
@@ -128,12 +128,13 @@ const ListingDetailsClient = ({ listing }: { listing: any | null }) => {
       <div className="max-w-3xl px-3 1240:px-0 990:max-w-247.5 lg:max-w-300 mx-auto w-full">
         {/* Stats Bar */}
         <div className="bg-surface-light dark:bg-surface-dark border border-border-light dark:border-border-dark gap-y-3 px-5 py-4 mb-12 flex flex-col md:flex-row md:items-center md:justify-between">
-          <div className="gap-y-4 sm:gap-8 flex flex-col sm:flex-row sm:items-center">
+          <div className="gap-y-4 min-[600px]:gap-8 flex flex-col min-[600px]:flex-row min-[600px]:items-center">
             <SqFtBedroomsAndBathroomsBox
               sqFt={listing?.details?.sqft || ''}
               bedrooms={Number(listing?.details?.numBedrooms) || 0}
               bathrooms={Number(listing?.details?.numBathrooms) || 0}
               iconColor="text-primary-light dark:text-primary-dark"
+              themed
             />
             <PropertyIdAndBarcode id={listing?.mlsNumber} />
           </div>

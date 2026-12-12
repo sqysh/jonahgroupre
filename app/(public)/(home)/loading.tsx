@@ -4,7 +4,7 @@ import { MapPin, Bed, Bath, Square } from 'lucide-react'
 
 // ── Hero Skeleton ─────────────────────────────────────────────────────────────
 const HomeHeroSkeleton = () => (
-  <div className="relative w-full h-105 xs:h-120 sm:h-125 bg-zinc-900 overflow-hidden">
+  <div className="relative w-full h-105 xs:h-120 sm:h-125 max-h-[max(20rem,calc(100svh-5rem))] bg-zinc-900 overflow-hidden">
     {/* Simulated video shimmer */}
     <div className="absolute inset-0 bg-linear-to-br from-zinc-800 via-zinc-900 to-zinc-800 animate-pulse" />
     <div className="absolute inset-0 bg-black/50" />

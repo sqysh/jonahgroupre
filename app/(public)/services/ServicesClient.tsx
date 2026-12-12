@@ -12,10 +12,10 @@ export function ServicesClient() {
       {/* Hero Section */}
       <div className="max-w-3xl 990:max-w-247.5 xl:max-w-300 mx-auto border-b border-border-light dark:border-border-dark py-16 sm:py-24">
         <div className="">
-          <div className="grid grid-cols-1 990:grid-cols-2 gap-12 990:gap-16 items-center">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-10 990:gap-16 items-center md:max-990:items-start">
             {/* Image */}
-            <div className="order-1 990:order-2">
-              <div className="relative aspect-square w-full max-w-120 mx-auto 990:max-w-full">
+            <div className="order-1 md:order-2 md:max-990:sticky md:max-990:top-28">
+              <div className="relative aspect-square w-full max-w-[min(30rem,70svh)] mx-auto md:max-w-full">
                 <div
                   className="absolute -top-3 -left-3 w-full h-full border-2 border-primary-light dark:border-primary-dark"
                   aria-hidden="true"
@@ -30,7 +30,7 @@ export function ServicesClient() {
             </div>
 
             {/* Text */}
-            <div className="order-2 990:order-1">
+            <div className="order-2 md:order-1">
               <p className="text-xs uppercase font-bold tracking-widest text-primary-light dark:text-primary-dark mb-4">
                 Real Estate Services
               </p>
@@ -55,9 +55,9 @@ export function ServicesClient() {
                       aria-hidden="true"
                     />
                     <div>
-                      <h3 className="text-base font-bold text-text-light dark:text-text-dark mb-1">
+                      <h2 className="text-base font-bold text-text-light dark:text-text-dark mb-1">
                         {obj.title}
-                      </h3>
+                      </h2>
                       <p className="text-sm text-text2-light dark:text-text2-dark leading-6">
                         {obj.description}
                       </p>
@@ -94,9 +94,9 @@ export function ServicesClient() {
                       aria-hidden="true"
                     />
                   </div>
-                  <h3 className="font-bold text-3xl sm:text-4xl text-text-light dark:text-text-dark leading-none">
+                  <p className="font-bold text-3xl sm:text-4xl text-text-light dark:text-text-dark leading-none">
                     {stat.value}
-                  </h3>
+                  </p>
                   <p className="uppercase text-muted-light dark:text-muted-dark text-xs tracking-widest font-semibold">
                     {stat.textKey}
                   </p>
