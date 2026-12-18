@@ -1,5 +1,6 @@
 import './globals.css'
 import { Analytics } from '@vercel/analytics/next'
+import { GoogleTagManager } from '@next/third-parties/google'
 import 'ol/ol.css'
 import { RootLayoutWrapper } from './root-layout'
 import { siteMetadata } from './metadata'
@@ -24,6 +25,8 @@ export default async function RootLayout({
         <script type="application/ld+json" dangerouslySetInnerHTML={companyContextJsonLd} />
         <script type="application/ld+json" dangerouslySetInnerHTML={websiteJsonLd} />
       </head>
+      {/* Google tag (Tag Manager container, feeds Google Analytics) */}
+      <GoogleTagManager gtmId="GTM-MBBM5PVQ" />
       <body>
         <RootLayoutWrapper>{children}</RootLayoutWrapper>
         <Analytics />
