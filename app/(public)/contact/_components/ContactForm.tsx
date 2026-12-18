@@ -1,5 +1,6 @@
 import { submitContactForm } from '@/lib/actions/contact-submission/submitContactForm'
 import { contactFormSchema, ContactFormValues } from '@/lib/schemas/contact.schema'
+import { gtag } from '@/lib/utils/gtag'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { Phone, Send, User, Mail, Home, DollarSign, Clock, MessageSquare } from 'lucide-react'
 import { useState } from 'react'
@@ -38,6 +39,8 @@ export function ContactForm({ setSubmitted }: { setSubmitted: (submitted: boolea
     setError(null)
     const result = await submitContactForm(values)
     if (result.success) {
+      // GA4 lead event; skip honeypot hits, which the server fakes as success
+      if (!values.website) gtag('event', 'generate_lead')
       setSubmitted(true)
       reset(initialForm)
     } else {
