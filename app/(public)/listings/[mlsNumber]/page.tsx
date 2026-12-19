@@ -6,6 +6,14 @@ import { toJsonLd } from '@/lib/utils/_shared.utils'
 
 const SITE_URL = 'https://www.jonahgroupre.com'
 
+// ISR: each listing renders on its first visit, then the CDN serves it for up to an hour,
+// the same hour the Repliers response is already cached for. None are built at deploy time
+export const revalidate = 3600
+
+export async function generateStaticParams() {
+  return []
+}
+
 export async function generateMetadata({
   params
 }: {
