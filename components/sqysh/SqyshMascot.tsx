@@ -57,7 +57,7 @@ export const SqyshMascot = ({
   const liftId = `sq-lift-${uid}`
   const clipId = `sq-skirt-${uid}`
   const snowId = `sq-snow-${uid}`
-  const hatId = `sq-hat-${uid}`
+  const hatClipId = `sq-hat-clip-${uid}`
   const skin = `url(#${skinId})`
 
   const motionOff = useAppStore((s) => s.motionOff)
@@ -79,12 +79,18 @@ export const SqyshMascot = ({
       body: part('body'),
       snow: part('snow'),
       hat: part('hat'),
-      brim: part('brim'),
+      hatClip: part('hatClip'),
+      hatStripe: part('hatStripe'),
+      cuff: part('cuff'),
       ribs: part('ribs'),
       pompom: part('pompom'),
       scarf: part('scarf'),
-      stripe: part('stripe'),
-      tail: part('tail'),
+      folds: part('folds'),
+      scarfStripe: part('scarfStripe'),
+      knot: part('knot'),
+      tails: part('tails'),
+      tailStripes: part('tailStripes'),
+      fringe: part('fringe'),
       tents: Object.fromEntries(TENT_IDS.map((id) => [id, part(`t-${id}`)])) as Record<TentId, SVGPathElement>,
       eyeL: part('eyeL'),
       eyeR: part('eyeR'),
@@ -288,15 +294,10 @@ export const SqyshMascot = ({
             <stop offset="0" stopOpacity="0.55" className="[stop-color:var(--color-button-dark)] dark:[stop-color:var(--color-primary-dark)]" />
             <stop offset="1" stopOpacity="0" className="[stop-color:var(--color-button-dark)] dark:[stop-color:var(--color-primary-dark)]" />
           </radialGradient>
-          {/* Deep navy knit hat (the logo box color) with an ice stripe, so it stands out on him in both themes */}
-          <linearGradient id={hatId} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" className="[stop-color:var(--color-logo-box)]" />
-            <stop offset="0.5" className="[stop-color:var(--color-logo-box)]" />
-            <stop offset="0.5" className="[stop-color:var(--color-primary-dark)]" />
-            <stop offset="0.64" className="[stop-color:var(--color-primary-dark)]" />
-            <stop offset="0.64" className="[stop-color:var(--color-logo-box)]" />
-            <stop offset="1" className="[stop-color:var(--color-logo-box)]" />
-          </linearGradient>
+          {/* The hat's own outline, so its wavy stripe stays on the hat */}
+          <clipPath id={hatClipId}>
+            <path data-part="hatClip" d={REST_FRAME.hat} />
+          </clipPath>
           {/* Snow shading from white to icy blue, so it still shows against a white page */}
           <linearGradient id={snowId} x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stopColor="#ffffff" />
@@ -333,16 +334,23 @@ export const SqyshMascot = ({
           ))}
           <path data-part="body" d={REST_FRAME.body} fill={skin} />
           {/* Winter gear and snow, drawn by the rig (empty until it fills them in); a tentacle wiping the snow passes in front */}
-          <path data-part="hat" d={REST_FRAME.hat} fill={`url(#${hatId})`} />
-          <path data-part="brim" d={REST_FRAME.brim} className="fill-secondary-dark" />
-          <path data-part="ribs" d={REST_FRAME.ribs} fill="none" className="stroke-primary-light" strokeWidth={2.2} strokeLinecap="round" />
+          {/* Deep navy knit hat (the logo box color) with an ice stripe and a frosty cuff, so it stands out on him in both themes */}
+          <path data-part="hat" d={REST_FRAME.hat} className="fill-logo-box" />
+          <path data-part="hatStripe" d={REST_FRAME.hatStripe} className="fill-primary-dark" clipPath={`url(#${hatClipId})`} />
+          <path data-part="cuff" d={REST_FRAME.cuff} fill="#eaf5fb" stroke="#9cc4dc" strokeWidth={1.5} />
+          <path data-part="ribs" d={REST_FRAME.ribs} fill="none" stroke="#9cc4dc" strokeOpacity={0.8} strokeWidth={2.4} strokeLinecap="round" />
           <path data-part="snow" d={REST_FRAME.snow} fill={`url(#${snowId})`} stroke="#8fb8d0" strokeWidth={2.5} strokeLinejoin="round" />
-          <circle data-part="pompom" {...REST_FRAME.pompom} fill="#e6f3fa" stroke="#7fb2cf" strokeWidth={3.5} strokeDasharray="2.5 2" />
+          <path data-part="pompom" d={REST_FRAME.pompom} fill={`url(#${snowId})`} stroke="#9cc4dc" strokeWidth={1.5} />
           <path data-part="skirtOver" d={REST_FRAME.body} fill={skin} clipPath={`url(#${clipId})`} display="none" />
           <g data-part="face" transform={REST_FRAME.face}>
+            {/* Chunky knit scarf: the wrap, its folds and stripe, the floppy tails, then the knot over their tops */}
             <path data-part="scarf" d={REST_FRAME.scarf} className="fill-logo-box" />
-            <path data-part="stripe" d={REST_FRAME.stripe} className="fill-primary-dark" />
-            <path data-part="tail" d={REST_FRAME.tail} className="fill-logo-box stroke-logo-box" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" />
+            <path data-part="scarfStripe" d={REST_FRAME.scarfStripe} className="fill-primary-dark" />
+            <path data-part="folds" d={REST_FRAME.folds} fill="none" stroke="#ffffff" strokeOpacity={0.2} strokeWidth={2} strokeLinecap="round" />
+            <path data-part="tails" d={REST_FRAME.tails} className="fill-logo-box" />
+            <path data-part="tailStripes" d={REST_FRAME.tailStripes} className="fill-primary-dark" />
+            <path data-part="fringe" d={REST_FRAME.fringe} fill="none" className="stroke-logo-box" strokeWidth={2.4} strokeLinecap="round" />
+            <path data-part="knot" d={REST_FRAME.knot} className="fill-logo-box" stroke="#ffffff" strokeOpacity={0.18} strokeWidth={1.5} />
             <ellipse data-part="eyeL" fill="#0F1115" {...REST_FRAME.eyeL} />
             <ellipse data-part="eyeR" fill="#0F1115" {...REST_FRAME.eyeR} />
             <ellipse data-part="hlL" fill="#FFFFFF" {...REST_FRAME.hlL} />

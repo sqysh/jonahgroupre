@@ -14,12 +14,17 @@ export type Frame = FaceAttrs & {
   snow: string
   /** Winter gear; all empty when he isn't wearing it */
   hat: string
-  brim: string
+  hatStripe: string
+  cuff: string
   ribs: string
-  pompom: Attrs
+  pompom: string
   scarf: string
-  stripe: string
-  tail: string
+  folds: string
+  scarfStripe: string
+  knot: string
+  tails: string
+  tailStripes: string
+  fringe: string
   tents: Record<TentId, string>
   glow: Attrs
   skirtY: number
@@ -31,12 +36,19 @@ export type RigEls = {
   body: SVGPathElement
   snow: SVGPathElement
   hat: SVGPathElement
-  brim: SVGPathElement
+  /** The hat's outline again, inside a clipPath, so the stripe stays on the hat */
+  hatClip: SVGPathElement
+  hatStripe: SVGPathElement
+  cuff: SVGPathElement
   ribs: SVGPathElement
-  pompom: SVGCircleElement
+  pompom: SVGPathElement
   scarf: SVGPathElement
-  stripe: SVGPathElement
-  tail: SVGPathElement
+  folds: SVGPathElement
+  scarfStripe: SVGPathElement
+  knot: SVGPathElement
+  tails: SVGPathElement
+  tailStripes: SVGPathElement
+  fringe: SVGPathElement
   tents: Record<TentId, SVGPathElement>
   eyeL: SVGEllipseElement
   eyeR: SVGEllipseElement
@@ -62,12 +74,18 @@ export const applyFrame = (els: RigEls, fr: Frame, anyFront: boolean) => {
   els.body.setAttribute('d', fr.body)
   els.snow.setAttribute('d', fr.snow)
   els.hat.setAttribute('d', fr.hat)
-  els.brim.setAttribute('d', fr.brim)
+  els.hatClip.setAttribute('d', fr.hat)
+  els.hatStripe.setAttribute('d', fr.hatStripe)
+  els.cuff.setAttribute('d', fr.cuff)
   els.ribs.setAttribute('d', fr.ribs)
-  set(els.pompom, fr.pompom)
+  els.pompom.setAttribute('d', fr.pompom)
   els.scarf.setAttribute('d', fr.scarf)
-  els.stripe.setAttribute('d', fr.stripe)
-  els.tail.setAttribute('d', fr.tail)
+  els.folds.setAttribute('d', fr.folds)
+  els.scarfStripe.setAttribute('d', fr.scarfStripe)
+  els.knot.setAttribute('d', fr.knot)
+  els.tails.setAttribute('d', fr.tails)
+  els.tailStripes.setAttribute('d', fr.tailStripes)
+  els.fringe.setAttribute('d', fr.fringe)
   for (const id of TENT_IDS) els.tents[id].setAttribute('d', fr.tents[id])
   set(els.eyeL, fr.eyeL)
   set(els.eyeR, fr.eyeR)

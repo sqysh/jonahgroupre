@@ -95,7 +95,8 @@ export const createRig = ({ reduced = false }: { reduced?: boolean } = {}) => {
     SNOW_DEPTH * rig.snow.x * Math.pow(Math.sin(Math.PI * s), 0.7) * (1 + 0.16 * Math.sin(s * 17 + 1.3) + 0.08 * Math.sin(s * 37))
   const snowPath = () => {
     if (SNOW_DEPTH * rig.snow.x < 0.6) return ''
-    const P = crown.map((i) => body.pts[i])
+    // On the hat when he's wearing it (snow on the bare sides of his head below the cuff looks wrong)
+    const P = (rig.gear ? hatIdx : crown).map((i) => body.pts[i])
     const n = P.length
     const lift = rig.gear ? HAT_PAD : 0
     // Tucked just under whatever it sits on: into his head, or just into the hat's knit
@@ -112,61 +113,127 @@ export const createRig = ({ reduced = false }: { reduced?: boolean } = {}) => {
   }
 
   // ── winter gear ───────────────────────────────────────────────────────────
-  // A knit hat over the top of his dome, above his brows, with a ribbed brim and a
-  // pompom that rides on top of any snow; built from the live crown points so it
-  // jiggles with him. Empty unless rig.gear is on
+  // Drawn soft and hand-knit rather than geometric: nothing is a perfect offset or a
+  // straight line. Empty unless rig.gear is on
+  const pt = (p: Pt) => `${f1(p.x)},${f1(p.y)}`
+  // A smooth open line through points, continuing the current path (no move-to)
+  const onward = (P: Pt[]) => openSmooth(P).replace(/^M[^C]*/, '')
+  // A soft puff: a ruffled ring of points round a centre, smoothed shut
+  const puff = (c: Pt, rx: number, ry: number, ruffle: number, phase: number) =>
+    closedSmooth(
+      Array.from({ length: 20 }, (_, i) => {
+        const a = (i / 20) * Math.PI * 2
+        const r = 1 + ruffle * Math.sin(a * 7 + phase) + ruffle * 0.5 * Math.sin(a * 13 + phase * 2)
+        return { x: c.x + Math.cos(a) * rx * r, y: c.y + Math.sin(a) * ry * r }
+      })
+    )
+
+  // A knit beanie over the top of his dome, above his brows: a slightly uneven edge,
+  // a wavy stripe, a chunky folded cuff that curves with his head and pokes out past
+  // it, and a fluffy pompom that rides on top of any snow. Built from the live crown
+  // points, so it jiggles with him
   const hatIdx = body.pts.flatMap((p, i) => (p.h >= 0.72 ? [i] : []))
-  const NO_GEAR = { hat: '', brim: '', ribs: '', pompom: { cx: '0', cy: '0', r: '0' } }
+  const NO_HAT = { hat: '', hatStripe: '', cuff: '', ribs: '', pompom: '' }
   const hatParts = () => {
-    if (!rig.gear) return NO_GEAR
+    if (!rig.gear) return NO_HAT
     const P = hatIdx.map((i) => body.pts[i])
     const n = P.length
     const top = P.map((p, k) => {
       const { nx, ny } = outward(P, k)
-      return { x: p.x + nx * HAT_PAD, y: p.y + ny * HAT_PAD }
+      const pad = HAT_PAD + 0.9 * Math.sin(k * 1.9 + 0.6)
+      return { x: p.x + nx * pad, y: p.y + ny * pad }
     })
     const L = top[0],
       R = top[n - 1]
-    const mx = (L.x + R.x) / 2,
-      my = (L.y + R.y) / 2 + 8
-    const hat = `${openSmooth(top)} Q${f1(mx)},${f1(my)} ${f1(L.x)},${f1(L.y)}Z`
-    const brim =
-      `M${f1(L.x - 4)},${f1(L.y - 3)} Q${f1(mx)},${f1(my - 3)} ${f1(R.x + 4)},${f1(R.y - 3)} ` +
-      `L${f1(R.x + 3)},${f1(R.y + 9)} Q${f1(mx)},${f1(my + 9)} ${f1(L.x - 3)},${f1(L.y + 9)}Z`
+    // A smile-shaped line across the hat, `up` above the line between its ends
+    const across = (t: number, up: number, sag: number, wob: number) => ({
+      x: L.x + (R.x - L.x) * t,
+      y: L.y + (R.y - L.y) * t - up + sag * 4 * t * (1 - t) + wob * Math.sin(t * 9 + up)
+    })
+    const line = (up: number, sag: number, wob: number, from = 0, to = 1, steps = 14) =>
+      Array.from({ length: steps + 1 }, (_, i) => across(from + ((to - from) * i) / steps, up, sag, wob))
+
+    // Over the top, then back along the cuff line, which starts where the top ends
+    const hat = `${openSmooth(top)}${onward(line(0, 8, 0).reverse())}Z`
+    // High enough up the hat to clear the cuff, which covers its lower part
+    const stripe = `${openSmooth(line(23, 6, 1))} L${pt(across(1, 17, 6, 1))}${onward(line(17, 6, 1).reverse())}Z`
+    // The cuff runs a little past the hat's ends and rounds over them
+    const cuffTop = line(6, 8, 0.7, -0.04, 1.04)
+    const cuffBottom = line(-8, 9, 0.7, -0.03, 1.03).reverse()
+    const cuff =
+      `${openSmooth(cuffTop)} Q${f1(R.x + 10)},${f1(R.y)} ${pt(cuffBottom[0])}${onward(cuffBottom)}` +
+      ` Q${f1(L.x - 10)},${f1(L.y)} ${pt(cuffTop[0])}Z`
+    // Soft knit ribs down the cuff, each bowed a little
     let ribs = ''
     for (let i = 1; i < 16; i++) {
       const t = i / 16
-      // Along the brim's curve: a quadratic from L through the sag to R
-      const x = (1 - t) * (1 - t) * (L.x - 4) + 2 * t * (1 - t) * mx + t * t * (R.x + 4)
-      const y = (1 - t) * (1 - t) * (L.y - 3) + 2 * t * (1 - t) * (my - 3) + t * t * (R.y - 3)
-      ribs += `M${f1(x)},${f1(y + 2)}L${f1(x)},${f1(y + 10)}`
+      const a = across(t, 3.5, 8, 0),
+        b = across(t, -5.5, 9, 0)
+      ribs += `M${pt(a)} Q${f1((a.x + b.x) / 2 + 0.9)},${f1((a.y + b.y) / 2)} ${pt(b)}`
     }
     const mid = Math.floor(n / 2)
     const { nx, ny } = outward(P, mid)
-    const k = crown.indexOf(hatIdx[mid])
-    const lift = HAT_PAD + snowDepthAt(k / (crown.length - 1)) + 11
-    return { hat, brim, ribs, pompom: { cx: f1(P[mid].x + nx * lift), cy: f1(P[mid].y + ny * lift), r: '13' } }
+    const lift = HAT_PAD + snowDepthAt(mid / (n - 1)) + 12
+    const pompom = puff({ x: P[mid].x + nx * lift, y: P[mid].y + ny * lift }, 13, 12, 0.11, 0.5)
+    return { hat, hatStripe: stripe, cuff, ribs, pompom }
   }
 
-  // A striped scarf wrapped round his skirt, below his mouth, with a tail hanging
-  // on his right that sways a little. Mapped through his live bounding box like the
-  // face, so it squashes with him; it sits in the face group, so it tilts with it too
+  // A chunky scarf wrapped round his skirt below his mouth: wavy edges with soft
+  // fold highlights and a wavy stripe, tied in a puffy knot on his right with two
+  // floppy tails that sway out of step, each with a stripe and fringe. Mapped through
+  // his live bounding box like the face, so it squashes with him; it sits in the face
+  // group, so it tilts with it too
+  const NO_SCARF = { scarf: '', folds: '', scarfStripe: '', knot: '', tails: '', tailStripes: '', fringe: '' }
   const scarfParts = (box: ReturnType<typeof bodyBox>) => {
-    if (!rig.gear) return { scarf: '', stripe: '', tail: '' }
+    if (!rig.gear) return NO_SCARF
     const { restBox } = body
     const fxS = (box.maxX - box.minX) / restBox.w,
       fyS = (box.maxY - box.minY) / restBox.h
     const cx = (box.minX + box.maxX) / 2
-    const X = (x: number) => f1(cx + (x - 120) * fxS)
-    const Y = (y: number) => f1(box.minY + (y - restBox.minY) * fyS)
-    const band = (t: number, b: number) =>
-      `M${X(29)},${Y(150 + t)} Q${X(120)},${Y(168 + t)} ${X(211)},${Y(150 + t)} ` +
-      `L${X(205)},${Y(150 + b)} Q${X(120)},${Y(168 + b)} ${X(35)},${Y(150 + b)}Z`
-    const sway = reduced ? 0 : Math.sin(time * 1.6) * 3
-    const tail =
-      `M${X(170)},${Y(160)} L${X(192)},${Y(158)} L${X(198 + sway)},${Y(206)} L${X(178 + sway)},${Y(209)}Z ` +
-      `M${X(181 + sway)},${Y(208)}l0,6M${X(186 + sway)},${Y(208)}l0,6M${X(191 + sway)},${Y(207)}l0,6`
-    return { scarf: band(0, 17), stripe: band(6.5, 10.5), tail }
+    const M = (x: number, y: number): Pt => ({ x: cx + (x - 120) * fxS, y: box.minY + (y - restBox.minY) * fyS })
+    // 0 at the ends of the wrap, 1 in the middle, where it sags lowest
+    const sag = (x: number) => 1 - ((x - 120) / 94) ** 2
+    const topY = (x: number) => 148 + 10 * sag(x) + 1.4 * Math.sin(((x - 26) / 188) * Math.PI * 4 + 0.7)
+    const botY = (x: number) => topY(x) + 20 + 2 * sag(x) + 1.2 * Math.sin(((x - 26) / 188) * Math.PI * 5 + 2)
+    const xs = Array.from({ length: 15 }, (_, i) => 26 + (188 * i) / 14)
+    const run = (f: (x: number) => number, from = 26, to = 214) =>
+      xs.filter((x) => x >= from && x <= to).map((x) => M(x, f(x)))
+
+    const upper = run(topY)
+    const lower = run(botY).reverse()
+    const scarf =
+      `${openSmooth(upper)} Q${pt(M(223, (topY(214) + botY(214)) / 2))} ${pt(lower[0])}${onward(lower)}` +
+      ` Q${pt(M(17, (topY(26) + botY(26)) / 2))} ${pt(upper[0])}Z`
+    const folds = [6.5, 15].map((d, j) => openSmooth(run((x) => topY(x) + d + 1.1 * Math.sin(x / 17 + j * 2), 40, 200))).join(' ')
+    const stripeTop = run((x) => topY(x) + 9 + 0.9 * Math.sin(x / 13), 30, 210)
+    const stripeBot = run((x) => topY(x) + 13 + 0.9 * Math.sin(x / 13 + 0.8), 30, 210).reverse()
+    const scarfStripe = `${openSmooth(stripeTop)} L${pt(stripeBot[0])}${onward(stripeBot)}Z`
+
+    const sway1 = reduced ? 0 : Math.sin(time * 1.6) * 3
+    const sway2 = reduced ? 0 : Math.sin(time * 1.3 + 1) * 2.5
+    // Each tail: tapered at the knot, flaring a little, sides bowed
+    const tail = (lt: Pt, rt: Pt, lb: Pt, rb: Pt) =>
+      `M${pt(M(lt.x, lt.y))} Q${pt(M((lt.x + lb.x) / 2 - 2, (lt.y + lb.y) / 2))} ${pt(M(lb.x, lb.y))}` +
+      ` L${pt(M(rb.x, rb.y))} Q${pt(M((rt.x + rb.x) / 2 + 2, (rt.y + rb.y) / 2))} ${pt(M(rt.x, rt.y))}Z`
+    const t1 = [{ x: 172, y: 171 }, { x: 188, y: 171 }, { x: 166 + sway1, y: 214 }, { x: 189 + sway1, y: 216 }] as const
+    const t2 = [{ x: 183, y: 170 }, { x: 196, y: 169 }, { x: 195 + sway2, y: 203 }, { x: 211 + sway2, y: 200 }] as const
+    const tails = tail(...t1) + ' ' + tail(...t2)
+    const lerpPt = (a: Pt, b: Pt, t: number) => ({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t })
+    const band = ([lt, rt, lb, rb]: readonly [Pt, Pt, Pt, Pt], t0: number, t1: number) =>
+      `M${pt(M(lerpPt(lt, lb, t0).x, lerpPt(lt, lb, t0).y))} L${pt(M(lerpPt(rt, rb, t0).x, lerpPt(rt, rb, t0).y))}` +
+      ` L${pt(M(lerpPt(rt, rb, t1).x, lerpPt(rt, rb, t1).y))} L${pt(M(lerpPt(lt, lb, t1).x, lerpPt(lt, lb, t1).y))}Z`
+    const tailStripes = band(t1, 0.66, 0.76) + ' ' + band(t2, 0.62, 0.74)
+    const fringeOf = ([, , lb, rb]: readonly [Pt, Pt, Pt, Pt]) =>
+      [0.15, 0.38, 0.62, 0.85]
+        .map((t) => {
+          const b = lerpPt(lb, rb, t)
+          return `M${pt(M(b.x, b.y))} l0,${f1(6 * fyS)}`
+        })
+        .join('')
+    const fringe = fringeOf(t1) + fringeOf(t2)
+    const k = M(181, topY(181) + 11)
+    const knot = puff(k, 12 * fxS, 10 * fyS, 0.07, 1.3)
+    return { scarf, folds, scarfStripe, knot, tails, tailStripes, fringe }
   }
 
   // Everything the SVG needs, as attribute values
