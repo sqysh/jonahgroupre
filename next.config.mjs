@@ -5,17 +5,13 @@ const nextConfig = {
     inlineCss: true,
   },
   images: {
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "firebasestorage.googleapis.com",
-        pathname: "/v0/b/devon-hunt-nextjs.appspot.com/**",
-      },
-      {
-        protocol: "https",
-        hostname: "cdn.repliers.io",
-      },
-    ],
+    // Only local /public images are optimized; Repliers photos load from their CDN through
+    // repliersImageLoader. No remotePatterns, so nobody can run remote URLs through /_next/image.
+    // Widths stop at 1600, the widest source image; every width is another billed variant.
+    deviceSizes: [640, 828, 1080, 1280, 1600],
+    imageSizes: [64, 128, 256, 384],
+    // 31 days. Local images are cached by content hash, so a replaced file still shows right away
+    minimumCacheTTL: 2678400,
   },
   async headers() {
     return [
