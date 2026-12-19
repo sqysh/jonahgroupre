@@ -6,6 +6,7 @@ import { NavigationDrawer } from '@/components/layout/NavigationDrawer'
 import { usePathname } from 'next/navigation'
 import Header from '@/components/layout/header/Header'
 import Footer from '@/components/layout/Footer'
+import SnowEffects from '@/components/snow/SnowEffects'
 import SqyshLoader from '@/components/sqysh/SqyshLoader'
 
 const showLink = (path: string) =>
@@ -20,6 +21,7 @@ export function RootLayoutWrapper({ children }: { children: ReactNode }) {
       {showLink(pathname) && <Header />}
       <main className="min-h-screen">{children}</main>
       {showLink(pathname) && <Footer />}
+      {showLink(pathname) && <SnowEffects />}
       {showLink(pathname) && <SqyshLoader />}
     </ThemeProvider>
   )
