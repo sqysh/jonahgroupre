@@ -1,4 +1,8 @@
 import { Metadata } from 'next'
+import { SITE_URL } from '@/lib/schema/eileen'
+
+// Seasonal: generated with the winter icons (see the note on openGraph.images)
+const WINTER_SHARE_IMAGE = `${SITE_URL}/images/winter/og-winter.jpg`
 
 export const siteMetadata: Metadata = {
   title: 'Eileen Jonah - North Shore of Boston Realtor® | Century 21 North East',
@@ -50,12 +54,14 @@ export const siteMetadata: Metadata = {
     description:
       'Top-rated North Shore Realtor® — 25 years of experience and 2015 Massachusetts REALTOR® of the Year.',
     siteName: 'Eileen Jonah - Century 21 North East',
+    // Winter share image (snowy North Shore street at night). The rest of the year it's the
+    // white CENTURY 21 Seal on black: https://firebasestorage.googleapis.com/v0/b/devon-hunt-nextjs.appspot.com/o/images%2Feileen-rp-4.png?alt=media&token=a9b5b5e8-1a69-4baa-8a86-49addbe1f973
     images: [
       {
-        url: 'https://firebasestorage.googleapis.com/v0/b/devon-hunt-nextjs.appspot.com/o/images%2Feileen-rp-4.png?alt=media&token=a9b5b5e8-1a69-4baa-8a86-49addbe1f973',
+        url: WINTER_SHARE_IMAGE,
         width: 1200,
         height: 630,
-        alt: 'Eileen Jonah - Professional Realtor® Headshot'
+        alt: 'Eileen Jonah, North Shore of Boston Realtor® with CENTURY 21 North East, above a snowy North Shore street at night'
       }
     ],
     locale: 'en_US'
@@ -65,9 +71,7 @@ export const siteMetadata: Metadata = {
     title: 'Eileen Jonah - North Shore of Boston Realtor® | Century 21 North East',
     description:
       'Top-rated North Shore Realtor® — 25 years of experience and 2015 Massachusetts REALTOR® of the Year.',
-    images: [
-      'https://firebasestorage.googleapis.com/v0/b/devon-hunt-nextjs.appspot.com/o/images%2Feileen-rp-4.png?alt=media&token=a9b5b5e8-1a69-4baa-8a86-49addbe1f973'
-    ]
+    images: [WINTER_SHARE_IMAGE]
   },
   verification: {
     google: 'OuxeEZp64qrl0BNdNXTTebxFxZ5WpGiugUNVOTZoWxc' // just the content value, not the whole meta tag
