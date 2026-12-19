@@ -154,7 +154,9 @@ const Footer = () => {
 
       {/* Bottom Bar */}
       <div className="bg-surface-light dark:bg-surface-dark border-t border-border-light dark:border-border-dark">
-        <div className="max-w-300 w-full mx-auto flex items-center justify-between gap-2 px-6 py-3">
+        {/* Room underneath for Sqysh, who floats in the bottom-left corner (his height plus his
+            offset), so at the bottom of the page he isn't covering Top or the links above it */}
+        <div className="max-w-300 w-full mx-auto flex items-center justify-between gap-2 px-6 pt-3 pb-[calc(max(12px,env(safe-area-inset-bottom))+4.5rem)]">
           {/* Scroll to Top */}
           <button
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
