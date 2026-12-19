@@ -1,7 +1,7 @@
 import './globals.css'
 import type { Viewport } from 'next'
+import Script from 'next/script'
 import { Analytics } from '@vercel/analytics/next'
-import { GoogleTagManager } from '@next/third-parties/google'
 import 'ol/ol.css'
 import { RootLayoutWrapper } from './root-layout'
 import { siteMetadata } from './metadata'
@@ -29,6 +29,12 @@ export default async function RootLayout({
             __html: `try{if(localStorage.getItem('jgre-motion')==='off')document.documentElement.dataset.motion='off'}catch(e){}`
           }}
         />
+        {/* Google tag start event; gtag() calls queue behind it until the tag loads */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `window.dataLayer=window.dataLayer||[];window.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'})`
+          }}
+        />
         <meta property="fb:app_id" content="857941673220898" />
         {/* Structured Data - RealEstateAgent Schema */}
         <script type="application/ld+json" dangerouslySetInnerHTML={realEstateJsonLd} />
@@ -37,11 +43,16 @@ export default async function RootLayout({
         <script type="application/ld+json" dangerouslySetInnerHTML={companyContextJsonLd} />
         <script type="application/ld+json" dangerouslySetInnerHTML={websiteJsonLd} />
       </head>
-      {/* Google tag (Tag Manager container, feeds Google Analytics) */}
-      <GoogleTagManager gtmId="GTM-MBBM5PVQ" />
       <body>
         <RootLayoutWrapper>{children}</RootLayoutWrapper>
         <Analytics />
+        {/* Google tag GTM-MBBM5PVQ (feeds Google Analytics). Fetched once the page has loaded
+            and the browser is idle: it's 180 KB and was preloaded ahead of the LCP image */}
+        <Script
+          id="google-tag"
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-MBBM5PVQ"
+          strategy="lazyOnload"
+        />
       </body>
     </html>
   )
