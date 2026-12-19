@@ -34,7 +34,9 @@ const Footer = () => {
 
   // RootLayoutWrapper already hides the footer on /login and /portal
   return (
-    <footer className="flex flex-col">
+    // Clipped sideways: the snow cap and drift reach a few px past the full-width edges, which
+    // would let the page scroll sideways; overflow-y stays visible so the drift above still shows
+    <footer className="flex flex-col overflow-x-clip">
       {/* Main Footer */}
       <div className="bg-footer-light dark:bg-footer-dark relative">
         <Icicles seed="footer" />
