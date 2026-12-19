@@ -49,6 +49,35 @@ export const HOME_FAQS: Faq[] = [
   }
 ]
 
+// Seasonal: shown in the winter guide on the home page and merged into its FAQPage
+// schema. Remove in spring along with WinterGuide.
+export const WINTER_FAQS: Faq[] = [
+  {
+    question: 'Is winter a good time to buy a home on the North Shore?',
+    answer:
+      'It can be. Fewer people house-hunt in the cold months, so buyers who are ready often face less competition and more room to negotiate, and the sellers who list in winter tend to be motivated. There are usually fewer homes to choose from, so it helps to be pre-approved and ready to move when the right one comes up.'
+  },
+  {
+    question: 'What should I look for when buying a North Shore home in winter?',
+    answer:
+      'Winter shows you how a house handles the cold. Check how evenly it heats and how old the heating system is, feel for drafts at windows and doors, look for ice dams and icicles along the roof edge (a sign of heat escaping into the attic), and ask the seller for a year of heating bills. Many North Shore homes are older, so a thorough home inspection matters.'
+  },
+  {
+    question: 'Do coastal North Shore homes need flood insurance?',
+    answer:
+      'Some do. Parts of the coast from Revere to Beverly fall in FEMA flood zones, and lenders require flood insurance for homes with federally backed mortgages in high-risk zones. Check the FEMA flood map for any coastal home before you make an offer, and get an insurance quote early.'
+  },
+  {
+    question: 'How do I sell my home in the winter?',
+    answer: `Keep the walkways and driveway shoveled and salted for showings, keep the heat on and the lights bright, and include photos of the yard and garden from the warmer months. Pricing right matters even more in winter, when buyers are fewer but serious. Eileen Jonah can walk you through it: call ${EILEEN.phoneDisplay}.`
+  },
+  {
+    question: 'What should I plan for when moving in winter?',
+    answer:
+      'Leave room in the schedule for a snowstorm, have the walks and driveway cleared before the movers arrive, and keep the utilities on at both homes through moving day. Many North Shore towns ban street parking during declared snow emergencies, which can affect where a moving truck can park.'
+  }
+]
+
 export function townFaqs(town: TownData, stats?: TownMarketStats | null): Faq[] {
   const marketFaq: Faq[] = stats
     ? [

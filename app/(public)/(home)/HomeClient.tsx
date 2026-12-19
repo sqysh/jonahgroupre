@@ -3,6 +3,7 @@ import HomeSearchWizard from './_components/HomeSearchWizard'
 import FindAProperty from './_components/FindAProperty'
 import ReviewsSection from '@/components/common/ReviewsSection'
 import FaqSection from '@/components/common/FaqSection'
+import WinterGuide from './_components/WinterGuide'
 import { HOME_FAQS } from '@/lib/schema/faq'
 import { HomeListing } from './homeListing'
 
@@ -28,6 +29,9 @@ export default function HomeClient({
       )}
       <div className="scroll-reveal">
         <ReviewsSection />
+      </div>
+      <div className="scroll-reveal">
+        <WinterGuide />
       </div>
       <div className="scroll-reveal">
         <FaqSection title="North Shore Real Estate FAQ" faqs={HOME_FAQS} />

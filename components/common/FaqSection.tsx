@@ -3,11 +3,12 @@ import type { Faq } from '@/lib/schema/faq'
 
 // Native <details> keeps every answer in the HTML, so crawlers and AI assistants
 // read the full text even when the accordion is closed.
-export default function FaqSection({ title, faqs }: { title: string; faqs: Faq[] }) {
+// id: give each FAQ list on a page its own, so their headings don't collide
+export default function FaqSection({ title, faqs, id = 'faq-heading' }: { title: string; faqs: Faq[]; id?: string }) {
   return (
-    <section aria-labelledby="faq-heading" className="max-w-3xl 990:max-w-247.5 xl:max-w-300 mx-auto px-3 py-16">
+    <section aria-labelledby={id} className="max-w-3xl 990:max-w-247.5 xl:max-w-300 mx-auto px-3 py-16">
       <h2
-        id="faq-heading"
+        id={id}
         className="text-2xl sm:text-3xl font-bold uppercase text-text-light dark:text-text-dark mb-2"
       >
         {title}
