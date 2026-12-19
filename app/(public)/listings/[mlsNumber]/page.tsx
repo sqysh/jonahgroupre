@@ -1,5 +1,6 @@
 import { preconnect } from 'react-dom'
 import type { Metadata } from 'next'
+import { notFound } from 'next/navigation'
 import ListingDetailsClient from '@/app/(public)/listings/[mlsNumber]/ListingDetailsClient'
 import { getListingByMlsNumberCached } from '@/lib/actions/repliers/getListingByMlsNumberCached'
 import { toJsonLd } from '@/lib/utils/_shared.utils'
@@ -81,9 +82,8 @@ export default async function ListingDetailsPage({
   const { mlsNumber } = await params
   const listing = await getListingByMlsNumberCached(mlsNumber)
 
-  if (!listing) {
-    return <ListingDetailsClient listing={null} />
-  }
+  // A real 404 (it was a 200 with an empty listing template), so search engines and AI crawlers drop it
+  if (!listing) notFound()
 
   const address = [
     listing.address?.streetNumber,
