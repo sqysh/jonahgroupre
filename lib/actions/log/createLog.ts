@@ -10,6 +10,10 @@ export type LogAction =
   | 'SUBMISSION_STATUS_CHANGED'
   | 'SUBMISSION_DELETED'
   | 'CRON_SYNC_EILEEN_LISTINGS'
+  | 'CRON_SQYSH_WIDGET_REPORT'
+  | 'SQYSH_FEEDBACK_SENT'
+  | 'SQYSH_FEEDBACK_FAILED'
+  | 'SQYSH_WIDGET_EVENT_FAILED'
 
 type LogMetadata = Record<string, string | number | boolean | null | undefined>
 

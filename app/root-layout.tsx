@@ -6,9 +6,10 @@ import { NavigationDrawer } from '@/components/layout/NavigationDrawer'
 import { usePathname } from 'next/navigation'
 import Header from '@/components/layout/header/Header'
 import Footer from '@/components/layout/Footer'
+import SqyshLoader from '@/components/sqysh/SqyshLoader'
 
 const showLink = (path: string) =>
-  !['/login', '/portal', '/super'].some((str) => path.includes(str))
+  !['/login', '/portal', '/super', '/sqysh'].some((str) => path.includes(str))
 
 export function RootLayoutWrapper({ children }: { children: ReactNode }) {
   const pathname = usePathname()
@@ -19,6 +20,7 @@ export function RootLayoutWrapper({ children }: { children: ReactNode }) {
       {showLink(pathname) && <Header />}
       <main className="min-h-screen">{children}</main>
       {showLink(pathname) && <Footer />}
+      {showLink(pathname) && <SqyshLoader />}
     </ThemeProvider>
   )
 }

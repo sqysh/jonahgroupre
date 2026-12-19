@@ -115,6 +115,20 @@ model EileenListing {
   @@index([city])
 }
 
+// One click in the Sqysh corner widget. sessionId is a per-tab id (no cookies), userId only when signed in
+model SqyshWidgetEvent {
+  id        String   @id @default(cuid())
+  action    String
+  detail    String?
+  page      String
+  device    String
+  sessionId String?
+  userId    String?
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+}
+
 enum Role {
   SUPER_USER
   ADMIN

@@ -3,6 +3,10 @@
     {
       "path": "/api/cron/sync-eileen-listings",
       "schedule": "0 6 * * *"
+    },
+    {
+      "path": "/api/cron/sqysh-widget-report",
+      "schedule": "0 13 * * 1"
     }
   ]
 }
