@@ -4,7 +4,8 @@ import { useEffect, useRef } from 'react'
 import { SnowLevel } from '@/stores/appStore'
 import type { SqyshShed } from '@/components/sqysh/SqyshMascot'
 
-type Flake = { x: number; y: number; r: number; alpha: number; phase: number; sway: number }
+// vx/vy: a toss on top of the fall (snow brushed off a drift), fading out. free: seconds before it can land again
+type Flake = { x: number; y: number; r: number; alpha: number; phase: number; sway: number; vx: number; vy: number; free: number }
 
 // density is flakes per 1280×800 of screen, so phones get fewer. fall scales the
 // drop speed; wind and gust are sideways px per second.
@@ -22,6 +23,9 @@ const MAX_RADIUS = 4.5
 // each flake that lands on him. Fills in about 10s of storm, 30s of snow, 2 minutes of flurries
 const HEAD_FILL: Record<SnowLevel, number> = { flurries: 0.008, snow: 0.03, storm: 0.06 }
 const HEAD_FILL_PER_RADIUS = 0.012
+
+// Brushing a drift with the pointer knocks snow off within this many px of it
+const BRUSH_RADIUS = 16
 
 // One soft flake drawn once and stamped for every flake. White snow vanishes on
 // white sections, so light mode uses icy blue flakes and dark mode white ones.
@@ -48,7 +52,10 @@ function spawn(width: number, top: number, bottom: number): Flake {
     r,
     alpha: 0.45 + (r / MAX_RADIUS) * 0.55,
     phase: Math.random() * Math.PI * 2,
-    sway: 8 + Math.random() * 18
+    sway: 8 + Math.random() * 18,
+    vx: 0,
+    vy: 0,
+    free: 0
   }
 }
 
@@ -285,6 +292,21 @@ export default function Snowfall({ level }: { level: SnowLevel }) {
     // Steady build-up on his head, sent in small batches rather than every frame
     let headPending = 0
     let headSentAt = 0
+    // Where the pointer is and how fast it's moving, for brushing snow off drifts
+    const pointer = { x: -1e4, y: -1e4, vx: 0, vy: 0, at: 0 }
+    const onPointer = (e: PointerEvent) => {
+      const now = performance.now()
+      const gap = (now - pointer.at) / 1000
+      if (pointer.at && gap < 0.1) {
+        pointer.vx = (e.clientX - pointer.x) / Math.max(gap, 0.008)
+        pointer.vy = (e.clientY - pointer.y) / Math.max(gap, 0.008)
+      } else {
+        pointer.vx = pointer.vy = 0
+      }
+      pointer.x = e.clientX
+      pointer.y = e.clientY
+      pointer.at = now
+    }
 
     // Picks up surfaces as pages change; a resized one keeps the snow that still fits
     const scan = () => {
@@ -424,6 +446,35 @@ export default function Snowfall({ level }: { level: SnowLevel }) {
         surfaces.push({ d, rect, left, right })
       }
 
+      // A pointer sweeping through a drift scoops the snow out where it passes and tosses
+      // it up in a little puff the way it was moving
+      if (now - pointer.at < 80 && Math.hypot(pointer.vx, pointer.vy) > 40) {
+        for (const { d, rect } of surfaces) {
+          if (pointer.x < rect.left - OVER || pointer.x > rect.right + OVER) continue
+          if (pointer.y < rect.top - BASE - d.max - 8 || pointer.y > rect.top + 10) continue
+          const n = d.cols.length
+          const step = rect.width / n
+          let removed = 0
+          for (let i = 0; i < n; i++) {
+            const dist = Math.abs(rect.left + (i + 0.5) * step - pointer.x)
+            if (dist >= BRUSH_RADIUS || d.cols[i] <= 0) continue
+            const take = d.cols[i] * (1 - dist / BRUSH_RADIUS) * 0.85
+            d.cols[i] -= take
+            removed += take
+          }
+          if (removed < 0.5) continue
+          d.dirty = true
+          for (let k = Math.min(14, Math.round(removed / 2)); k > 0; k--) {
+            const f = spawn(width, rect.top - BASE - 6, rect.top - BASE)
+            f.x = pointer.x + (Math.random() - 0.5) * BRUSH_RADIUS * 2
+            f.vx = pointer.vx * 0.25 + (Math.random() - 0.5) * 80
+            f.vy = -40 - Math.random() * 90
+            f.free = 0.7
+            flakes.push(f)
+          }
+        }
+      }
+
       // Sqysh's screen position and px per unit of his 240×258 drawing
       const sqysh = catcher?.isConnected ? catcher.getBoundingClientRect() : null
       const head = sqysh && sqysh.width > 0 ? { left: sqysh.left, top: sqysh.top, sx: sqysh.width / 240, sy: sqysh.height / 258 } : null
@@ -443,10 +494,18 @@ export default function Snowfall({ level }: { level: SnowLevel }) {
         const depth = f.r / MAX_RADIUS
         f.y += (25 + depth * 55) * current.fall * dt
         f.x += (wind * (0.4 + depth * 0.6) + Math.sin(t * 1.2 + f.phase) * f.sway) * dt
+        if (f.vx || f.vy) {
+          f.x += f.vx * dt
+          f.y += f.vy * dt
+          const fade = Math.max(0, 1 - 3 * dt)
+          f.vx = Math.abs(f.vx) < 1 ? 0 : f.vx * fade
+          f.vy = Math.abs(f.vy) < 1 ? 0 : f.vy * fade
+        }
+        if (f.free > 0) f.free -= dt
 
         // Crossing a drift's surface this frame: most flakes settle, the rest fall past
         let landed = false
-        for (const s of surfaces) {
+        for (const s of f.free > 0 ? [] : surfaces) {
           if (f.x < s.left || f.x >= s.right) continue
           const n = s.d.cols.length
           const column = Math.min(n - 1, Math.max(0, Math.floor(((f.x - s.rect.left) / s.rect.width) * n)))
@@ -461,7 +520,7 @@ export default function Snowfall({ level }: { level: SnowLevel }) {
         }
 
         // His crown is close to the top of an ellipse in his drawing: centre (120, 100), 90 across, 70 up
-        if (!landed && head) {
+        if (!landed && head && f.free <= 0) {
           const u = ((f.x - head.left) / head.sx - 120) / 90
           if (Math.abs(u) < 0.93) {
             const crown = head.top + (100 - 70 * Math.sqrt(1 - u * u)) * head.sy
@@ -506,7 +565,9 @@ export default function Snowfall({ level }: { level: SnowLevel }) {
     raf = requestAnimationFrame(frame)
     window.addEventListener('resize', resize)
     window.addEventListener('sqysh-snow-shed', onShed)
+    window.addEventListener('pointermove', onPointer, { passive: true })
     return () => {
+      window.removeEventListener('pointermove', onPointer)
       cancelAnimationFrame(raf)
       window.removeEventListener('resize', resize)
       window.removeEventListener('sqysh-snow-shed', onShed)
