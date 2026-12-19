@@ -1,6 +1,7 @@
 import { submitContactForm } from '@/lib/actions/contact-submission/submitContactForm'
 import { contactFormSchema, ContactFormValues } from '@/lib/schemas/contact.schema'
 import { gtag } from '@/lib/utils/gtag'
+import Icicles from '@/components/snow/Icicles'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { Phone, Send, User, Mail, Home, DollarSign, Clock, MessageSquare } from 'lucide-react'
 import { useState } from 'react'
@@ -311,8 +312,9 @@ export function ContactForm({ setSubmitted }: { setSubmitted: (submitted: boolea
         type="submit"
         disabled={isSubmitting}
         aria-label="Send message"
-        className="flex items-center justify-center gap-2 w-full py-3.5 bg-primary-light dark:bg-primary-dark text-white dark:text-bg-dark font-bold uppercase text-sm hover:bg-button-light dark:hover:bg-button-dark transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-light dark:focus-visible:ring-primary-dark focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed mt-2"
+        className="relative flex items-center justify-center gap-2 w-full py-3.5 bg-primary-light dark:bg-primary-dark text-white dark:text-bg-dark font-bold uppercase text-sm hover:bg-button-light dark:hover:bg-button-dark transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-light dark:focus-visible:ring-primary-dark focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed mt-2"
       >
+        <Icicles seed="send-message" small />
         <Send className="w-4 h-4" aria-hidden="true" />
         {isSubmitting ? 'Sending...' : 'Send Message'}
       </button>

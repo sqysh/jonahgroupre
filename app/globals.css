@@ -411,3 +411,67 @@ html[data-motion="off"] *::after {
   width: 2rem;
   height: 2rem;
 }
+
+/* ─── WINTER ICICLES ───────────────────────────────────────────────────────── */
+/* <Icicles seed="…" /> (components/snow/Icicles.tsx): a lumpy snow cap along the
+   parent's top edge with icicles hanging over it. Each icicle has its own irregular
+   outline, and they hang in clusters, some fused at the root, with bare gaps and
+   stray drips. The artwork lives in public/images/winter (scripts/generate-icicles.mjs
+   makes it), so it's fetched and cached once rather than inlined into every page.
+   Three wide icicle tiles of co-prime widths overlap so an edge never repeats, and
+   each seed shifts the layers and scales the icicles so no two surfaces match.
+   Static, so "Stop motion" leaves it alone. Delete this block in spring and every
+   <Icicles /> renders nothing. */
+.icicles {
+  /* --ice-u sizes the whole thing; --ice-k also folds in the per-surface length */
+  --ice-u: 1;
+  --ice-k: calc(var(--ice-u) * var(--ice-s, 1));
+  position: absolute;
+  top: calc(-7px * var(--ice-u));
+  left: -3px;
+  right: -3px;
+  height: calc(11px * var(--ice-u) + 42px * var(--ice-k));
+  z-index: 20;
+  pointer-events: none;
+  background-image:
+    url("/images/winter/snow-cap.svg"),
+    url("/images/winter/icicles-a.svg"),
+    url("/images/winter/icicles-b.svg"),
+    url("/images/winter/icicles-c.svg");
+  background-repeat: repeat-x;
+  background-size:
+    calc(263px * var(--ice-u)) calc(16px * var(--ice-u)),
+    calc(389px * var(--ice-k)) calc(40px * var(--ice-k)),
+    calc(293px * var(--ice-k)) calc(28px * var(--ice-k)),
+    calc(211px * var(--ice-k)) calc(13px * var(--ice-k));
+  background-position:
+    var(--ice-cap, 0px) 0,
+    var(--ice-a, 0px) calc(11px * var(--ice-u)),
+    var(--ice-b, 0px) calc(11px * var(--ice-u)),
+    var(--ice-c, 0px) calc(11px * var(--ice-u));
+}
+/* Buttons get a lighter dusting, short enough to stay clear of the label */
+.icicles-sm {
+  --ice-u: 0.5;
+  --ice-k: 0.34;
+  left: -2px;
+  right: -2px;
+}
+/* Snow drifting up on top of an <Icicles /> surface, drawn by components/snow/Snowfall.tsx.
+   The offsets and height match DRIFT_ABOVE, OVER and DRIFT_HEIGHT there */
+.snow-drift {
+  position: absolute;
+  top: -20px;
+  /* 4px past each side (OVER), for the lip where the snow curls over the edge */
+  left: -4px;
+  width: calc(100% + 8px);
+  height: 24px;
+  z-index: 21;
+  pointer-events: none;
+}
+@media print {
+  .icicles,
+  .snow-drift {
+    display: none;
+  }
+}

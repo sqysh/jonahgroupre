@@ -4,6 +4,7 @@ import { LinkPendingOverlay } from '@/components/common/LinkBody'
 import { MapPin, Tag, User, Calendar } from 'lucide-react'
 import Picture from '@/components/common/Picture'
 import PropertyCardBottomBox from './PropertyCardBottomBox'
+import Icicles from '@/components/snow/Icicles'
 import { RepliersListing } from '@/lib/types/repliers.types'
 
 interface PropertyCardProps {
@@ -18,8 +19,9 @@ const ListingsPropertyCard: FC<PropertyCardProps> = ({ property, index, sold = f
   return (
     <Link
       href={`/listings/${property?.mlsNumber}`}
-      className="bg-surface-light dark:bg-surface-dark w-full flex flex-col transition-colors duration-200"
+      className="relative bg-surface-light dark:bg-surface-dark w-full flex flex-col transition-colors duration-200"
     >
+      <Icicles seed={String(property?.mlsNumber ?? index)} />
       <div className="flex flex-col justify-between h-full">
         <div className="p-4">
           {/* Image */}

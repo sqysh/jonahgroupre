@@ -7,6 +7,7 @@ import { ArrowLeft, ArrowRight, Check, MapPin, RotateCcw } from 'lucide-react'
 import { NORTH_SHORE_TOWNS } from '@/lib/schema/north-shore-towns'
 import { countListings, ListingCountCriteria } from '@/lib/actions/repliers/countListings'
 import { useAppStore } from '@/stores/appStore'
+import Icicles from '@/components/snow/Icicles'
 
 const BUDGETS: { label: string; minPrice?: number; maxPrice?: number }[] = [
   { label: 'Under $500K', maxPrice: 500_000 },
@@ -189,7 +190,8 @@ export default function HomeSearchWizard({ initialCount }: { initialCount: numbe
         </div>
 
         {/* Wizard */}
-        <div className="col-span-12 md:col-span-7 bg-surface2-dark border border-white/10 scroll-rise scroll-reveal-late">
+        <div className="relative col-span-12 md:col-span-7 bg-surface2-dark border border-white/10 scroll-rise scroll-reveal-late">
+          <Icicles seed="home-search" />
           {/* Progress */}
           <div className="grid grid-cols-3 gap-1 p-4 sm:p-6 pb-0 sm:pb-0">
             {STEPS.map((label, i) => {

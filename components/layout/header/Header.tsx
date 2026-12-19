@@ -15,6 +15,7 @@ import useHideOnScroll from '@/lib/hooks/useHideOnScroll'
 import { EILEEN } from '@/lib/schema/eileen'
 import { eileenFb, eileenInsta } from '@/lib/constants/social-media.constants'
 import { FacebookIcon, InstagramIcon } from '@/public/svg/social-media'
+import Icicles from '@/components/snow/Icicles'
 
 // Only fetched once someone opens search
 const PropertySearchModal = dynamic(() => import('./PropertySearchModal'), { ssr: false })
@@ -131,6 +132,8 @@ const Header = () => {
             <div
               className={`relative transition-transform duration-200 hover:scale-[1.02] ${logoLines}`}
             >
+              {/* Frosted for winter; the CENTURY 21 Seal itself keeps its brand colors */}
+              <Icicles seed="logo" small />
               <Link href="/">
                 <LinkBody>
                   <Logo width="w-36 xxs:w-40 990:w-60" sizes="(min-width: 990px) 240px, 160px" />

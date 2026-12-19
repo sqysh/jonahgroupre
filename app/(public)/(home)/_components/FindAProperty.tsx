@@ -5,6 +5,7 @@ import LinkBody from '@/components/common/LinkBody'
 import { underline } from '../../../../components/common/styles'
 import { HomeListing } from '../homeListing'
 import HorizontalScrollCards from './HorizontalScrollCards'
+import Icicles from '@/components/snow/Icicles'
 
 const FindAProperty = ({
   listings,
@@ -69,8 +70,9 @@ const FindAProperty = ({
             <div className="transition-transform duration-200 hover:scale-105 active:scale-95">
               <Link
                 href="/listings?page=1&county=Essex"
-                className="bg-button-light dark:bg-button-dark text-white dark:text-bg-dark text-sm font-semibold uppercase px-6 py-2.5 hover:bg-primary-light dark:hover:bg-primary-dark transition-colors duration-200"
+                className="relative bg-button-light dark:bg-button-dark text-white dark:text-bg-dark text-sm font-semibold uppercase px-6 py-2.5 hover:bg-primary-light dark:hover:bg-primary-dark transition-colors duration-200"
               >
+                <Icicles seed="view-all" small />
                 <LinkBody>View All</LinkBody>
               </Link>
             </div>

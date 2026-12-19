@@ -9,6 +9,7 @@ import LinkBody, { LinkPendingOverlay } from '@/components/common/LinkBody'
 import { addCommas } from '@/lib/utils/_shared.utils'
 import { MapPin } from 'lucide-react'
 import { HomeListing } from '../homeListing'
+import Icicles from '@/components/snow/Icicles'
 
 export default function HomeHero({ listing }: { listing: HomeListing | null }) {
   const { videoRef } = useVideo()
@@ -126,8 +127,9 @@ export default function HomeHero({ listing }: { listing: HomeListing | null }) {
                 <div>
                   <Link
                     href="/contact"
-                    className="inline-block bg-primary-light dark:bg-primary-dark text-white dark:text-bg-dark font-bold uppercase text-xs sm:text-sm px-5 py-2.5 sm:px-6 sm:py-3 hover:bg-button-light dark:hover:bg-button-dark transition-colors duration-200"
+                    className="relative inline-block bg-primary-light dark:bg-primary-dark text-white dark:text-bg-dark font-bold uppercase text-xs sm:text-sm px-5 py-2.5 sm:px-6 sm:py-3 hover:bg-button-light dark:hover:bg-button-dark transition-colors duration-200"
                   >
+                    <Icicles seed="hero-contact" small />
                     <LinkBody>Contact Eileen</LinkBody>
                   </Link>
                 </div>

@@ -4,6 +4,7 @@ import React from 'react'
 import Picture from '../../../../components/common/Picture'
 import Link from 'next/link'
 import { LinkPendingOverlay } from '@/components/common/LinkBody'
+import Icicles from '@/components/snow/Icicles'
 import PropertyCardBottomBox from '../../../../components/listings/PropertyCardBottomBox'
 import { addCommas } from '@/lib/utils/_shared.utils'
 import { MapPin, Tag, Calendar, User } from 'lucide-react'
@@ -26,8 +27,9 @@ const HorizontalScrollCards: React.FC<HorizontalScrollCardsProps> = ({ items, ti
       )}
 
       {/* Horizontal Scroll Container */}
-      <div className="overflow-x-auto no-scrollbar snap-x snap-mandatory -mx-3 px-3 scroll-px-3">
-        <div className="flex gap-4 pb-4">
+      {/* Top padding gives the snow drifting on the cards room inside this scroller, which clips it; the negative margin keeps the cards where they were */}
+      <div className="overflow-x-auto no-scrollbar snap-x snap-mandatory -mx-3 px-3 scroll-px-3 -mt-3">
+        <div className="flex gap-4 pt-5 pb-4">
           {items?.map((property, index) => {
             const fullAddress = [
               property?.address?.streetNumber,
@@ -42,8 +44,9 @@ const HorizontalScrollCards: React.FC<HorizontalScrollCardsProps> = ({ items, ti
               <Link
                 key={property.mlsNumber}
                 href={`/listings/${property?.mlsNumber}`}
-                className="carousel-focus shrink-0 snap-start w-[calc(100vw-3rem)] max-w-87.5 sm:w-100 sm:max-w-none h-162.5 bg-surface-light dark:bg-surface-dark shadow-md hover:shadow-xl transition-shadow duration-300 flex flex-col"
+                className="relative carousel-focus shrink-0 snap-start w-[calc(100vw-3rem)] max-w-87.5 sm:w-100 sm:max-w-none h-162.5 bg-surface-light dark:bg-surface-dark shadow-md hover:shadow-xl transition-shadow duration-300 flex flex-col"
               >
+                <Icicles seed={String(property.mlsNumber)} />
                 {/* Image Section */}
                 <div className="relative w-full h-64 shrink-0 bg-surface2-light dark:bg-surface2-dark">
                   <LinkPendingOverlay />

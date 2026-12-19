@@ -11,6 +11,7 @@ import { ChevronUp, Mail, MapPin, Phone } from 'lucide-react'
 import { logoLines } from '../common/styles'
 import Logo from '../common/Logo'
 import { NORTH_SHORE_TOWNS_DATA } from '@/lib/schema/north-shore-towns'
+import Icicles from '@/components/snow/Icicles'
 
 const InstagramIcon = () => {
   return (
@@ -36,6 +37,7 @@ const Footer = () => {
     <footer className="flex flex-col">
       {/* Main Footer */}
       <div className="bg-footer-light dark:bg-footer-dark relative">
+        <Icicles seed="footer" />
         <div className="max-w-300 mx-auto grid grid-cols-12 gap-y-8 sm:gap-8 pt-16 pb-9 px-6">
           {/* Logo Col */}
           <div
