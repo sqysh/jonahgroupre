@@ -52,7 +52,7 @@ export const NavigationDrawer = () => {
           navigationDrawer ? 'translate-x-0' : '-translate-x-full'
         } fixed top-0 left-0 bottom-0 z-100 w-[min(20rem,85vw)] flex flex-col bg-surface-dark text-white shadow-2xl transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none`}
       >
-        {/* Lime edge accent */}
+        {/* Accent edge */}
         <div className="absolute inset-y-0 right-0 w-px bg-linear-to-b from-primary-dark/60 via-white/10 to-transparent" aria-hidden="true" />
 
         <div className="flex items-center justify-between h-16 pl-5 pr-2 border-b border-white/10 shrink-0">

@@ -2,12 +2,12 @@
 
 @theme {
   /* ─── PRIMARY ACCENT ─────────────────────────────────────────────────────── */
-  --color-primary-light: #65a30d; /* lime-600 — passes 4.5:1 on white */
-  --color-primary-dark: #a3e635; /* lime-400 — passes 4.5:1 on dark */
+  --color-primary-light: #22709c; /* iceberg blue — 5.4:1 on white, 4.7:1 on surfaces */
+  --color-primary-dark: #9ad7f0; /* pale ice blue — 12:1 on dark */
 
   /* ─── SECONDARY ACCENT ───────────────────────────────────────────────────── */
-  --color-secondary-light: #4d7c0f; /* lime-700 */
-  --color-secondary-dark: #bef264; /* lime-300 */
+  --color-secondary-light: #1a5a7e; /* deep iceberg */
+  --color-secondary-dark: #c6e9f8; /* frost */
 
   /* ─── TOP UTILITY BAR ────────────────────────────────────────────────────── */
   --color-topbar-light: #1a1a1a;
@@ -30,10 +30,10 @@
   --color-surface2-dark: #242424;
 
   /* ─── BUTTONS ────────────────────────────────────────────────────────────── */
-  --color-button-light: #65a30d;
-  --color-button-alt-light: #4d7c0f;
-  --color-button-dark: #84cc16;
-  --color-button-alt-dark: #65a30d;
+  --color-button-light: #22709c;
+  --color-button-alt-light: #1a5a7e;
+  --color-button-dark: #7cc6e4;
+  --color-button-alt-dark: #22709c;
 
   /* ─── CARD ALTERNATE ─────────────────────────────────────────────────────── */
   --color-card-alt-light: #1a1a1a; /* near black */
@@ -57,7 +57,7 @@
 
   /* ─── MUTED TEXT ─────────────────────────────────────────────────────────── */
   --color-muted-light: #71717a;
-  --color-muted-dark: #a3e635;
+  --color-muted-dark: #9ad7f0;
 
   /* ─── FOOTER ─────────────────────────────────────────────────────────────── */
   --color-footer-light: #111111;
@@ -69,7 +69,7 @@
 
   /* ─── STAT LABELS ────────────────────────────────────────────────────────── */
   --color-stat-label-light: #52525b;
-  --color-stat-label-dark: #a3e635;
+  --color-stat-label-dark: #9ad7f0;
 
   /* ─── ON-DARK TEXT ───────────────────────────────────────────────────────── */
   --color-on-dark: #a1a1aa;
@@ -118,7 +118,7 @@
   /* ─── BOX SHADOWS ────────────────────────────────────────────────────────── */
   --box-shadow-card: 0 2px 8px rgba(0, 0, 0, 0.08);
   --box-shadow-card-dark: 0 2px 8px rgba(0, 0, 0, 0.4);
-  --box-shadow-btn: 0 10px 15px -4px rgba(101, 163, 13, 0.4);
+  --box-shadow-btn: 0 10px 15px -4px rgba(34, 112, 156, 0.4);
 
   /* ─── ENTER ANIMATIONS ───────────────────────────────────────────────────── */
   /* CSS instead of framer-motion so content animates from first paint, not hydration */
@@ -240,7 +240,7 @@ select:valid {
   }
 
   @supports (animation-timeline: scroll()) {
-    /* Lime line under the header fills as the page is read */
+    /* Accent line under the header fills as the page is read */
     .header-progress {
       animation-name: header-progress;
       animation-timing-function: linear;

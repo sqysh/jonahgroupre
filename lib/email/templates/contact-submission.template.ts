@@ -18,7 +18,7 @@ const escapeFields = (props: ContactSubmissionEmailProps): ContactSubmissionEmai
   ) as ContactSubmissionEmailProps
 
 const PORTAL_URL = 'https://www.jonahgroupre.com/portal'
-const BRAND = '#65a30d'
+const BRAND = '#22709c'
 const INK = '#18181b'
 const MUTED = '#71717a'
 const BORDER = '#e4e4e7'

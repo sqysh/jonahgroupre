@@ -199,7 +199,7 @@ const Header = () => {
             </nav>
           </div>
 
-          {/* Hairline, with a lime reading-progress line drawn over it as the page scrolls */}
+          {/* Hairline, with an accent reading-progress line drawn over it as the page scrolls */}
           <div
             className="absolute inset-x-0 bottom-0 h-px bg-border-light dark:bg-border-dark"
             aria-hidden="true"
