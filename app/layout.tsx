@@ -1,4 +1,5 @@
 import './globals.css'
+import type { Viewport } from 'next'
 import { Analytics } from '@vercel/analytics/next'
 import { GoogleTagManager } from '@next/third-parties/google'
 import 'ol/ol.css'
@@ -8,6 +9,11 @@ import { realEstateJsonLd } from '@/lib/schema/realEstateAgent.jsonld'
 import { companyContextJsonLd, websiteJsonLd } from '@/lib/schema/companyContext.jsonld'
 
 export const metadata = siteMetadata
+
+// Phone browser bars take the winter logo-box blue (--color-logo-box in globals.css)
+export const viewport: Viewport = {
+  themeColor: '#0b2f46'
+}
 
 export default async function RootLayout({
   children
