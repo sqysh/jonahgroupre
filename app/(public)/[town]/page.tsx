@@ -15,6 +15,10 @@ export async function generateStaticParams() {
   }))
 }
 
+// Any other single-segment path 404s without rendering. This route sits at the site root, so
+// every bot probe (/wp-admin, /.env, …) used to render it just to reach notFound()
+export const dynamicParams = false
+
 function findTown(townParam: string) {
   const slug = townParam.replace(/-realtor$/, '')
   return NORTH_SHORE_TOWNS_DATA.find((t) => t.slug === slug)
