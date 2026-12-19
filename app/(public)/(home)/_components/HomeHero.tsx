@@ -10,6 +10,7 @@ import { addCommas } from '@/lib/utils/_shared.utils'
 import { MapPin } from 'lucide-react'
 import { HomeListing } from '../homeListing'
 import Icicles from '@/components/snow/Icicles'
+import Frost from '@/components/snow/Frost'
 
 export default function HomeHero({ listing }: { listing: HomeListing | null }) {
   const { videoRef } = useVideo()
@@ -56,7 +57,8 @@ export default function HomeHero({ listing }: { listing: HomeListing | null }) {
             <Link href={`/listings/${listing?.mlsNumber}`} className="w-full cursor-pointer">
               {/* Top Content Box */}
               <div className="text-white animate-fade-down [animation-delay:300ms] motion-reduce:animate-none">
-                <div className="relative bg-black/60 px-4 py-3 sm:px-6 sm:py-4 w-full sm:w-fit">
+                <div className="relative isolate bg-black/60 backdrop-blur-sm px-4 py-3 sm:px-6 sm:py-4 w-full sm:w-fit">
+                  <Frost />
                   <LinkPendingOverlay />
                   <h1 className="text-xs sm:text-sm uppercase tracking-widest font-semibold text-primary-dark mb-2">
                     Eileen Jonah · North Shore of Boston Realtor®
@@ -114,7 +116,8 @@ export default function HomeHero({ listing }: { listing: HomeListing | null }) {
         <div className="absolute inset-0 z-20 flex flex-col justify-center px-3 sm:px-4 parallax-hero-content">
           <div className="max-w-300 mx-auto w-full flex flex-col">
             <div className="text-white animate-fade-down [animation-delay:300ms] motion-reduce:animate-none">
-              <div className="bg-black/60 px-4 py-6 sm:px-6 sm:py-8 w-full sm:w-fit">
+              <div className="relative isolate bg-black/60 backdrop-blur-sm px-4 py-6 sm:px-6 sm:py-8 w-full sm:w-fit">
+                <Frost />
                 <h1 className="text-[22px] leading-tight font-semibold mb-3 sm:text-[32px] sm:mb-4">
                   Eileen Jonah, North Shore of Boston Realtor®
                 </h1>
