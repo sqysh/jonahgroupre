@@ -507,6 +507,7 @@ export default function SqyshWidget() {
           <SqyshMascot
             ref={mascotRef}
             catchSnow
+            winterGear
             size={open ? 72 : 52}
             onBoop={toggle}
             talking={open && !done}

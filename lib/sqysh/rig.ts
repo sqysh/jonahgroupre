@@ -78,30 +78,95 @@ export const createRig = ({ reduced = false }: { reduced?: boolean } = {}) => {
     }
   }
 
-  // Snow piled on his crown. Built from the live body points, pushed outward, so
-  // it squashes and jiggles with him: deepest in the middle, tapering off both
-  // sides, a little lumpy, and tucked into his head along the bottom
+  // Outward normal of an open run of body points at k, from its neighbours
+  const outward = (P: Pt[], k: number) => {
+    const a = P[Math.max(0, k - 1)],
+      b = P[Math.min(P.length - 1, k + 1)]
+    const len = Math.hypot(b.x - a.x, b.y - a.y) || 1
+    return { nx: (b.y - a.y) / len, ny: -(b.x - a.x) / len }
+  }
+
+  // Snow piled on his crown (on his hat, when he's wearing it). Built from the live
+  // body points, pushed outward, so it squashes and jiggles with him: deepest in the
+  // middle, tapering off both sides, a little lumpy, and tucked in along the bottom
   const SNOW_DEPTH = 34
+  const HAT_PAD = 4
+  const snowDepthAt = (s: number) =>
+    SNOW_DEPTH * rig.snow.x * Math.pow(Math.sin(Math.PI * s), 0.7) * (1 + 0.16 * Math.sin(s * 17 + 1.3) + 0.08 * Math.sin(s * 37))
   const snowPath = () => {
-    const depth = SNOW_DEPTH * rig.snow.x
-    if (depth < 0.6) return ''
+    if (SNOW_DEPTH * rig.snow.x < 0.6) return ''
     const P = crown.map((i) => body.pts[i])
     const n = P.length
+    const lift = rig.gear ? HAT_PAD : 0
+    // Tucked just under whatever it sits on: into his head, or just into the hat's knit
+    const tuck = rig.gear ? HAT_PAD - 2 : -4
     const top: Pt[] = []
     const under: Pt[] = []
     for (let k = 0; k < n; k++) {
-      const a = P[Math.max(0, k - 1)],
-        b = P[Math.min(n - 1, k + 1)]
-      const len = Math.hypot(b.x - a.x, b.y - a.y) || 1
-      const nx = (b.y - a.y) / len,
-        ny = -(b.x - a.x) / len
-      const s = k / (n - 1)
-      const lumps = 1 + 0.16 * Math.sin(s * 17 + 1.3) + 0.08 * Math.sin(s * 37)
-      const d = depth * Math.pow(Math.sin(Math.PI * s), 0.7) * lumps
+      const { nx, ny } = outward(P, k)
+      const d = lift + snowDepthAt(k / (n - 1))
       top.push({ x: P[k].x + nx * d, y: P[k].y + ny * d })
-      under.unshift({ x: P[k].x - nx * 4, y: P[k].y - ny * 4 })
+      under.unshift({ x: P[k].x + nx * tuck, y: P[k].y + ny * tuck })
     }
     return openSmooth(top) + under.map((p) => `L${f1(p.x)},${f1(p.y)}`).join('') + 'Z'
+  }
+
+  // ── winter gear ───────────────────────────────────────────────────────────
+  // A knit hat over the top of his dome, above his brows, with a ribbed brim and a
+  // pompom that rides on top of any snow; built from the live crown points so it
+  // jiggles with him. Empty unless rig.gear is on
+  const hatIdx = body.pts.flatMap((p, i) => (p.h >= 0.72 ? [i] : []))
+  const NO_GEAR = { hat: '', brim: '', ribs: '', pompom: { cx: '0', cy: '0', r: '0' } }
+  const hatParts = () => {
+    if (!rig.gear) return NO_GEAR
+    const P = hatIdx.map((i) => body.pts[i])
+    const n = P.length
+    const top = P.map((p, k) => {
+      const { nx, ny } = outward(P, k)
+      return { x: p.x + nx * HAT_PAD, y: p.y + ny * HAT_PAD }
+    })
+    const L = top[0],
+      R = top[n - 1]
+    const mx = (L.x + R.x) / 2,
+      my = (L.y + R.y) / 2 + 8
+    const hat = `${openSmooth(top)} Q${f1(mx)},${f1(my)} ${f1(L.x)},${f1(L.y)}Z`
+    const brim =
+      `M${f1(L.x - 4)},${f1(L.y - 3)} Q${f1(mx)},${f1(my - 3)} ${f1(R.x + 4)},${f1(R.y - 3)} ` +
+      `L${f1(R.x + 3)},${f1(R.y + 9)} Q${f1(mx)},${f1(my + 9)} ${f1(L.x - 3)},${f1(L.y + 9)}Z`
+    let ribs = ''
+    for (let i = 1; i < 16; i++) {
+      const t = i / 16
+      // Along the brim's curve: a quadratic from L through the sag to R
+      const x = (1 - t) * (1 - t) * (L.x - 4) + 2 * t * (1 - t) * mx + t * t * (R.x + 4)
+      const y = (1 - t) * (1 - t) * (L.y - 3) + 2 * t * (1 - t) * (my - 3) + t * t * (R.y - 3)
+      ribs += `M${f1(x)},${f1(y + 2)}L${f1(x)},${f1(y + 10)}`
+    }
+    const mid = Math.floor(n / 2)
+    const { nx, ny } = outward(P, mid)
+    const k = crown.indexOf(hatIdx[mid])
+    const lift = HAT_PAD + snowDepthAt(k / (crown.length - 1)) + 11
+    return { hat, brim, ribs, pompom: { cx: f1(P[mid].x + nx * lift), cy: f1(P[mid].y + ny * lift), r: '13' } }
+  }
+
+  // A striped scarf wrapped round his skirt, below his mouth, with a tail hanging
+  // on his right that sways a little. Mapped through his live bounding box like the
+  // face, so it squashes with him; it sits in the face group, so it tilts with it too
+  const scarfParts = (box: ReturnType<typeof bodyBox>) => {
+    if (!rig.gear) return { scarf: '', stripe: '', tail: '' }
+    const { restBox } = body
+    const fxS = (box.maxX - box.minX) / restBox.w,
+      fyS = (box.maxY - box.minY) / restBox.h
+    const cx = (box.minX + box.maxX) / 2
+    const X = (x: number) => f1(cx + (x - 120) * fxS)
+    const Y = (y: number) => f1(box.minY + (y - restBox.minY) * fyS)
+    const band = (t: number, b: number) =>
+      `M${X(29)},${Y(150 + t)} Q${X(120)},${Y(168 + t)} ${X(211)},${Y(150 + t)} ` +
+      `L${X(205)},${Y(150 + b)} Q${X(120)},${Y(168 + b)} ${X(35)},${Y(150 + b)}Z`
+    const sway = reduced ? 0 : Math.sin(time * 1.6) * 3
+    const tail =
+      `M${X(170)},${Y(160)} L${X(192)},${Y(158)} L${X(198 + sway)},${Y(206)} L${X(178 + sway)},${Y(209)}Z ` +
+      `M${X(181 + sway)},${Y(208)}l0,6M${X(186 + sway)},${Y(208)}l0,6M${X(191 + sway)},${Y(207)}l0,6`
+    return { scarf: band(0, 17), stripe: band(6.5, 10.5), tail }
   }
 
   // Everything the SVG needs, as attribute values
@@ -115,6 +180,8 @@ export const createRig = ({ reduced = false }: { reduced?: boolean } = {}) => {
       face: `rotate(${(((rig.tilt.x + jitter.a) * 180) / Math.PI).toFixed(2)} ${f1(cx)} ${f1(cy)})`,
       body: closedSmooth(body.pts),
       snow: snowPath(),
+      ...hatParts(),
+      ...scarfParts(box),
       tents: Object.fromEntries(tents.map((t) => [t.id, tentacleD(t)])) as Record<TentId, string>,
       ...faceAttrs(face, box, body.restBox),
       // A soft glow behind him for the grow — cheaper than a CSS filter
@@ -257,6 +324,8 @@ export const createRig = ({ reduced = false }: { reduced?: boolean } = {}) => {
     size: spring(1, 120, 0.45), // internal scale — absorbs px size changes
     trem: spring(0, 200, 1, false),
     surge: spring(0, 90, 1, false),
+    // Knit hat and scarf (see winter gear above)
+    gear: false,
     // Snow on his head: 0 bare … 1 time to wipe it off
     snow: spring(0, 70, 0.9, false),
     /** Called with how much snow a wipe just knocked off, so the page can drop it */
@@ -283,6 +352,10 @@ export const createRig = ({ reduced = false }: { reduced?: boolean } = {}) => {
       nextBlink = last + 2500
       nextIdleLook = last + 3000
       raf = requestAnimationFrame(frame)
+    },
+    // One frame without the loop: shows the gear (and any snow) while he's stopped
+    render() {
+      if (els) applyFrame(els, compute(), tents.some((t) => t.front))
     },
     stop() {
       cancelAnimationFrame(raf)

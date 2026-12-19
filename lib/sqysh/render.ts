@@ -12,6 +12,14 @@ export type Frame = FaceAttrs & {
   body: string
   /** Snow piled on his crown; empty when there's none */
   snow: string
+  /** Winter gear; all empty when he isn't wearing it */
+  hat: string
+  brim: string
+  ribs: string
+  pompom: Attrs
+  scarf: string
+  stripe: string
+  tail: string
   tents: Record<TentId, string>
   glow: Attrs
   skirtY: number
@@ -22,6 +30,13 @@ export type RigEls = {
   face: SVGGElement
   body: SVGPathElement
   snow: SVGPathElement
+  hat: SVGPathElement
+  brim: SVGPathElement
+  ribs: SVGPathElement
+  pompom: SVGCircleElement
+  scarf: SVGPathElement
+  stripe: SVGPathElement
+  tail: SVGPathElement
   tents: Record<TentId, SVGPathElement>
   eyeL: SVGEllipseElement
   eyeR: SVGEllipseElement
@@ -46,6 +61,13 @@ export const applyFrame = (els: RigEls, fr: Frame, anyFront: boolean) => {
   els.face.setAttribute('transform', fr.face)
   els.body.setAttribute('d', fr.body)
   els.snow.setAttribute('d', fr.snow)
+  els.hat.setAttribute('d', fr.hat)
+  els.brim.setAttribute('d', fr.brim)
+  els.ribs.setAttribute('d', fr.ribs)
+  set(els.pompom, fr.pompom)
+  els.scarf.setAttribute('d', fr.scarf)
+  els.stripe.setAttribute('d', fr.stripe)
+  els.tail.setAttribute('d', fr.tail)
   for (const id of TENT_IDS) els.tents[id].setAttribute('d', fr.tents[id])
   set(els.eyeL, fr.eyeL)
   set(els.eyeR, fr.eyeR)

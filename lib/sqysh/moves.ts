@@ -7,7 +7,7 @@ import type { SqyshRig } from './rig'
 // useBulkUp), timed to the same beats. `cue` is for per-beat sounds a caller
 // wants synced (follow's beckons).
 
-export type MoveName = 'boop' | 'scan' | 'stretch' | 'grow' | 'shrink' | 'follow' | 'present' | 'wipe'
+export type MoveName = 'boop' | 'scan' | 'stretch' | 'grow' | 'shrink' | 'follow' | 'present' | 'wipe' | 'catch'
 export type Cue = (name: 'beckon', pan: number) => void
 type Move = (r: SqyshRig, cue?: Cue) => void
 
@@ -273,4 +273,30 @@ const wipe: Move = (r) => {
   })
 }
 
-export const MOVES: Record<MoveName, Move> = { boop, scan, stretch, grow, shrink, follow, present, wipe }
+// Catch — 1.3s. A flake's coming down: he tips back and looks up, stretches up with
+// his mouth wide open, gulps it, then squints happily
+const catchFlake: Move = (r) => {
+  start(r)
+  r.look(2, -6)
+  r.eyeOpen.t = 1.12
+  r.at(160, () => {
+    Object.assign(r.pose, { sx: 0.95, sy: 1.07, y: -7 })
+    r.tilt.t = -0.07
+    r.mouth(6, 8)
+  })
+  r.at(560, () => {
+    Object.assign(r.pose, { sx: 1.06, sy: 0.94, y: 0 })
+    r.tilt.t = 0
+    r.mouth(2.5, 1.5)
+  })
+  r.at(720, () => {
+    Object.assign(r.pose, { sx: 1, sy: 1 })
+    r.look(0, 0)
+    r.eyeOpen.t = 0.3
+    r.mouth(4, 2)
+  })
+  r.at(1150, () => r.restPose())
+  r.at(1300, () => (r.eyeLock = false))
+}
+
+export const MOVES: Record<MoveName, Move> = { boop, scan, stretch, grow, shrink, follow, present, wipe, catch: catchFlake }

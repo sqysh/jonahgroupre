@@ -16,7 +16,9 @@ import { useAppStore } from '@/stores/appStore'
 // - talking: his mouth flaps until it goes false
 // - ref: { play(move) } for one-off moves a parent triggers
 // - size changes: he inflates/deflates into the new size
-// - catchSnow: falling snow (components/snow/Snowfall.tsx) piles up on his head, and when it's deep he wipes it off
+// - catchSnow: falling snow (components/snow/Snowfall.tsx) piles up on his head, and when it's deep he wipes it off;
+//   while it's snowing he now and then catches a flake in his mouth
+// - winterGear: a knit hat and scarf, drawn by the rig so they ride the jelly
 // Only runs physics while on screen, the tab is visible, and the site's "Stop motion" switch is off.
 
 export type SqyshHandle = { play: (move: MoveName) => void }
@@ -26,6 +28,8 @@ export type SqyshHandle = { play: (move: MoveName) => void }
 // wipes off down the page
 export type SqyshShed = { x: number; y: number; width: number; amount: number }
 const WIPE_MS = 1800
+// While snow is falling he tries to catch a flake about every 25–50 seconds
+const CATCH_EVERY_MS = 25000
 
 export const SqyshMascot = ({
   size = 130,
@@ -34,6 +38,7 @@ export const SqyshMascot = ({
   expanded,
   talking = false,
   catchSnow = false,
+  winterGear = false,
   ref
 }: {
   size?: number
@@ -43,6 +48,7 @@ export const SqyshMascot = ({
   expanded?: boolean
   talking?: boolean
   catchSnow?: boolean
+  winterGear?: boolean
   ref?: Ref<SqyshHandle>
 }) => {
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
@@ -51,6 +57,7 @@ export const SqyshMascot = ({
   const liftId = `sq-lift-${uid}`
   const clipId = `sq-skirt-${uid}`
   const snowId = `sq-snow-${uid}`
+  const hatId = `sq-hat-${uid}`
   const skin = `url(#${skinId})`
 
   const motionOff = useAppStore((s) => s.motionOff)
@@ -60,6 +67,7 @@ export const SqyshMascot = ({
   const suppressClick = useRef(false)
   const motionOffRef = useRef(motionOff)
   const syncRef = useRef<(() => void) | null>(null)
+  const expandedRef = useRef(expanded)
 
   useEffect(() => {
     const svg = svgRef.current
@@ -70,6 +78,13 @@ export const SqyshMascot = ({
       face: part('face'),
       body: part('body'),
       snow: part('snow'),
+      hat: part('hat'),
+      brim: part('brim'),
+      ribs: part('ribs'),
+      pompom: part('pompom'),
+      scarf: part('scarf'),
+      stripe: part('stripe'),
+      tail: part('tail'),
       tents: Object.fromEntries(TENT_IDS.map((id) => [id, part(`t-${id}`)])) as Record<TentId, SVGPathElement>,
       eyeL: part('eyeL'),
       eyeR: part('eyeR'),
@@ -131,17 +146,38 @@ export const SqyshMascot = ({
     rigRef.current?.setPx(size / 240)
   }, [size])
 
+  useEffect(() => {
+    expandedRef.current = expanded
+  }, [expanded])
+
+  // Drawn once straight away, so the gear shows even while motion is stopped
+  useEffect(() => {
+    const rig = rigRef.current
+    if (!rig) return
+    rig.gear = winterGear
+    rig.render()
+  }, [winterGear])
+
   // Snow landing on his head piles up; once it's deep he wipes it off (unless he's being dragged)
   useEffect(() => {
     if (!catchSnow) return
     let wipingUntil = 0
+    let nextCatch = performance.now() + 12000 + Math.random() * 15000
     const onSnow = (e: Event) => {
       const rig = rigRef.current
       if (!rig) return
       const depth = rig.addSnow((e as CustomEvent<number>).detail)
-      if (depth < 1 || rig.dragging || performance.now() < wipingUntil) return
-      wipingUntil = performance.now() + WIPE_MS
-      MOVES.wipe(rig)
+      const now = performance.now()
+      if (rig.dragging || now < wipingUntil) return
+      if (depth >= 1) {
+        wipingUntil = now + WIPE_MS
+        MOVES.wipe(rig)
+      } else if (now > nextCatch && !expandedRef.current) {
+        // Not while his panel is open: he's busy talking
+        nextCatch = now + CATCH_EVERY_MS * (1 + Math.random())
+        wipingUntil = now + 1400
+        MOVES.catch(rig)
+      }
     }
     window.addEventListener('sqysh-snow', onSnow)
     return () => window.removeEventListener('sqysh-snow', onSnow)
@@ -252,6 +288,15 @@ export const SqyshMascot = ({
             <stop offset="0" stopOpacity="0.55" className="[stop-color:var(--color-button-dark)] dark:[stop-color:var(--color-primary-dark)]" />
             <stop offset="1" stopOpacity="0" className="[stop-color:var(--color-button-dark)] dark:[stop-color:var(--color-primary-dark)]" />
           </radialGradient>
+          {/* Deep navy knit hat (the logo box color) with an ice stripe, so it stands out on him in both themes */}
+          <linearGradient id={hatId} x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" className="[stop-color:var(--color-logo-box)]" />
+            <stop offset="0.5" className="[stop-color:var(--color-logo-box)]" />
+            <stop offset="0.5" className="[stop-color:var(--color-primary-dark)]" />
+            <stop offset="0.64" className="[stop-color:var(--color-primary-dark)]" />
+            <stop offset="0.64" className="[stop-color:var(--color-logo-box)]" />
+            <stop offset="1" className="[stop-color:var(--color-logo-box)]" />
+          </linearGradient>
           {/* Snow shading from white to icy blue, so it still shows against a white page */}
           <linearGradient id={snowId} x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stopColor="#ffffff" />
@@ -287,10 +332,17 @@ export const SqyshMascot = ({
             <path key={id} data-part={`t-${id}`} d={REST_FRAME.tents[id]} fill={skin} />
           ))}
           <path data-part="body" d={REST_FRAME.body} fill={skin} />
-          {/* Snow on his head, drawn by the rig; a tentacle wiping it passes in front */}
+          {/* Winter gear and snow, drawn by the rig (empty until it fills them in); a tentacle wiping the snow passes in front */}
+          <path data-part="hat" d={REST_FRAME.hat} fill={`url(#${hatId})`} />
+          <path data-part="brim" d={REST_FRAME.brim} className="fill-secondary-dark" />
+          <path data-part="ribs" d={REST_FRAME.ribs} fill="none" className="stroke-primary-light" strokeWidth={2.2} strokeLinecap="round" />
           <path data-part="snow" d={REST_FRAME.snow} fill={`url(#${snowId})`} stroke="#8fb8d0" strokeWidth={2.5} strokeLinejoin="round" />
+          <circle data-part="pompom" {...REST_FRAME.pompom} fill="#e6f3fa" stroke="#7fb2cf" strokeWidth={3.5} strokeDasharray="2.5 2" />
           <path data-part="skirtOver" d={REST_FRAME.body} fill={skin} clipPath={`url(#${clipId})`} display="none" />
           <g data-part="face" transform={REST_FRAME.face}>
+            <path data-part="scarf" d={REST_FRAME.scarf} className="fill-logo-box" />
+            <path data-part="stripe" d={REST_FRAME.stripe} className="fill-primary-dark" />
+            <path data-part="tail" d={REST_FRAME.tail} className="fill-logo-box stroke-logo-box" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" />
             <ellipse data-part="eyeL" fill="#0F1115" {...REST_FRAME.eyeL} />
             <ellipse data-part="eyeR" fill="#0F1115" {...REST_FRAME.eyeR} />
             <ellipse data-part="hlL" fill="#FFFFFF" {...REST_FRAME.hlL} />
