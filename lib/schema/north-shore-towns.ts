@@ -9,7 +9,6 @@ export interface TownData {
   propertyTypes: string[]
   commute: string
   vibe: string
-  image: string // path under /public/images/towns/
 }
 
 export const NORTH_SHORE_TOWNS_DATA: TownData[] = [
@@ -22,8 +21,7 @@ export const NORTH_SHORE_TOWNS_DATA: TownData[] = [
     knownFor: ['Beaches', 'Commuter Rail', 'Schools'],
     propertyTypes: ['Single Family', 'Colonial', 'Waterfront'],
     commute: '~30 min by train',
-    vibe: 'Family Coastal',
-    image: '/images/towns/swampscott-card.jpg'
+    vibe: 'Family Coastal'
   },
   {
     name: 'Lynn',
@@ -34,8 +32,7 @@ export const NORTH_SHORE_TOWNS_DATA: TownData[] = [
     knownFor: ['Waterfront', 'Value', 'Commuter Rail'],
     propertyTypes: ['Multi-Family', 'Single Family', 'Condos'],
     commute: '~25 min by train',
-    vibe: 'Urban Coastal',
-    image: '/images/towns/lynn-card.jpg'
+    vibe: 'Urban Coastal'
   },
   {
     name: 'Marblehead',
@@ -46,8 +43,7 @@ export const NORTH_SHORE_TOWNS_DATA: TownData[] = [
     knownFor: ['Sailing', 'Historic Downtown', 'Harbor Views'],
     propertyTypes: ['Historic Homes', 'Waterfront'],
     commute: '~45 min by car',
-    vibe: 'Classic New England',
-    image: '/images/towns/marblehead-card.jpg'
+    vibe: 'Classic New England'
   },
   {
     name: 'Salem',
@@ -58,8 +54,7 @@ export const NORTH_SHORE_TOWNS_DATA: TownData[] = [
     knownFor: ['History', 'Arts', 'Dining'],
     propertyTypes: ['Historic Homes', 'Condos'],
     commute: '~30 min by train/ferry',
-    vibe: 'Urban, Cultural, Historic',
-    image: '/images/towns/salem-card.jpg'
+    vibe: 'Urban, Cultural, Historic'
   },
   {
     name: 'Peabody',
@@ -70,8 +65,7 @@ export const NORTH_SHORE_TOWNS_DATA: TownData[] = [
     knownFor: ['Value', 'Convenience', 'Family-Friendly'],
     propertyTypes: ['Single Family', 'Condos', 'Townhomes'],
     commute: '~35 min by car',
-    vibe: 'Convenient Suburban',
-    image: '/images/towns/peabody-card.jpg'
+    vibe: 'Convenient Suburban'
   },
   {
     name: 'Beverly',
@@ -82,8 +76,7 @@ export const NORTH_SHORE_TOWNS_DATA: TownData[] = [
     knownFor: ['Beaches', 'Downtown', 'Schools'],
     propertyTypes: ['Single Family', 'Condos'],
     commute: '~35 min by train',
-    vibe: 'Family-Friendly Coastal',
-    image: '/images/towns/beverly-card.jpg'
+    vibe: 'Family-Friendly Coastal'
   },
   {
     name: 'Danvers',
@@ -94,8 +87,7 @@ export const NORTH_SHORE_TOWNS_DATA: TownData[] = [
     knownFor: ['Schools', 'Community', 'Convenience'],
     propertyTypes: ['Single Family', 'Townhomes'],
     commute: '~40 min by car',
-    vibe: 'Family Suburban',
-    image: '/images/towns/danvers-card.jpg'
+    vibe: 'Family Suburban'
   },
   {
     name: 'Middleton',
@@ -106,8 +98,7 @@ export const NORTH_SHORE_TOWNS_DATA: TownData[] = [
     knownFor: ['Larger Lots', 'Rural Feel', 'Newer Homes'],
     propertyTypes: ['Single Family', 'New Construction'],
     commute: '~45 min by car',
-    vibe: 'Rural Suburban',
-    image: '/images/towns/middleton-card.jpg'
+    vibe: 'Rural Suburban'
   },
   {
     name: 'Nahant',
@@ -118,8 +109,7 @@ export const NORTH_SHORE_TOWNS_DATA: TownData[] = [
     knownFor: ['Ocean Views', 'Small Community', 'Coastline'],
     propertyTypes: ['Single Family', 'Waterfront'],
     commute: '~30 min by car',
-    vibe: 'Quiet Coastal',
-    image: '/images/towns/nahant-card.jpg'
+    vibe: 'Quiet Coastal'
   },
   {
     name: 'Saugus',
@@ -130,8 +120,7 @@ export const NORTH_SHORE_TOWNS_DATA: TownData[] = [
     knownFor: ['Affordable', 'Highway Access', 'Community'],
     propertyTypes: ['Single Family', 'Ranch', 'Condos'],
     commute: '~25 min by car',
-    vibe: 'Convenient Value',
-    image: '/images/towns/saugus-card.jpg'
+    vibe: 'Convenient Value'
   },
   {
     name: 'Revere',
@@ -142,8 +131,7 @@ export const NORTH_SHORE_TOWNS_DATA: TownData[] = [
     knownFor: ['Revere Beach', 'Transit Access', 'Growth'],
     propertyTypes: ['Condos', 'Multi-Family', 'Single Family'],
     commute: '~15 min by train',
-    vibe: 'Emerging Urban',
-    image: '/images/towns/revere-card.jpg'
+    vibe: 'Emerging Urban'
   }
 ]
 

@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import LinkBody from '@/components/common/LinkBody'
-import Picture from '@/components/common/Picture'
+import TownScene from '@/components/common/TownScene'
 import { ArrowRight, Award, MapPin } from 'lucide-react'
 import { NORTH_SHORE_TOWNS_DATA } from '@/lib/schema/north-shore-towns'
 import MarketComparisonTable from '@/components/listings/MarketComparisonTable'
@@ -69,12 +69,9 @@ export default function AreasClient({ marketStats }: { marketStats: TownMarketSt
               className="group flex flex-col border border-border-light dark:border-border-dark overflow-hidden hover:border-primary-light dark:hover:border-primary-dark transition-colors duration-200"
             >
               <div className="relative w-full aspect-16/10 overflow-hidden bg-surface2-light dark:bg-surface2-dark">
-                <Picture
-                  priority={false}
-                  src={town.image}
+                <TownScene
+                  slug={town.slug}
                   alt={`${town.name}, Massachusetts`}
-                  // One column on phones, then half the container (990px, then 1200px, less padding and gap)
-                  sizes="(min-width: 1280px) 572px, (min-width: 990px) 467px, (min-width: 600px) 50vw, 100vw"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                 />
                 <div className="absolute top-3 left-3 bg-primary-light dark:bg-primary-dark text-white dark:text-bg-dark text-xs font-bold uppercase px-2.5 py-1">
