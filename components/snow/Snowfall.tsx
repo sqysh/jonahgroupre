@@ -26,6 +26,8 @@ const HEAD_FILL_PER_RADIUS = 0.012
 
 // Brushing a drift with the pointer knocks snow off within this many px of it
 const BRUSH_RADIUS = 16
+// Flakes this close to the mouse cursor are pushed out of its way and caught in its wake
+const CURSOR_REACH = 110
 
 // One soft flake drawn once and stamped for every flake. White snow vanishes on
 // white sections, so light mode uses icy blue flakes and dark mode white ones.
@@ -292,8 +294,9 @@ export default function Snowfall({ level }: { level: SnowLevel }) {
     // Steady build-up on his head, sent in small batches rather than every frame
     let headPending = 0
     let headSentAt = 0
-    // Where the pointer is and how fast it's moving, for brushing snow off drifts
-    const pointer = { x: -1e4, y: -1e4, vx: 0, vy: 0, at: 0 }
+    // Where the pointer is and how fast it's moving, for brushing snow off drifts and,
+    // with a mouse, blowing flakes around (a finger dragging on a phone is a scroll)
+    const pointer = { x: -1e4, y: -1e4, vx: 0, vy: 0, at: 0, mouse: false }
     const onPointer = (e: PointerEvent) => {
       const now = performance.now()
       const gap = (now - pointer.at) / 1000
@@ -306,6 +309,7 @@ export default function Snowfall({ level }: { level: SnowLevel }) {
       pointer.x = e.clientX
       pointer.y = e.clientY
       pointer.at = now
+      pointer.mouse = e.pointerType === 'mouse'
     }
 
     // Picks up surfaces as pages change; a resized one keeps the snow that still fits
@@ -487,6 +491,10 @@ export default function Snowfall({ level }: { level: SnowLevel }) {
         }
       }
 
+      // The cursor's pull lasts a couple of seconds after it stops; its wake only while it moves
+      const cursor = pointer.mouse && now - pointer.at < 2000 ? pointer : null
+      const sweeping = now - pointer.at < 60
+
       for (let i = flakes.length - 1; i >= 0; i--) {
         const f = flakes[i]
         const prevY = f.y
@@ -502,6 +510,22 @@ export default function Snowfall({ level }: { level: SnowLevel }) {
           f.vy = Math.abs(f.vy) < 1 ? 0 : f.vy * fade
         }
         if (f.free > 0) f.free -= dt
+        if (cursor) {
+          const dx = f.x - cursor.x
+          const dy = f.y - cursor.y
+          const d2 = dx * dx + dy * dy
+          if (d2 < CURSOR_REACH * CURSOR_REACH) {
+            const d = Math.sqrt(d2) || 1
+            const near = 1 - d / CURSOR_REACH
+            const push = near * near * 520 * dt
+            f.x += (dx / d) * push
+            f.y += (dy / d) * push * 0.6
+            if (sweeping) {
+              f.vx = Math.max(-400, Math.min(400, f.vx + cursor.vx * near * 0.08))
+              f.vy = Math.max(-400, Math.min(400, f.vy + cursor.vy * near * 0.05))
+            }
+          }
+        }
 
         // Crossing a drift's surface this frame: most flakes settle, the rest fall past
         let landed = false
