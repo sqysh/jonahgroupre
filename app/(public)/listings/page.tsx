@@ -1,6 +1,7 @@
 import { preconnect } from 'react-dom'
 import { getListings } from '@/lib/actions/repliers/getListings'
 import ListingsClient from '@/app/(public)/listings/ListingsClient'
+import { toListingCard } from '@/components/listings/listingCard'
 import { Suspense } from 'react'
 import { Metadata } from 'next'
 import { SearchParams } from '@/lib/types/listings.types'
@@ -67,7 +68,15 @@ export default async function ListingsPage({
 
   return (
     <Suspense fallback={null}>
-      <ListingsClient data={data} />
+      <ListingsClient
+        data={{
+          page: data.page,
+          numPages: data.numPages,
+          pageSize: data.pageSize,
+          count: data.count,
+          listings: (data.listings ?? []).map(toListingCard)
+        }}
+      />
     </Suspense>
   )
 }

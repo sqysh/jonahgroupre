@@ -4,7 +4,7 @@ import Link from 'next/link'
 import LinkBody, { LinkPendingOverlay } from '@/components/common/LinkBody'
 import Picture from '@/components/common/Picture'
 import TownScene from '@/components/common/TownScene'
-import { RepliersListing } from '@/lib/types/repliers.types'
+import { ListingCardData } from '@/components/listings/listingCard'
 import { ChevronRight, Award, Home as HomeIcon } from 'lucide-react'
 import { TownData } from '@/lib/schema/north-shore-towns'
 import { addCommas } from '@/lib/utils/_shared.utils'
@@ -15,7 +15,7 @@ import type { Faq } from '@/lib/schema/faq'
 
 interface TownClientProps {
   town: TownData
-  listings: RepliersListing[]
+  listings: ListingCardData[]
   faqs: Faq[]
   marketStats: TownMarketStats | null
 }

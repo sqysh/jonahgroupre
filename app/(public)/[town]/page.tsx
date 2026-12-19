@@ -4,6 +4,7 @@ import { getListings } from '@/lib/actions/repliers/getListings'
 import { getTownMarketStats } from '@/lib/actions/repliers/getTownMarketStats'
 import { NORTH_SHORE_TOWNS_DATA } from '@/lib/schema/north-shore-towns'
 import TownClient from './TownClient'
+import { toListingCard } from '@/components/listings/listingCard'
 import { faqJsonLd, townFaqs } from '@/lib/schema/faq'
 import { SITE_URL } from '@/lib/schema/eileen'
 import { toJsonLd } from '@/lib/utils/_shared.utils'
@@ -81,7 +82,7 @@ export default async function TownPage({ params }: { params: Promise<{ town: str
       <script type="application/ld+json" dangerouslySetInnerHTML={breadcrumbJsonLd} />
       <TownClient
         town={town}
-        listings={listings?.listings ?? []}
+        listings={(listings?.listings ?? []).map(toListingCard)}
         faqs={faqs}
         marketStats={marketStats}
       />

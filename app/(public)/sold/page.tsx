@@ -1,6 +1,7 @@
 import { preconnect } from 'react-dom'
 import { PublicSoldClient } from '@/app/(public)/sold/PublicSoldClient'
 import { getAgentListings } from '@/lib/actions/repliers/getAgentListings'
+import { toListingCard } from '@/components/listings/listingCard'
 import { Metadata } from 'next'
 import { Suspense } from 'react'
 
@@ -28,7 +29,9 @@ export default async function PublicSoldPage({
 
   return (
     <Suspense fallback={null}>
-      <PublicSoldClient data={result} />
+      <PublicSoldClient
+        data={result && { ...result, listings: result.listings.map(toListingCard) }}
+      />
     </Suspense>
   )
 }

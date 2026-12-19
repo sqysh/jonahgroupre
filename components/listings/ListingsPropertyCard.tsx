@@ -5,10 +5,10 @@ import { MapPin, Tag, User, Calendar } from 'lucide-react'
 import Picture from '@/components/common/Picture'
 import PropertyCardBottomBox from './PropertyCardBottomBox'
 import Icicles from '@/components/snow/Icicles'
-import { RepliersListing } from '@/lib/types/repliers.types'
+import { ListingCardData } from './listingCard'
 
 interface PropertyCardProps {
-  property: RepliersListing
+  property: ListingCardData
   index: number
   sold?: boolean
 }
@@ -98,7 +98,7 @@ const ListingsPropertyCard: FC<PropertyCardProps> = ({ property, index, sold = f
                 aria-hidden="true"
               />
               <p className="text-muted-light dark:text-muted-dark text-xs truncate max-w-[120px]">
-                {property?.agents?.[0]?.name || 'Eileen Jonah'}
+                {property?.agentName || 'Eileen Jonah'}
               </p>
             </div>
             {property?.details?.yearBuilt && (

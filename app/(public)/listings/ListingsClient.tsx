@@ -2,7 +2,7 @@
 
 import { useRouter, useSearchParams } from 'next/navigation'
 import ListingsPropertyCard from '@/components/listings/ListingsPropertyCard'
-import { RepliersListing } from '@/lib/types/repliers.types'
+import { ListingCardData } from '@/components/listings/listingCard'
 import { useState } from 'react'
 import { ChevronDown, Filter, Rotate3d } from 'lucide-react'
 import { MA_COUNTIES } from '@/lib/constants/listings.constants'
@@ -14,7 +14,7 @@ interface ListingsClientProps {
     numPages: number
     pageSize: number
     count: number
-    listings: RepliersListing[]
+    listings: ListingCardData[]
   }
 }
 

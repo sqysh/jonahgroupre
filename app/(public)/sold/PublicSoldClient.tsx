@@ -5,10 +5,10 @@ import LinkBody from '@/components/common/LinkBody'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { ArrowRight } from 'lucide-react'
 import ListingsPropertyCard from '@/components/listings/ListingsPropertyCard'
-import { RepliersListing } from '@/lib/types/repliers.types'
+import { ListingCardData } from '@/components/listings/listingCard'
 
 interface SoldData {
-  listings: RepliersListing[]
+  listings: ListingCardData[]
   count: number
   page: number
   numPages: number
