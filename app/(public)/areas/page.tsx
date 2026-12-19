@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 import AreasClient from './AreasClient'
-import { getTownMarketStats } from '@/lib/actions/repliers/getTownMarketStats'
-import { NORTH_SHORE_TOWNS_DATA } from '@/lib/schema/north-shore-towns'
+import { getNorthShoreMarketStats } from '@/lib/actions/repliers/getTownMarketStats'
 
 export const metadata: Metadata = {
   alternates: { canonical: '/areas' },
@@ -11,8 +10,7 @@ export const metadata: Metadata = {
 }
 
 export default async function AreasPage() {
-  const results = await Promise.all(NORTH_SHORE_TOWNS_DATA.map((town) => getTownMarketStats(town.name)))
-  const marketStats = results.filter((s) => s !== null)
+  const marketStats = await getNorthShoreMarketStats()
 
   return <AreasClient marketStats={marketStats} />
 }

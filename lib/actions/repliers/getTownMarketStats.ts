@@ -1,3 +1,5 @@
+import { NORTH_SHORE_TOWNS_DATA } from '@/lib/schema/north-shore-towns'
+
 export interface TownMarketStats {
   town: string
   periodLabel: string // e.g. "November 2025 – October 2026"
@@ -92,4 +94,11 @@ export async function getTownMarketStats(town: string): Promise<TownMarketStats 
     activeListings: active?.count ?? 0,
     medianListPrice: active?.statistics?.listPrice?.med ?? null
   }
+}
+
+// Every town Eileen serves, skipping any with no sales in the feed. Used by /areas, the market
+// report and llms.txt, which all share the same cached Repliers responses
+export async function getNorthShoreMarketStats(): Promise<TownMarketStats[]> {
+  const results = await Promise.all(NORTH_SHORE_TOWNS_DATA.map((town) => getTownMarketStats(town.name)))
+  return results.filter((s) => s !== null)
 }

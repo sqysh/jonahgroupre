@@ -1,18 +1,22 @@
 import Link from 'next/link'
+import { ArrowRight } from 'lucide-react'
 import LinkBody from '@/components/common/LinkBody'
 import type { TownMarketStats } from '@/lib/actions/repliers/getTownMarketStats'
-import { MARKET_DATA_SOURCE } from '@/lib/utils/market.utils'
+import { isFlat, MARKET_DATA_SOURCE } from '@/lib/utils/market.utils'
 
 const usd = (n: number | null) => (n ? `$${Math.round(n).toLocaleString('en-US')}` : '—')
 const signedPct = (n: number | null) =>
-  n === null ? '—' : `${n >= 0 ? '+' : '−'}${Math.abs(n * 100).toFixed(1)}%`
+  n === null ? '—' : isFlat(n) ? '0.0%' : `${n > 0 ? '+' : '−'}${Math.abs(n * 100).toFixed(1)}%`
 
 export default function MarketComparisonTable({
   stats,
-  slugs
+  slugs,
+  reportLink = false
 }: {
   stats: TownMarketStats[]
   slugs: Record<string, string>
+  /** Link to the full market report under the table (not on the report itself) */
+  reportLink?: boolean
 }) {
   if (stats.length === 0) return null
 
@@ -86,6 +90,16 @@ export default function MarketComparisonTable({
       </div>
 
       <p className="mt-4 text-xs text-muted-light dark:text-muted-dark">{MARKET_DATA_SOURCE}</p>
+      {reportLink && (
+        <Link
+          href="/market-report"
+          className="inline-flex items-center gap-1.5 mt-6 text-sm font-bold uppercase tracking-wide text-primary-light dark:text-primary-dark hover:underline underline-offset-2"
+        >
+          <LinkBody rightIcon={<ArrowRight className="w-4 h-4" aria-hidden="true" />}>
+            Read the full market report
+          </LinkBody>
+        </Link>
+      )}
     </section>
   )
 }

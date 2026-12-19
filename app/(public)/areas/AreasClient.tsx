@@ -123,7 +123,7 @@ export default function AreasClient({ marketStats }: { marketStats: TownMarketSt
         </div>
       </div>
 
-      <MarketComparisonTable stats={marketStats} slugs={TOWN_SLUGS} />
+      <MarketComparisonTable stats={marketStats} slugs={TOWN_SLUGS} reportLink />
 
       {/* CTA */}
       <div className="bg-surface-light dark:bg-surface-dark border-t border-border-light dark:border-border-dark">

@@ -1,10 +1,15 @@
-import { ArrowDownRight, ArrowUpRight } from 'lucide-react'
+import Link from 'next/link'
+import { ArrowDownRight, ArrowRight, ArrowUpRight } from 'lucide-react'
+import LinkBody from '@/components/common/LinkBody'
 import type { TownMarketStats } from '@/lib/actions/repliers/getTownMarketStats'
-import { compactUsd, describeMarket, MARKET_DATA_SOURCE } from '@/lib/utils/market.utils'
+import { compactUsd, describeMarket, isFlat, MARKET_DATA_SOURCE } from '@/lib/utils/market.utils'
 
 // Shown neutrally: a price rise is good news for sellers and bad news for buyers
 export function Delta({ value }: { value: number | null }) {
   if (value === null) return null
+  if (isFlat(value)) {
+    return <span className="text-xs text-muted-light dark:text-muted-dark">About flat vs prior 12 months</span>
+  }
   const Icon = value >= 0 ? ArrowUpRight : ArrowDownRight
   return (
     <span className="inline-flex items-center gap-0.5 text-xs text-muted-light dark:text-muted-dark">
@@ -80,6 +85,14 @@ export default function MarketSnapshot({ stats }: { stats: TownMarketStats }) {
         {MARKET_DATA_SOURCE} Want a detailed analysis for your home? Contact Eileen for a free
         market report.
       </p>
+      <Link
+        href="/market-report"
+        className="inline-flex items-center gap-1.5 mt-6 text-sm font-bold uppercase tracking-wide text-primary-light dark:text-primary-dark hover:underline underline-offset-2"
+      >
+        <LinkBody rightIcon={<ArrowRight className="w-4 h-4" aria-hidden="true" />}>
+          How {stats.town} compares across the North Shore
+        </LinkBody>
+      </Link>
     </section>
   )
 }
