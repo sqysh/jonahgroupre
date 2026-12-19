@@ -136,7 +136,12 @@ const Header = () => {
               <Icicles seed="logo" small />
               <Link href="/">
                 <LinkBody>
-                  <Logo width="w-36 xxs:w-40 990:w-60" sizes="(min-width: 990px) 240px, 160px" />
+                  {/* The transparent logo on the seasonal box color, so the gold Seal is untouched */}
+                  <Logo
+                    width="w-36 xxs:w-40 990:w-60 bg-logo-box"
+                    src="/images/logo-removebg.png"
+                    sizes="(min-width: 990px) 240px, 160px"
+                  />
                 </LinkBody>
               </Link>
             </div>

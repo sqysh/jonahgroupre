@@ -9,6 +9,11 @@
   --color-secondary-light: #1a5a7e; /* deep iceberg */
   --color-secondary-dark: #c6e9f8; /* frost */
 
+  /* ─── LOGO BOX ───────────────────────────────────────────────────────────── */
+  /* Behind the gold CENTURY 21 Seal in the header, which stays in its brand colors.
+     Super deep iceberg blue for winter; the original box is charcoal #252525 */
+  --color-logo-box: #0b2f46;
+
   /* ─── TOP UTILITY BAR ────────────────────────────────────────────────────── */
   --color-topbar-light: #1a1a1a;
   --color-topbar-dark: #0a0a0a;
