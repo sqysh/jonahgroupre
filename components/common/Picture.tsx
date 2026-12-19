@@ -13,6 +13,8 @@ interface PitureProps {
   fetchPriority?: "high" | "low" | "auto";
   imgRef?: RefObject<HTMLImageElement>;
   onClick?: MouseEventHandler<HTMLImageElement>;
+  // Serve the file as-is: for small images where resizing saves almost nothing
+  unoptimized?: boolean;
 }
 
 const Picture: FC<PitureProps> = ({
@@ -24,6 +26,7 @@ const Picture: FC<PitureProps> = ({
   fetchPriority,
   imgRef,
   onClick,
+  unoptimized = false,
 }) => {
   return (
     <Image
@@ -39,6 +42,7 @@ const Picture: FC<PitureProps> = ({
       loading={priority ? "eager" : "lazy"}
       fetchPriority={fetchPriority ?? (priority ? "high" : "auto")}
       loader={src.startsWith("https://cdn.repliers.io/") ? repliersImageLoader : undefined}
+      unoptimized={unoptimized}
     />
   );
 };

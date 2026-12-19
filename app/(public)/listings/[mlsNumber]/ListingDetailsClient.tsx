@@ -194,6 +194,7 @@ const ListingDetailsClient = ({ listing }: { listing: any | null }) => {
                   alt="MLS Pin"
                   className="w-16 h-auto object-contain inline-block align-middle mr-1"
                   priority={false}
+                  unoptimized
                 />
               </span>
               &copy; {new Date().getFullYear()} MLS Property Information Network, Inc. (MLSPIN). The

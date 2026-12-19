@@ -4,11 +4,9 @@ import Link from 'next/link'
 import LinkBody from '@/components/common/LinkBody'
 import Picture from '@/components/common/Picture'
 
-// 404
-export const NotFoundBg =
-  'https://firebasestorage.googleapis.com/v0/b/devon-hunt-nextjs.appspot.com/o/images%2Feileen-agent.jpg?alt=media&token=cf65af0b-5326-4037-be8e-83c1194e63c0'
-export const FourZeroFour =
-  'https://firebasestorage.googleapis.com/v0/b/devon-hunt-nextjs.appspot.com/o/images%2Fnot-found.png?alt=media&token=c9892802-a5d1-49fc-b201-b5e743646537'
+// 404 (same files as the Firebase Storage originals, which can't be cached: private, max-age=0)
+export const NotFoundBg = '/images/eileen-agent.jpg'
+export const FourZeroFour = '/images/not-found.png'
 
 export default function NotFound() {
   return (
@@ -29,6 +27,7 @@ export default function NotFound() {
             alt="Not Found 404"
             className="w-full max-w-80 h-full mb-10"
             priority={true}
+            unoptimized
           />
           <p className="text-white text-sm font-semibold text-center mb-2">
             We are really sorry but the page you requested is missing
