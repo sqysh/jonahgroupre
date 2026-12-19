@@ -170,9 +170,14 @@ body {
   font-family: var(--font-poppins), Arial, Helvetica, sans-serif;
 }
 
-html.dark body {
-  background-color: var(--color-bg-dark);
-  color: var(--color-text-dark);
+/* Follows the system setting like the dark: utilities do, so the first paint is already
+   dark; keyed to the .dark class instead, sections without their own background (Find
+   a Property) flashed white until the theme script ran */
+@media (prefers-color-scheme: dark) {
+  body {
+    background-color: var(--color-bg-dark);
+    color: var(--color-text-dark);
+  }
 }
 
 .form-control:-webkit-autofill {
