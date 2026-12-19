@@ -167,7 +167,7 @@ const TownClient = ({ town, listings, faqs, marketStats }: TownClientProps) => {
                         priority={false}
                         src={`https://cdn.repliers.io/${listing.images[0]}`}
                         alt={address}
-                        sizes="(min-width: 640px) 400px, 100vw"
+                        sizes="(min-width: 640px) 400px, (min-width: 320px) 50vw, 100vw"
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                       />
                     )}

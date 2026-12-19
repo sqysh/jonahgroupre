@@ -1,3 +1,5 @@
+'use client'
+
 import { FC } from 'react'
 import Link from 'next/link'
 import { LinkPendingOverlay } from '@/components/common/LinkBody'
@@ -6,6 +8,7 @@ import Picture from '@/components/common/Picture'
 import PropertyCardBottomBox from './PropertyCardBottomBox'
 import Icicles from '@/components/snow/Icicles'
 import { ListingCardData } from './listingCard'
+import usePageLoaded from '@/lib/hooks/usePageLoaded'
 
 interface PropertyCardProps {
   property: ListingCardData
@@ -16,6 +19,13 @@ interface PropertyCardProps {
 const addCommas = (num: number) => num.toLocaleString()
 
 const ListingsPropertyCard: FC<PropertyCardProps> = ({ property, index, sold = false }) => {
+  const pageLoaded = usePageLoaded()
+  // Photos past the first row wait for the page to load. On a slow phone connection
+  // Chrome starts lazy images 2500px ahead, and five of them were splitting the
+  // bandwidth with the LCP photo
+  const showImage = index < 3 || pageLoaded
+  const imageClass = 'w-full max-h-52 h-full object-cover aspect-video'
+
   return (
     <Link
       href={`/listings/${property?.mlsNumber}`}
@@ -28,13 +38,20 @@ const ListingsPropertyCard: FC<PropertyCardProps> = ({ property, index, sold = f
           {property?.images && property.images.length > 0 ? (
             <div className="relative mb-3">
               <LinkPendingOverlay />
-              <Picture
-                className="w-full max-h-52 h-full object-cover aspect-video"
-                src={`https://cdn.repliers.io/${property.images[0]}`}
-                alt={property?.mlsNumber || 'Property Listing'}
-                sizes="(min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw"
-                priority={index < 3}
-              />
+              {showImage ? (
+                <Picture
+                  className={imageClass}
+                  src={`https://cdn.repliers.io/${property.images[0]}`}
+                  alt={property?.mlsNumber || 'Property Listing'}
+                  sizes="(min-width: 1024px) 400px, (min-width: 600px) 50vw, 100vw"
+                  priority={index < 3}
+                  // The first photo is the LCP; on phones the next two sit below the fold
+                  fetchPriority={index === 0 ? 'high' : 'auto'}
+                />
+              ) : (
+                // Same box as the photo, so nothing shifts when it arrives
+                <div className={`${imageClass} bg-surface2-light dark:bg-surface2-dark`} />
+              )}
               <div className="absolute top-3 left-3">
                 <span className="bg-primary-light dark:bg-primary-dark text-white dark:text-bg-dark text-xs font-semibold px-2 py-1">
                   {sold ? 'Sold' : property?.type === 'Sale' ? 'For Sale' : 'For Rent'}
