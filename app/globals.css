@@ -467,6 +467,10 @@ html[data-motion="off"] *::after {
   left: -2px;
   right: -2px;
 }
+/* Snowy ground: the cap without icicles */
+.icicles-ground {
+  background-image: url("/images/winter/snow-cap.svg");
+}
 /* Snow drifting up on top of an <Icicles /> surface, drawn by components/snow/Snowfall.tsx.
    The offsets and height match DRIFT_ABOVE, OVER and DRIFT_HEIGHT there */
 .snow-drift {

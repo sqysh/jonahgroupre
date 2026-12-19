@@ -17,7 +17,8 @@ function hash(seed: string) {
 // gets its own edge; pass something unique to the element, like a listing's MLS number.
 // Falling snow also drifts up on top of every element wearing these: Snowfall.tsx
 // draws it into the .snow-drift canvas, which scrolls with the element.
-export default function Icicles({ seed, small = false }: { seed: string; small?: boolean }) {
+// ground: just the snow cap, no icicles, for a surface that's the ground (the footer, below the street)
+export default function Icicles({ seed, small = false, ground = false }: { seed: string; small?: boolean; ground?: boolean }) {
   const h = hash(seed)
   const style = {
     // Shifts within each tile's width (see .icicles in globals.css)
@@ -31,7 +32,7 @@ export default function Icicles({ seed, small = false }: { seed: string; small?:
 
   return (
     <>
-      <span aria-hidden="true" className={small ? 'icicles icicles-sm' : 'icicles'} style={style} />
+      <span aria-hidden="true" className={`icicles${small ? ' icicles-sm' : ''}${ground ? ' icicles-ground' : ''}`} style={style} />
       {/* Snowfall sizes this canvas itself, sometimes before React has hydrated this part
           of the page (listing grids stream in later), so React mustn't check its attributes */}
       <canvas aria-hidden="true" className="snow-drift" suppressHydrationWarning />

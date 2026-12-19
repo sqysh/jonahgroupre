@@ -12,6 +12,7 @@ import { logoLines } from '../common/styles'
 import Logo from '../common/Logo'
 import { NORTH_SHORE_TOWNS_DATA } from '@/lib/schema/north-shore-towns'
 import Icicles from '@/components/snow/Icicles'
+import Image from 'next/image'
 
 const InstagramIcon = () => {
   return (
@@ -37,9 +38,14 @@ const Footer = () => {
     // Clipped sideways: the snow cap and drift reach a few px past the full-width edges, which
     // would let the page scroll sideways; overflow-y stays visible so the drift above still shows
     <footer className="flex flex-col overflow-x-clip">
+      {/* Winter: a snowy North Shore street at night above the footer (scripts/generate-skyline.mjs) */}
+      <div aria-hidden="true" className="relative h-24 sm:h-32 lg:h-40 overflow-hidden bg-[#05182a]">
+        <Image src="/images/winter/north-shore.svg" alt="" fill sizes="100vw" className="object-cover object-bottom" />
+      </div>
       {/* Main Footer */}
       <div className="bg-footer-light dark:bg-footer-dark relative">
-        <Icicles seed="footer" />
+        {/* The footer's top edge is the street's snowy ground, where drifts pile up */}
+        <Icicles seed="footer" ground />
         <div className="max-w-300 mx-auto grid grid-cols-12 gap-y-8 sm:gap-8 pt-16 pb-9 px-6">
           {/* Logo Col */}
           <div
