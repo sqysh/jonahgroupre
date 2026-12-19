@@ -73,6 +73,8 @@ export default function AreasClient({ marketStats }: { marketStats: TownMarketSt
                   priority={false}
                   src={town.image}
                   alt={`${town.name}, Massachusetts`}
+                  // One column on phones, then half the container (990px, then 1200px, less padding and gap)
+                  sizes="(min-width: 1280px) 572px, (min-width: 990px) 467px, (min-width: 600px) 50vw, 100vw"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                 />
                 <div className="absolute top-3 left-3 bg-primary-light dark:bg-primary-dark text-white dark:text-bg-dark text-xs font-bold uppercase px-2.5 py-1">

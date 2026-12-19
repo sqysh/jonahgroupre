@@ -83,6 +83,8 @@ const TownClient = ({ town, listings, faqs, marketStats }: TownClientProps) => {
             <Picture
               src={town.image}
               alt={`${town.name}, Massachusetts`}
+              // Full container width (768px max) until the hero splits into two columns at 990px
+              sizes="(min-width: 1280px) 556px, (min-width: 990px) 451px, (min-width: 768px) 744px, 100vw"
               className="w-full h-full object-cover"
               priority={true}
             />
