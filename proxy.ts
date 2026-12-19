@@ -9,16 +9,6 @@ const superUserRoutes = ['/super']
 export async function proxy(req: NextRequest) {
   const { nextUrl } = req
 
-  // ── Skip middleware for static assets ────────────────────────────────────
-  if (
-    nextUrl.pathname.startsWith('/_next') ||
-    nextUrl.pathname.includes('.') ||
-    nextUrl.pathname.startsWith('/icon') ||
-    nextUrl.pathname.startsWith('/api/')
-  ) {
-    return NextResponse.next()
-  }
-
   const session = await auth()
   const isLoggedIn = !!session?.user
   const role = session?.user?.role as Role
@@ -51,4 +41,10 @@ export async function proxy(req: NextRequest) {
   }
 
   return NextResponse.next()
+}
+
+// Only the routes the checks above act on. Without a matcher the proxy ran on every request,
+// static files and link prefetches included, and every run is a billed invocation
+export const config = {
+  matcher: ['/login', '/portal/:path*', '/super/:path*']
 }
