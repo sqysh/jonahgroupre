@@ -61,7 +61,7 @@
   --color-text2-dark: #c0c0c0;
 
   /* ─── MUTED TEXT ─────────────────────────────────────────────────────────── */
-  --color-muted-light: #71717a;
+  --color-muted-light: #696972; /* 5.4:1 on white, 5:1 on surface, 4.7:1 on surface 2 */
   --color-muted-dark: #9ad7f0;
 
   /* ─── FOOTER ─────────────────────────────────────────────────────────────── */
@@ -233,10 +233,6 @@ input[type="checkbox"]::before {
 input[type="checkbox"]:checked::before {
   transform: scale(1);
   background: #fa7317;
-}
-
-select:valid {
-  color: #9b9fa4;
 }
 
 /* ─── SCROLL-DRIVEN MOTION (home page) ─────────────────────────────────────── */

@@ -50,6 +50,8 @@ export function ContactForm({ setSubmitted }: { setSubmitted: (submitted: boolea
   }
 
   const inputClass = `w-full bg-bg-light dark:bg-bg-dark border border-border-light dark:border-border-dark px-3 py-2.5 text-sm text-text-light dark:text-text-dark placeholder:text-placeholder-light dark:placeholder:text-placeholder-dark focus:border-primary-light dark:focus:border-primary-dark focus:outline-none transition-colors duration-200`
+  // Grey while a select still shows its prompt option ("Select type"), like a placeholder
+  const selectClass = `${inputClass} pl-9 appearance-none has-[option[value='']:checked]:text-muted-light dark:has-[option[value='']:checked]:text-on-dark`
   const labelClass = `block text-xs uppercase font-semibold text-muted-light dark:text-muted-dark mb-1.5`
   const iconClass = `absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-light dark:text-muted-dark pointer-events-none`
 
@@ -185,7 +187,7 @@ export function ContactForm({ setSubmitted }: { setSubmitted: (submitted: boolea
               id="propertyType"
               {...register('propertyType')}
               aria-label="Property type"
-              className={`${inputClass} pl-9 appearance-none`}
+              className={selectClass}
             >
               <option value="">Select type</option>
               {PROPERTY_TYPES.map((t) => (
@@ -206,7 +208,7 @@ export function ContactForm({ setSubmitted }: { setSubmitted: (submitted: boolea
               id="priceRange"
               {...register('priceRange')}
               aria-label="Budget range"
-              className={`${inputClass} pl-9 appearance-none`}
+              className={selectClass}
             >
               <option value="">Select range</option>
               {PRICE_RANGES.map((p) => (
@@ -230,7 +232,7 @@ export function ContactForm({ setSubmitted }: { setSubmitted: (submitted: boolea
             id="timeframe"
             {...register('timeframe')}
             aria-label="Timeframe"
-            className={`${inputClass} pl-9 appearance-none`}
+            className={selectClass}
           >
             <option value="">When are you looking?</option>
             {TIMEFRAMES.map((t) => (
