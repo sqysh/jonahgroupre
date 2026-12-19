@@ -17,6 +17,12 @@ export default async function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        {/* Apply a saved "Stop motion" choice before first paint so entry animations don't play */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if(localStorage.getItem('jgre-motion')==='off')document.documentElement.dataset.motion='off'}catch(e){}`
+          }}
+        />
         <meta property="fb:app_id" content="857941673220898" />
         {/* Structured Data - RealEstateAgent Schema */}
         <script type="application/ld+json" dangerouslySetInnerHTML={realEstateJsonLd} />

@@ -6,6 +6,7 @@ import LinkBody from '@/components/common/LinkBody'
 import { ArrowLeft, ArrowRight, Check, MapPin, RotateCcw } from 'lucide-react'
 import { NORTH_SHORE_TOWNS } from '@/lib/schema/north-shore-towns'
 import { countListings, ListingCountCriteria } from '@/lib/actions/repliers/countListings'
+import { useAppStore } from '@/stores/appStore'
 
 const BUDGETS: { label: string; minPrice?: number; maxPrice?: number }[] = [
   { label: 'Under $500K', maxPrice: 500_000 },
@@ -49,15 +50,17 @@ export default function HomeSearchWizard({ initialCount }: { initialCount: numbe
   const [counting, setCounting] = useState(false)
   const [placeholderIndex, setPlaceholderIndex] = useState(0)
   const latestRequest = useRef(0)
+  const motionOff = useAppStore((s) => s.motionOff)
 
-  // Cycle the input's placeholder through real towns to invite typing
+  // Cycle the input's placeholder through real towns to invite typing, unless motion is stopped
   useEffect(() => {
+    if (motionOff) return
     const id = setInterval(
       () => setPlaceholderIndex((i) => (i + 1) % NORTH_SHORE_TOWNS.length),
       2200
     )
     return () => clearInterval(id)
-  }, [])
+  }, [motionOff])
 
   const criteriaFor = (
     nextCities: string[],

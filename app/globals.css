@@ -393,6 +393,18 @@ select:valid {
   }
 }
 
+/* ─── STOP MOTION ──────────────────────────────────────────────────────────── */
+/* "Stop all motion" in Sqysh's snow menu sets data-motion="off" on <html>. Every
+   animation above rests in its finished state, so removing them leaves the same
+   static page reduced-motion visitors get. */
+html[data-motion="off"] *,
+html[data-motion="off"] *::before,
+html[data-motion="off"] *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+
 /* OpenLayers map zoom buttons default to 22px; meet the 24px minimum tap target.
    Scoped under .ol-viewport to outrank ol.css, which the root layout imports after this file. */
 .ol-viewport .ol-control button {
