@@ -135,7 +135,7 @@ export default function SqyshSplash() {
             </LinkBody>
           </Link>
           <Link
-            href="https://sqysh.com"
+            href="https://www.sqysh.com/?utm_source=jonahgroupre&utm_medium=referral&utm_campaign=sqysh_page"
             className="flex items-center justify-between border border-border-dark px-4 py-3 font-mono text-sm text-text2-dark transition-colors duration-150 hover:border-secondary-dark hover:text-secondary-dark"
           >
             <span>

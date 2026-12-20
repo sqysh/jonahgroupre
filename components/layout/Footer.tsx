@@ -170,7 +170,7 @@ const Footer = () => {
           <p className="uppercase text-muted-light dark:text-muted-dark text-xs">
             &copy; {new Date().getFullYear()} -{' '}
             <a
-              href="https://www.sqysh.com"
+              href="https://www.sqysh.com/?utm_source=jonahgroupre&utm_medium=referral&utm_campaign=client_footer"
               target="_blank"
               rel="noopener"
               className="text-primary-light dark:text-primary-dark cursor-pointer hover:text-button-light dark:hover:text-button-dark transition-colors duration-200"
