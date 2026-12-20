@@ -169,12 +169,14 @@ const Footer = () => {
           {/* Sqysh credit */}
           <p className="uppercase text-muted-light dark:text-muted-dark text-xs">
             &copy; {new Date().getFullYear()} -{' '}
-            <span
-              onClick={() => window.open('https://sqysh.io', '_blank')}
+            <a
+              href="https://www.sqysh.com"
+              target="_blank"
+              rel="noopener"
               className="text-primary-light dark:text-primary-dark cursor-pointer hover:text-button-light dark:hover:text-button-dark transition-colors duration-200"
             >
-              Sqysh
-            </span>
+              Website by Sqysh
+            </a>
           </p>
         </div>
       </div>

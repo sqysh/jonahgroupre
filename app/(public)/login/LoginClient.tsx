@@ -94,7 +94,7 @@ export default function LoginClient({ accessDenied }: { accessDenied: boolean })
       <p className="mt-6 text-xs text-muted-light dark:text-muted-dark uppercase">
         &copy; {new Date().getFullYear()} -{' '}
         <span
-          onClick={() => window.open('https://sqysh.io', '_blank')}
+          onClick={() => window.open('https://www.sqysh.com', '_blank')}
           className="text-primary-light dark:text-primary-dark cursor-pointer hover:underline"
         >
           Sqysh
