@@ -19,7 +19,7 @@ export const EILEEN = {
   email: 'eileen@jonahgroupre.com',
   yearsExperience: 25,
   image:
-    'https://firebasestorage.googleapis.com/v0/b/devon-hunt-nextjs.appspot.com/o/images%2Feileen-rp-4.png?alt=media&token=a9b5b5e8-1a69-4baa-8a86-49addbe1f973',
+    'https://www.jonahgroupre.com/images/eileen-rp-4.png',
   office: {
     id: `${SITE_URL}/#century21-north-east`,
     name: 'CENTURY 21 North East',

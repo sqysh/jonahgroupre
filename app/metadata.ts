@@ -55,7 +55,7 @@ export const siteMetadata: Metadata = {
       'Top-rated North Shore Realtor® — 25 years of experience and 2015 Massachusetts REALTOR® of the Year.',
     siteName: 'Eileen Jonah - Century 21 North East',
     // Winter share image (snowy North Shore street at night). The rest of the year it's the
-    // white CENTURY 21 Seal on black: https://firebasestorage.googleapis.com/v0/b/devon-hunt-nextjs.appspot.com/o/images%2Feileen-rp-4.png?alt=media&token=a9b5b5e8-1a69-4baa-8a86-49addbe1f973
+    // white CENTURY 21 Seal on black: /images/eileen-rp-4.png
     images: [
       {
         url: WINTER_SHARE_IMAGE,
