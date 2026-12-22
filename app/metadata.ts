@@ -72,8 +72,5 @@ export const siteMetadata: Metadata = {
     description:
       'Top-rated North Shore Realtor® — 25 years of experience and 2015 Massachusetts REALTOR® of the Year.',
     images: [WINTER_SHARE_IMAGE]
-  },
-  verification: {
-    google: 'OuxeEZp64qrl0BNdNXTTebxFxZ5WpGiugUNVOTZoWxc' // just the content value, not the whole meta tag
   }
 }
